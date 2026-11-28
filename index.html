@@ -91,7 +91,7 @@ body,button,.touch,.stick,.panel,.btns{-webkit-user-select:none;user-select:none
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
-<div class="top"><h1>İş makinesi · altın madeni</h1><span class="tag">prototip v0.21</span></div>
+<div class="top"><h1>İş makinesi · altın madeni</h1><span class="tag">prototip v0.22</span></div>
 <aside class="panel gauges">
   <div class="g"><label><span id="lB">Kova</span> <b id="tB">0.00 m³</b></label><div class="bar"><i id="gB"></i></div></div>
   <div class="g"><label>Kamyon <b id="tT">0.0 m³ · 0.0 t</b></label><div class="bar"><i id="gT" class="grn"></i></div></div>
@@ -1030,6 +1030,7 @@ function chunkColor(mf,t){if(mf>=4){const p=OK[(Math.random()*3)|0],s=0.85+Math.
   const q=mf+(Math.random()-.5)*0.5,p=q>1.4?RK[0]:q>0.5?CS:(Math.random()<0.15?CT:CD),s=0.75+Math.random()*0.4;return _pc.setRGB(p[0]*s,p[1]*s,p[2]*s)}
 function addChunk(x,y,z,mf,vx,vy,vz,r,t=0){for(let n=0;n<DM.max;n++){const i=(dmPtr+n)%DM.max;if(DM.a[i])continue;
   r=r||soilR();DM.a[i]=1;DM.x[i]=x;DM.y[i]=y;DM.z[i]=z;const h=1/120;DM.px[i]=x-vx*h;DM.py[i]=y-vy*h;DM.pz[i]=z-vz*h;DM.r[i]=r;DM.v[i]=volR(r);
+  if(DM.slab&&DM.slab[i]){DM.slab[i]=0;DM.sh[i*3]=0.8+Math.random()*0.45;DM.sh[i*3+1]=0.55+Math.random()*0.35;DM.sh[i*3+2]=0.8+Math.random()*0.45}
   DM.t[i]=t;DM.sl[i]=0;DM.hp[i]=Math.ceil(r*16);DM.mf[i]=t===1?Math.max(2,mf):mf;DM.rest[i]=0;DM.rx[i]=Math.random()*6;DM.rz[i]=Math.random()*6;DM.inB[i]=0;
   (t===1?rMesh:cMesh).setColorAt(i,chunkColor(mf,t));(t===1?rMesh:cMesh).instanceColor.needsUpdate=true;
   dmPtr=i+1;DM.n++;return i}return -1}
@@ -1168,7 +1169,7 @@ function dem(dt){
   // dinlenme, kaynaşma, uyku, yuvarlanma
   let bc=0,bm=0,bv=0;const vr=(0.3*dt)**2;
   for(let i=0;i<DM.max;i++){if(!DM.a[i]||SL[i])continue;if(CT_[i]&&!DM.inB[i]){PX[i]+=(X[i]-PX[i])*0.06;PZ[i]+=(Z[i]-PZ[i])*0.06}const dx=X[i]-PX[i],dy=Y[i]-PY[i],dz=Z[i]-PZ[i];
-    DM.rx[i]+=dz/R[i];DM.rz[i]-=dx/R[i];
+    if(DM.slab[i]){DM.rx[i]*=0.96;DM.rz[i]*=0.96}else{DM.rx[i]+=dz/R[i];DM.rz[i]-=dx/R[i]}
     if(DM.inB[i]){bc++;bm+=DM.mf[i]*DM.v[i];bv+=DM.v[i];DM.rest[i]=0;continue}
     if(dx*dx+dy*dy+dz*dz<vr)DM.rest[i]+=dt;else DM.rest[i]=0;
     if(TT[i]===1){if(DM.rest[i]>0.8){if(bedLocalAny(X[i],Y[i],Z[i]))mergeChunk(i);else{SL[i]=1;DM.g0[i]=T.sample(X[i],Z[i])}}}
@@ -1431,6 +1432,7 @@ function soil(dt){nO.copy(NOPEN).transformDirection(bkG.matrixWorld);let cutV=0;
   const dec=Math.exp(-dt/0.18);CUT.V*=dec;CUT.S*=dec;CUT.L*=dec;CUT.D*=Math.exp(-dt/0.35);
   {const t=ham?HAMPT:TEETH[2];tmp.copy(t.l).applyMatrix4(bkG.matrixWorld);_l.subVectors(tmp,t.p);const d=_l.length();CUT.L+=d;CUT.dir.multiplyScalar(dec).add(_l)}
   const cutK=(k,ty,vx,vy,vz,tooth,wx,wy,wz,atk=1)=>{const hs=T.h[k];if(ty>=hs)return;
+    if((AS[k]||T.cc[k]>0)&&hs-T.b[k]<0.08){if(tooth&&hs-ty>0.045&&asBreak(k,wx,wz,vx,vz)){CUT.V+=0.06*DX*DX;CUT.S+=0.06*DX*DX*300e3}else{CUT.V+=0.02*DX*DX;CUT.S+=0.02*DX*DX*400e3}return}
     let tgt=Math.max(ty,flK(k)),rem=hs-tgt;if(rem<=0)return;
     // kova sırtı gevşek toprağa gömülüyse yalnızca süpürdüğü kadarını iter (durduğu yerde delik açmaz)
     if(!tooth&&T.c[k]<0.5){const lim=Math.max(0,SHVN)*dt*1.4+0.002;if(rem>lim){const ex_=rem-lim;rem=lim;tgt=hs-rem;CUT.V+=ex_*DX*DX*0.2;CUT.S+=ex_*DX*DX*0.2*30e3}}
@@ -1442,7 +1444,7 @@ function soil(dt){nO.copy(NOPEN).transformDirection(bkG.matrixWorld);let cutV=0;
     if(tooth&&T.c[k]>0.5&&hs-ty<0.035){const pv=rem*DX*DX*0.6;CUT.V+=pv;CUT.S+=pv*sigAt(k);return}
     // kova sırtı ve arm yerinde (sıkı) toprağı kesmez: bastırınca direnç oluşur, yalnızca gevşek toprağı yana iter
     if(!tooth&&T.c[k]>0.5){const pv=rem*DX*DX*PLW*1.5;CUT.V+=pv*0.5;CUT.S+=pv*0.5*sigAt(k);return}
-    const sk=sigAt(k),mf=T.matF(k);let vol=rem*DX*DX*(T.c[k]>0.5?SWELL:1);T.h[k]=tgt;T.cp[k]*=rem>0.15?0.2:0.7;T.touch(k);const sp=Math.hypot(vx,vy,vz);cutV=Math.max(cutV,sp);
+    const sk=sigAt(k),mf=T.matF(k),wasI=T.c[k]>0.5,sod=wasI&&Math.abs(hs-T.h0[k])<0.05&&T.w[k]<0.45&&!(FIELDK&&FIELDK[k]);let vol=rem*DX*DX*(T.c[k]>0.5?SWELL:1);T.h[k]=tgt;T.cp[k]*=rem>0.15?0.2:0.7;T.touch(k);const sp=Math.hypot(vx,vy,vz);cutV=Math.max(cutV,sp);
     if(tooth)CUT.D=Math.max(CUT.D,hs-ty);
     const bv=rem*DX*DX*(tooth?1:1.6);CUT.V+=bv;CUT.S+=bv*sk;
     const vn=vx*nO.x+vy*nO.y+vz*nO.z;
@@ -1451,7 +1453,8 @@ function soil(dt){nO.copy(NOPEN).transformDirection(bkG.matrixWorld);let cutV=0;
     if(vol>1e-6){if(tooth){let hx=vx,hz=vz,m=Math.hypot(hx,hz);if(m<0.05){hx=wx-ex.x;hz=wz-ex.z;m=Math.hypot(hx,hz)||1}
         pushDep(wx+hx/m*DX,wz+hz/m*DX,hx,hz,vol,mf)}
       else{T.deposit(wx+_l.x*0.75,wz+_l.z*0.75,vol,mf)}}
-    cutDust+=rem*sp*2;if(tooth&&Math.random()<Math.min(0.6,rem*3+0.08))spray(wx,ty+0.05,wz,1+(Math.random()*2|0),mf,0.8,1.0,vx*0.3,vz*0.3);if(tooth)ex.mudB=Math.min(1.2,ex.mudB+rem*DX*DX*0.12)};
+    cutDust+=rem*sp*2;if(tooth&&Math.random()<Math.min(0.6,rem*3+0.08))spray(wx,ty+0.05,wz,1+(Math.random()*2|0),mf,0.8,1.0,vx*0.3,vz*0.3);if(tooth)ex.mudB=Math.min(1.2,ex.mudB+rem*DX*DX*0.12);
+    if(tooth&&wasI&&CLODB>=1&&Math.random()<Math.min(0.5,rem*2.2+(sod?0.25:0))){CLODB--;const ci=addChunk(wx,Math.max(ty,tgt)+0.2,wz,mf,vx*0.35+(Math.random()-.5)*0.8,0.6+Math.random()*1.2,vz*0.35+(Math.random()-.5)*0.8,0.08+Math.random()*0.1,0);if(ci>=0&&sod){cMesh.setColorAt(ci,SODC);cMesh.instanceColor.needsUpdate=true}}};
   const proc=(pt,frame,tooth)=>{const ox=pt.p.x,oy=pt.p.y,oz=pt.p.z;tmp.copy(pt.l).applyMatrix4(frame.matrixWorld);
     const vx=(tmp.x-ox)/dt,vy=(tmp.y-oy)/dt,vz=(tmp.z-oz)/dt;pt.p.copy(tmp);
     let atk=1;if(tooth){_td.set(0.998,0.066,0).transformDirection(frame.matrixWorld);const sp=Math.hypot(vx,vy,vz);atk=sp<0.02?0:(vx*_td.x+vy*_td.y+vz*_td.z)/sp}
@@ -2063,18 +2066,18 @@ VTOOL.rl=(v,u,dt)=>{if(Math.abs(v.v)<0.05)return;const c=Math.cos(v.yaw),s=Math.
 function blastStart(){if(!started)return;const ch=HOLES.filter(h=>h.charged);if(!ch.length){const nb=HOLES.filter(h=>h.t==='bl'&&h.done).length;toast(nb?'Delikler boş: şarj aracını (8) her deliğin yanına getir ve Space basılı tut, sonra Patlat':'Önce sondaj makinesiyle (7) patlatma deliği del: R direği kaldır, T ile "Patlatma deliği", Space ile del');return}
   if(BL.t>0)return;for(const k of MORD){if(!ACT[k])continue;const o=MOBJ()[k];for(const h of ch)if(Math.hypot(o.x-h.x,o.z-h.z)<30){toast(MNAME[k]+' patlatma alanına çok yakın: 30 m uzaklaş');return}}
   BL.t=4;BL.list=ch;toast('Patlatma! Siren çalıyor, 4 sn');SND.siren(4)}
-function blastHoles(list){const R=2.3,FR=new Set();let rocks=Math.min(150,DM.max-DM.n-150),cx=0,cz=0;
+function blastHoles(list){const R=2.3,FR=new Set(),HV=[];let rocks=Math.min(150,DM.max-DM.n-150),cx=0,cz=0;
   for(const h of list){cx+=h.x/list.length;cz+=h.z/list.length;const bot=h.y0-h.depth,i0=Math.round((h.x-R+HALF)/DX),i1=Math.round((h.x+R+HALF)/DX),j0=Math.round((h.z-R+HALF)/DX),j1=Math.round((h.z+R+HALF)/DX);
     // serbest yüz: en alçak yön
     let fx=0,fz=0,lo=1e9;for(let a=0;a<8;a++){const dx=Math.cos(a*0.785),dz=Math.sin(a*0.785),y=T.sample(h.x+dx*4.5,h.z+dz*4.5);if(y<lo){lo=y;fx=dx;fz=dz}}const free=lo<h.y0-1.2;
     for(let j=Math.max(1,j0);j<=Math.min(N-2,j1);j++)for(let i=Math.max(1,i0);i<=Math.min(N-2,i1);i++){const k=j*N+i,x=-HALF+i*DX,z=-HALF+j*DX,r=Math.hypot(x-h.x,z-h.z);if(r>R||FR.has(k))continue;
       const top=T.h[k];if(top-bot<0.1)continue;FR.add(k);const f=top-bot;let g=0;for(let q=0.2;q<f;q+=0.7)g+=oreAt(x,top-q,z);g/=Math.max(1,Math.ceil(f/0.7));
-      const code=g>0.05?ORE(g):(T.c[k]<0.5?T.m[k]:1.6),sw=f*(T.c[k]>0.5?1.32:1.05),tf=free?0.3:0,stay=sw*(1-tf);
-      T.h[k]=bot+stay;T.b[k]=Math.min(T.b[k],bot-0.02);T.c[k]=0;if(LI)LI[k]=-1e9;T.m[k]=code;T.cp[k]=0;T.w[k]=0;T.cc[k]=0;AS[k]=0;T.touch(k);
+      const code=g>0.05?ORE(g):(T.c[k]<0.5?T.m[k]:1.6),sw=f*(free?(T.c[k]>0.5?1.32:1.05):(T.c[k]>0.5?0.97:0.95)),tf=free?0.3:0,stay=Math.max(0.05,sw*(1-tf)-(free?0:0.5*Math.max(0,1-r/R)));
+      T.h[k]=bot+stay;T.b[k]=Math.min(T.b[k],bot-0.02);T.c[k]=0;if(LI)LI[k]=-1e9;T.m[k]=code;T.cp[k]=0;T.w[k]=0;T.cc[k]=0;AS[k]=0;T.touch(k);HV.push([k,(free?0.3:0.85)*(1-r/R)+0.08,0]);
       if(tf>0){const th=sw*tf*DX*DX;for(let q=0;q<2;q++){const d=1.5+Math.random()*6;T.deposit(x+fx*d+(Math.random()-.5),z+fz*d+(Math.random()-.5),th/2,code)}}}
-    const nr=Math.min(rocks,8);rocks-=nr;for(let q=0;q<nr;q++){const r=0.14+Math.pow(Math.random(),1.6)*0.32,g=oreAt(h.x,h.y0-1.5,h.z);addChunk(h.x+(Math.random()-.5)*2,h.y0+r+0.4,h.z+(Math.random()-.5)*2,g>0.05?ORE(g):2,fx*(2+Math.random()*6)+(Math.random()-.5)*3,3+Math.random()*7,fz*(2+Math.random()*6)+(Math.random()-.5)*3,r,1)}
+    const nr=Math.min(rocks,free?8:4);rocks-=nr;for(let q=0;q<nr;q++){const r=0.14+Math.pow(Math.random(),1.6)*0.32,g=oreAt(h.x,h.y0-1.5,h.z);addChunk(h.x+(Math.random()-.5)*2,h.y0+r+0.4,h.z+(Math.random()-.5)*2,g>0.05?ORE(g):2,free?fx*(2+Math.random()*5)+(Math.random()-.5)*2:(Math.random()-.5)*1.6,free?1.5+Math.random()*3:0.5+Math.random()*1.3,free?fz*(2+Math.random()*5)+(Math.random()-.5)*2:(Math.random()-.5)*1.6,r,1)}
     for(let q=0;q<3;q++)dust(h.x+(Math.random()-.5)*3,h.y0+Math.random()*3,h.z+(Math.random()-.5)*3,1);for(let q=0;q<2;q++)smoke(h.x,h.y0+1+Math.random()*2,h.z,0.25,1,fx,fz)}
-  {const i=Math.round((cx+HALF)/DX),j=Math.round((cz+HALF)/DX);T.touchRows(j-40,j+40);for(let it=0;it<3;it++)T.relax(5,i-40,i+40,j-40,j+40)}
+  {const i=Math.round((cx+HALF)/DX),j=Math.round((cz+HALF)/DX);T.touchRows(j-40,j+40);for(let it=0;it<3;it++)T.relax(5,i-40,i+40,j-40,j+40)}heaveAdd(HV);
   for(const h of list){const ix=HOLES.indexOf(h);if(ix>=0)HOLES.splice(ix,1)}holesDraw();
   ECO.blasts++;ECO.holesBl+=list.length;CAMSHK=Math.max(0.2,1.3-Math.hypot(camera.position.x-cx,camera.position.z-cz)/120);SND.blast();
   for(const k of MORD){if(!ACT[k])continue;const o=MOBJ()[k],d=Math.hypot(o.x-cx,o.z-cz),a=Math.max(0,0.12*(1-d/120));shk(k,a*(Math.random()-.5)*2,a*(Math.random()-.5)*2,a*0.6)}
@@ -2299,7 +2302,7 @@ SND.crush=()=>{if(!sndOK()||!sndRate('cru',180))return;const t=AU.ctx.currentTim
 SND.pan=()=>{if(!sndOK())return;const t=AU.ctx.currentTime;for(let i=0;i<6;i++)nburst(t+i*0.5,0.45,0.08,'bandpass',1500,700,0.8)};
 
 /* ---------- Ana bağlantılar ---------- */
-function v16Init(){buildWorld();swampBuild();if(!PROPS)PROPS=buildProps();if(B0===null)B0=new Float32Array(T.b);capDef();buildPlantModels();wsInit();holesDraw();hideVeh();for(const id of VORD)if(ACT[id])vPose(VEH[id])}
+function v16Init(){buildWorld();swampBuild();h0Sync();if(!PROPS)PROPS=buildProps();if(B0===null)B0=new Float32Array(T.b);capDef();buildPlantModels();wsInit();holesDraw();hideVeh();for(const id of VORD)if(ACT[id])vPose(VEH[id])}
 function v16Step(dt){vehStepAll(dt)}
 let WSA=0,WST=0,ECT=0;
 function v16Frame(dt){WSA+=dt;let n=0;while(WSA>1/30&&n<2){wsStep(1/30);WSA-=1/30;n++}if(n>=2)WSA=0;WST+=dt;if(WST>0.6){WST=0;wsTerrain()}if(frameN%2===0)wsDraw();drawSplash(dt);
@@ -2315,7 +2318,7 @@ function ecoHud(){const e=$('eco');if(!e)return;const ps=panSpot(),pb=$('bPan');
   if(!CAREER()){e.innerHTML=(ECO.prod>0?'Altın '+fmtG(ECO.gold):'')+(hint?'<br><span>'+hint+'</span>':'');return}const ct=curTask();
   e.innerHTML='<b>'+fmt$(ECO.money)+'</b> · altın <b>'+fmtG(ECO.gold)+'</b> ('+fmt$(ECO.price)+'/g)'+(ct?'<br><span>▶ '+ct.t+'</span>':'')+(hint?'<br><span>'+hint+'</span>':'')}
 
-function v16Reset(){HOLES.length=0;holesDraw();AS.fill(0);buildWorld();swampBuild();wsInit();PL.parcels=[];PL.feed={t:0,g:0};PL.pad={t:0,rem:0};PL.pond=0;PL.sl={v:0,mf:0};if(PL.built.pad)padMark(true);PAN.dep.clear()}
+function v16Reset(){HOLES.length=0;holesDraw();AS.fill(0);buildWorld();swampBuild();h0Sync();wsInit();PL.parcels=[];PL.feed={t:0,g:0};PL.pad={t:0,rem:0};PL.pond=0;PL.sl={v:0,mf:0};if(PL.built.pad)padMark(true);PAN.dep.clear()}
 function freeSetup(){PL.slot=0;for(const p of PARTS)if(p.id!=='pump')buildPart(p.id,false)}
 function toggleHT(){const v=VEH.dr;v.htype=v.htype==='ex'?'bl':'ex';v.hole=null;toast(v.htype==='ex'?'Arama sondajı: 30 m, karot analizi':'Patlatma deliği: 6 m');touchUI()}
 
@@ -2578,7 +2581,7 @@ function wetK(k){return WET[wq(k)]}
 // şev açısı (tan): kum kuruyken akar, nemliyken diker durur, doygunken yayılır; ıslak kil çöker
 function reposeT(k){const w=WET[wq(k)];
   if(T.c[k]<0.5){switch(mKind(T.m[k])){case 2:return w<0.3?0.62:w<0.8?0.84:0.47;case 1:return w<0.5?0.84:0.49;case 4:return 0.75;case 3:return 0.84;case 0:return w<0.6?0.70:0.55;default:return LOOSE}}
-  if(T.h[k]<T.h0[k]-0.3){const m=T.mat(k);if(m==='sand')return w<0.8?0.95:0.62;if(m==='sub'&&w>0.7)return 1.25}
+  if(T.h[k]<T.h0[k]-0.3){const m=T.mat(k);if(m==='sand')return w<0.8?0.95:0.62;if(m==='sub')return w>0.7?1.25:3.6;if(m==='top')return w>0.7?1.4:2.6;if(m==='wrock')return 6}
   return INTACT}
 // sızma hızı (m/s): kum çabuk emer, kil ve sıkışmış yol neredeyse hiç; asfalt sızdırmaz
 function infAt(k,w){if(SWPK[k])return 0.00001;if(T.cc[k]>0||(AS[k]&&T.h[k]-T.b[k]<0.06))return 0;if(T.h[k]-T.b[k]<0.12)return 0.0002;let r;
@@ -2760,7 +2763,7 @@ function chainDraw(){let n=0;const o=_bo;for(const c of CH){const A=endPos(c.a,_
 
 /* ---------- Bağlantılar ---------- */
 let WETAC=0,SWTM=0;
-function v19Step(dt){walkStep(dt);chainStep(dt);if(keys.Space&&WALK.on){}}
+function v19Step(dt){walkStep(dt);chainStep(dt);v22Step(dt);if(keys.Space&&WALK.on){}}
 function v19Frame(dt){WETAC+=dt;if(WETAC>0.6){wetUpdate(WETAC);WETAC=0}rainFrame(dt);walkDraw();chainDraw();
   if(TCH.jump&&WALK.on&&WALK.gnd){WALK.vy=4.2;WALK.gnd=false}
   SWTM+=dt;if(SWTM>2){SWTM=0;if(!SWAMP.done&&SWAMP.v0>0&&swampVol()<SWAMP.v0*0.12){SWAMP.done=true;ECO.swamp=1;toast('Bataklık kurudu! Zemin artık sağlamlaşacak')}}
@@ -2911,6 +2914,46 @@ function lbTool(v,u,dt){if(!LBD.init)lbInit(v);
   v.M=mass;v.cargo=car;lbPose(v)}
 
 Object.assign(SURF,{deck:{r:0.02,vf:1,mu:0.65,n:'lowbed güvertesi'}});
+
+/* ==================== v0.22: kırılan asfalt plakaları, dik kazı duvarı + katmanlı kesit, topaklı kazı, gerçekçi patlatma ==================== */
+let CLODB=4;const SODC=new THREE.Color(...C3('#4f6a24')),ASC=new THREE.Color(...C3('#2e3034')),CCC=new THREE.Color(...C3('#9a9790'));
+DM.slab=new Uint8Array(DM.max);
+/* ---------- Asfalt / beton kırma: diş bastırınca plaka koparır, altında çakıl temel çıkar ---------- */
+function asBreak(k0,wx,wz,vx,vz){let n=0,conc=false,ys=0;const R=0.62;
+  const i0=Math.round((wx-R+HALF)/DX),i1=Math.round((wx+R+HALF)/DX),j0=Math.round((wz-R+HALF)/DX),j1=Math.round((wz+R+HALF)/DX);
+  for(let j=Math.max(1,j0);j<=Math.min(N-2,j1);j++)for(let i=Math.max(1,i0);i<=Math.min(N-2,i1);i++){const k=j*N+i,x=-HALF+i*DX,z=-HALF+j*DX;if(Math.hypot(x-wx,z-wz)>R)continue;
+    if(!(AS[k]||T.cc[k]>0)||T.h[k]-T.b[k]>0.08)continue;if(T.cc[k]>0)conc=true;ys+=T.h[k];n++;
+    const top=T.h[k]-0.1;T.h[k]=top;T.b[k]=Math.min(T.b[k],top-2.5);T.c[k]=0;T.m[k]=GRAVEL;LI[k]=top-0.3;AS[k]=0;T.cc[k]=0;ROADK[k]=0;T.cp[k]=0.6;T.w[k]=1;T.touch(k)}
+  if(!n)return false;ys/=n;
+  const i=addChunk(wx,ys+0.25,wz,2,vx*0.55+(Math.random()-.5)*0.6,1.0+Math.random()*0.8,vz*0.55+(Math.random()-.5)*0.6,0.2,1);
+  if(i>=0){DM.slab[i]=1;const a=2.4+Math.random()*0.8;DM.sh[i*3]=a;DM.sh[i*3+1]=0.5;DM.sh[i*3+2]=a*(0.75+Math.random()*0.3);DM.rx[i]=(Math.random()-.5)*0.4;DM.rz[i]=(Math.random()-.5)*0.4;rMesh.setColorAt(i,conc?CCC:ASC);rMesh.instanceColor.needsUpdate=true}
+  dust(wx,ys+0.3,wz,0.8);spray(wx,ys+0.05,wz,3,GRAVEL,0.9,1.1,vx*0.3,vz*0.3);sfx.rockHit&&sfx.rockHit(0.6);return true}
+
+/* ---------- Kazı duvarları için katmanlı kesit (sod, üst toprak, kil, kum, kaya bantları) ---------- */
+{const g=tMesh.geometry,a=new Float32Array(N*N);g.setAttribute('h0a',new THREE.BufferAttribute(a,1));scene.traverse(o=>{if(o.isMesh&&o.material===soilMat&&o.geometry!==g)o.geometry.setAttribute('h0a',g.attributes.h0a)});}
+function h0Sync(){const a=tMesh.geometry.attributes.h0a;a.array.set(T.h0);a.needsUpdate=true}
+h0Sync();
+soilMat.onBeforeCompile=sh=>{
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float h0a;varying float vDep;varying float vNy;varying vec2 vWxz;')
+    .replace('#include <fog_vertex>','#include <fog_vertex>\n{vec4 wp_=modelMatrix*vec4(transformed,1.0);vDep=h0a-wp_.y;vNy=normalize(mat3(modelMatrix)*objectNormal).y;vWxz=wp_.xz;}');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vDep;varying float vNy;varying vec2 vWxz;')
+    .replace('#include <color_fragment>',`#include <color_fragment>
+  {float sl=1.0-clamp(vNy,0.0,1.0);float wb=smoothstep(0.28,0.55,sl)*smoothstep(0.12,0.3,vDep);
+   if(wb>0.0){float d=vDep;float st=fract(sin(dot(floor(vec2(vWxz.x+vWxz.y,d)*vec2(2.3,7.0)),vec2(12.9898,78.233)))*43758.5453);vec3 bc;
+    if(d<0.16)bc=mix(vec3(0.07,0.10,0.03),vec3(0.10,0.07,0.04),st);
+    else if(d<0.45)bc=mix(vec3(0.13,0.075,0.035),vec3(0.10,0.06,0.03),st);
+    else if(d<3.0)bc=mix(vec3(0.40,0.14,0.05),vec3(0.31,0.11,0.045),st)*(0.85+0.15*sin(d*9.0));
+    else if(d<7.0)bc=mix(vec3(0.60,0.46,0.24),vec3(0.52,0.40,0.21),st);
+    else bc=mix(vec3(0.33,0.32,0.30),vec3(0.26,0.25,0.24),st);
+    diffuseColor.rgb=mix(diffuseColor.rgb,bc,wb);}}`)};
+soilMat.needsUpdate=true;
+
+/* ---------- Patlatma kabarması: zemin anlık kabarır, sonra parçalanmış kaya yerine çöker ---------- */
+const HEAVE=[];
+function heaveAdd(cells){HEAVE.push({t:0,cells,off:0})}
+function heaveStep(dt){for(let q=HEAVE.length-1;q>=0;q--){const H=HEAVE[q];H.t+=dt;const t=H.t,env=t<0.12?t/0.12:Math.max(0,1-(t-0.12)/0.7)**2;
+  for(const c of H.cells){const nv=c[1]*env,d=nv-c[2];if(d){T.h[c[0]]+=d;c[2]=nv;T.touch(c[0])}}if(t>0.85){for(const c of H.cells){T.h[c[0]]-=c[2];c[2]=0;T.touch(c[0])}HEAVE.splice(q,1)}}}
+function v22Step(dt){CLODB=Math.min(6,CLODB+dt*8);if(HEAVE.length)heaveStep(dt)}
 
 /* ---------- Makine seçimi ve motorlar ---------- */
 const ACT={ex:true,dz:true,tr:true,sh:true,mt:true,gd:true},MORD=['ex','dz','tr','sh','mt','gd','dr','ch','pv','rl','pk','hv','wl','lb'];
