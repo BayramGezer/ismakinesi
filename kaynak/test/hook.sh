@@ -9,3 +9,4 @@ sed -i 's#window.__T=T;#window.__T=T;window.__massLedger=massLedger;window.__mas
 sed -i 's#window.__T=T;#window.__T=T;window.__winAt=winAt;window.__get=(nm)=>eval(nm);window.__set=(nm,f)=>eval(nm+"=f");window.__trackRuts=trackRuts;window.__terraCell=terraCell;window.__itopL=itopL;window.__LIA=()=>LI;window.__dzSoil=dzSoil;#' /home/claude/ekskavator/test.html
 sed -i 's#window.__T=T;#window.__T=T;window.__cellM=k=>{const it=itopL(k);return bankCol(k,it)+(T.h[k]>it?(T.h[k]-it)*rhoL(T.m[k])*LD[k]:0)};#' /home/claude/ekskavator/test.html
 sed -i 's#window.__T=T;#window.__T=T;window.__CONT=CONT;#' /home/claude/ekskavator/test.html
+sed -i 's#window.__T=T;#window.__T=T;window.__BKST=BKST;window.__bkCapacity=bkCapacity;window.__CAP=()=>CAP;window.__PLOWF=PLOWF;#' /home/claude/ekskavator/test.html
