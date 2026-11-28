@@ -91,7 +91,7 @@ body,button,.touch,.stick,.panel,.btns{-webkit-user-select:none;user-select:none
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
-<div class="top"><h1>İş makinesi · altın madeni</h1><span class="tag">prototip v0.26</span></div>
+<div class="top"><h1>İş makinesi · altın madeni</h1><span class="tag">prototip v0.27</span></div>
 <aside class="panel gauges">
   <div class="g"><label><span id="lB">Kova</span> <b id="tB">0.00 m³</b></label><div class="bar"><i id="gB"></i></div></div>
   <div class="g"><label>Kamyon <b id="tT">0.0 m³ · 0.0 t</b></label><div class="bar"><i id="gT" class="grn"></i></div></div>
@@ -954,7 +954,7 @@ function dzDrawLinks(){for(let i=0;i<2;i++){const s=i?1:-1;
 // bıçak ve ripper ile toprak etkileşimi, çekiş ve güç dengesi
 let DZACC=0,DZMF=0,RIPACC=0;
 function dzPen(){let m=1e9;for(let zs=-2.0;zs<=2.01;zs+=0.5){_p1.set(3.62,DZ.bl+DZ.tilt*(zs/4.3),zs);dzG.localToWorld(_p1);const k=T.near(_p1.x,_p1.z);if(k>=0&&itop(k)>-1e8)m=Math.min(m,_p1.y-itop(k))}return m}
-function dzSoil(dt){const v=DZ.v;let cutVol=0,cutS=0,rockHit=0,mfs=0,dep=[];
+function dzSoil(dt){DZKR=0;DZK=-1;const v=DZ.v;let cutVol=0,cutS=0,rockHit=0,mfs=0,dep=[];
   for(let zs=-2.1;zs<=2.11;zs+=0.28){const ye=DZ.bl+DZ.tilt*(zs/4.3);
     for(const xl of[3.42,3.62,3.82]){_p1.set(xl,ye,zs);dzG.localToWorld(_p1);const k=T.near(_p1.x,_p1.z);if(k<0)continue;
       const h=T.h[k];if(h<=_p1.y)continue;
@@ -962,7 +962,7 @@ function dzSoil(dt){const v=DZ.v;let cutVol=0,cutS=0,rockHit=0,mfs=0,dep=[];
       if(T.c[k]>0.5&&v<0.05)continue;
       if(_p1.y<T.b[k]-0.03)rockHit++;
       const tgt=Math.max(_p1.y,flK(k));if(h<=tgt)continue;const rem=h-tgt,mf=T.matF(k),sk=sigAt(k);let vol=rem*DX*DX*cutMul(k);
-      T.h[k]=tgt;T.cp[k]*=rem>0.15?0.2:0.7;T.touch(k);cutVol+=rem*DX*DX;cutS+=rem*DX*DX*sk;mfs+=mf*vol;dep.push([zs,vol,mf])}}
+      T.h[k]=tgt;T.cp[k]*=rem>0.15?0.2:0.7;T.touch(k);cutVol+=rem*DX*DX;cutS+=rem*DX*DX*sk;mfs+=mf*vol;if(rem>DZKR){DZKR=rem;DZK=k}dep.push([zs,vol,mf])}}
   // kesilen toprak bıçağın önüne yığılır; bir kısmı topak olarak yuvarlanır
   for(const[zs,vol,mf]of dep){let vv=vol;if(DM.n<650&&Math.random()<0.12&&vv>0.004){DZACC+=vv*0.5;DZMF+=mf*vv*0.5;vv*=0.5}
     _p1.set(4.0+Math.random()*0.45,0,zs*1.02);dzG.localToWorld(_p1);T.deposit(_p1.x,_p1.z,vv,mf)}
@@ -972,7 +972,7 @@ function dzSoil(dt){const v=DZ.v;let cutVol=0,cutS=0,rockHit=0,mfs=0,dep=[];
   // bıçak önündeki yığın hacmi (itme direnci için)
   let vp=0;for(let zs=-2.0;zs<=2.01;zs+=0.4)for(let xl=3.9;xl<=5.0;xl+=0.3){const ye=DZ.bl+DZ.tilt*(zs/4.3);_p1.set(xl,ye,zs);dzG.localToWorld(_p1);const h=T.sample(_p1.x,_p1.z);if(h>_p1.y)vp+=(h-_p1.y)*0.4*0.3}
   if(rockHit&&!DZ.rock&&Math.abs(v)>0.2)shk('dz',-0.12*Math.min(1,Math.abs(v)/2),(Math.random()-.5)*0.05,0.04);DZ.vpile=vp;DZ.rock=rockHit;DZ.mudB=Math.min(1.2,DZ.mudB+cutVol*0.08);if(cutVol>0.001&&Math.random()<0.5){_p1.set(3.9,DZ.bl+0.4+Math.random()*1.2,(Math.random()-.5)*4);dzG.localToWorld(_p1);spray(_p1.x,_p1.y,_p1.z,2,mfs/Math.max(1e-6,cutVol*1.25),1.0,0.8,Math.cos(DZ.yaw)*DZ.v,-Math.sin(DZ.yaw)*DZ.v)}if(cutVol>0.002&&Math.random()<0.25){_p1.set(4.1,DZ.bl+0.6,(Math.random()-.5)*4.2);dzG.localToWorld(_p1);dust(_p1.x,_p1.y,_p1.z,1)}
-  const A=Math.abs(v)>0.05?cutVol/(Math.abs(v)*dt):0;DZ.cut+= (cutS/Math.max(1e-6,cutVol)*Math.min(A,2.5)*(cutVol>0?1:0)-DZ.cut)*Math.min(1,dt*6);
+  const A=Math.abs(v)>0.05?cutVol/(Math.abs(v)*dt):0;DZ.cut+= (dzCutF()-DZ.cut)*Math.min(1,dt*6);
   let fr=0;
   // ripper: zemini gevşetir, kayayı çatlatıp parçaları yüzeye çıkarır
   if(DZ.rp>0.05&&v>0.05){_p1.set(-3.4,-DZ.rp+0.02,0);dzG.localToWorld(_p1);const k=T.near(_p1.x,_p1.z);
@@ -1455,7 +1455,7 @@ function hydraulics(u,dt){
   const tau={boom:0,arm:0,bucket:0};
   G.forEach(([f,p,m],i)=>{tmp.set(p[0],p[1],0).applyMatrix4(f.matrixWorld);gF.set(0,-m*9.81,0);tau.boom+=torque(pB,tmp,gF,AX);if(i>0)tau.arm+=torque(pA,tmp,gF,AX);if(i>1)tau.bucket+=torque(pK,tmp,gF,AX)});
   tau.boom+=torque(pB,tip,Fs,AX);tau.arm+=torque(pA,tip,Fs,AX);tau.bucket+=torque(pK,tip,Fs,AX);
-  bodyForce();if(BODYF.lengthSq()>1){tau.boom+=torque(pB,BODYP,BODYF,AX);tau.arm+=torque(pA,BODYP,BODYF,AX);tau.bucket+=torque(pK,BODYP,BODYF,AX)}
+  bodyForce2();if(BODYF.lengthSq()>1){tau.boom+=torque(pB,BODYP,BODYF,AX);tau.arm+=torque(pA,BODYP,BODYF,AX);tau.bucket+=torque(pK,BODYP,BODYF,AX)}
   if(PLOWF.lengthSq()>1){tau.boom+=torque(pB,PLOWP,PLOWF,AX);tau.arm+=torque(pA,PLOWP,PLOWF,AX);tau.bucket+=torque(pK,PLOWP,PLOWF,AX)}
   const tauS=torque(pS,tip,Fs,UPW);
   // basınç ve tahliye
@@ -1610,20 +1610,20 @@ function gdBlock0(x,z,rad){if(!ACT.gd)return false;const dx=x-GD.x,dz=z-GD.z,c=M
 const GDE=[];for(let q=0;q<=14;q++)GDE.push(new V3(0.05,0,1.83-q*3.66/14));
 function gdPen(){let m=1e9;for(const p of GDE){_p1.copy(p).applyMatrix4(gdB.matrixWorld);const k=T.near(_p1.x,_p1.z);if(k>=0&&itop(k)>-1e8)m=Math.min(m,_p1.y-itop(k))}return m}
 // Bıçak toprağı keser; açılı bıçakta kesilen toprak bıçak boyunca arka uca kayar ve orada sıra (windrow) oluşturur
-function gdSoil(dt){const v=GD.v,lead=GD.ang>=0?1:-1,n=GDE.length;let carry=0,cmf=0,cutVol=0,cutS=0,rockHit=0;
+function gdSoil(dt){GDKR=0;GDK=-1;const v=GD.v,lead=GD.ang>=0?1:-1,n=GDE.length;let carry=0,cmf=0,cutVol=0,cutS=0,rockHit=0;
   _p2.set(1,0,0).transformDirection(gdB.matrixWorld);const nx=_p2.x,nz=_p2.z;
   _p2.set(0,0,-lead).transformDirection(gdB.matrixWorld);const tx=_p2.x,tz=_p2.z;
   const kc=Math.min(0.88,Math.abs(Math.sin(GD.ang))*1.8);let lx=0,lz=0;
   for(let qq=0;qq<n;qq++){const q=lead>0?qq:n-1-qq;_p1.copy(GDE[q]).applyMatrix4(gdB.matrixWorld);lx=_p1.x;lz=_p1.z;const k=T.near(_p1.x,_p1.z);
     if(k>=0){const h=T.h[k];if((AS[k]||T.cc[k]>0)&&h-T.b[k]<0.08){if(h>_p1.y+0.03&&Math.abs(v)>0.2&&Math.random()<0.15)asBreak(k,_p1.x,_p1.z,0,0)}else if(h>_p1.y&&!(T.c[k]>0.5&&v<0.05)){if(_p1.y<T.b[k]-0.03)rockHit++;const tgt=Math.max(_p1.y,flK(k));
       if(h>tgt){const rem=h-tgt,mf=T.matF(k),sk=sigAt(k),vol=rem*DX*DX*cutMul(k);T.h[k]=tgt;T.cp[k]*=rem>0.15?0.2:0.7;T.touch(k);
-        cutVol+=rem*DX*DX;cutS+=rem*DX*DX*sk;carry+=vol;cmf+=mf*vol}}}
+        cutVol+=rem*DX*DX;cutS+=rem*DX*DX*sk;carry+=vol;if(rem>GDKR){GDKR=rem;GDK=k}cmf+=mf*vol}}}
     if(carry>1e-6){const d=carry*(1-kc),m=cmf/carry;pushDep(_p1.x+nx*0.12,_p1.z+nz*0.12,nx,nz,d,m);carry-=d;cmf-=m*d}}
   if(carry>1e-6)pushDep(lx+tx*0.25,lz+tz*0.25,tx*0.7+nx*0.3,tz*0.7+nz*0.3,carry,cmf/carry);
   let vp=0;for(let q=0;q<n;q+=2)for(const f of[0.35,0.75,1.15]){_p1.copy(GDE[q]).applyMatrix4(gdB.matrixWorld);const y=_p1.y,h=T.sample(_p1.x+nx*f,_p1.z+nz*f);if(h>y)vp+=Math.min(1.2,h-y)*0.52*0.4}
   GD.vpile=vp;if(rockHit&&!GD.rock&&Math.abs(v)>0.2){shk('gd',-0.1*Math.min(1,Math.abs(v)/2),(Math.random()-.5)*0.05,0.04);sfx.scrapeRock()}GD.rock=rockHit;
   if(cutVol>0.0005&&Math.random()<0.35){_p1.copy(GDE[lead>0?n-1:0]).applyMatrix4(gdB.matrixWorld);spray(_p1.x,_p1.y+0.2,_p1.z,2,cmf/Math.max(1e-6,carry)||0,0.8,0.6,tx,tz)}
-  const A=Math.abs(v)>0.05?cutVol/(Math.abs(v)*dt):0;GD.cut+=((cutVol>0?cutS/cutVol*Math.min(A,1.5):0)-GD.cut)*Math.min(1,dt*6)}
+  const A=Math.abs(v)>0.05?cutVol/(Math.abs(v)*dt):0;GD.cut+=(gdCutF(nx,nz)-GD.cut)*Math.min(1,dt*6)}
 function gdHitOthers(nx,nz,ny){const c=Math.cos(ny),s=Math.sin(ny);
   for(const a of[4.8,2.4,0,-2.4,-4.7]){const px=nx+c*a,pz=nz-s*a;
     if(ACT.ex&&Math.hypot(px-ex.x,pz-ex.z)<3.7)return true;if(ACT.dz&&Math.hypot(px-DZ.x,pz-DZ.z)<4.0)return true;
@@ -3138,7 +3138,7 @@ function toothForces(dt){CUTF.set(0,0,0);let dmax=0,km=-1,alm=0,pen=0;const w=1.
     const P=props(k),q=rhoL(ex.mf||0)*GRAV*fill*0.45;
     wedgeF(d,w,al,P.phi,P.del,P.c,P.c*0.5,P.rho,q,sp,_wo);
     // dişin ucu: zemine girerken uçta taşıma gücü direnci (Terzaghi: c·Nc + γ·d·Nq), uç alanı ~0.003 m²
-    const Nq=Math.exp(Math.PI*Math.tan(P.phi))*Math.tan(Math.PI/4+P.phi/2)**2,pp=(P.c*9+P.rho*GRAV*d*Nq)*0.003*Math.max(0,atk);
+    const Nq=Math.exp(Math.PI*Math.tan(P.phi))*Math.tan(Math.PI/4+P.phi/2)**2,pp=(P.c*9+P.rho*GRAV*d*Nq)*0.012*Math.max(0,atk);
     // diş ekseni harekete dik ya da ters ise kama yalnızca dişin dar kesitinde oluşur (kova gövdesinin direnci ayrıca hesaplanır)
     const fa=atk>0?0.25+0.75*atk:0.2;CUTF.addScaledVector(_x,-(_wo[0]*fa+pp)).addScaledVector(_y,_wo[1]*fa);pen+=pp;
     if(d>dmax){dmax=d;km=k;alm=al}}
@@ -3370,19 +3370,20 @@ function bucketStep(dt){
       if(i<0){const c=bedLocalAny(_bsp.x,_bsp.y-1,_bsp.z);if(c){useTruck(c);Bed.deposit(_bx,_bz,v,BKST.mf||0)}else T.deposit(_bsp.x,_bsp.z,v,BKST.mf||0)}BKST.acc-=v;if(i<0&&v<vr*0.98)break}}
   bkScoop()}
 // görsel yığın: kesitin dolu kısmı (ve tepe) kova genişliğinde
-let heapM=null;const HEAPMAT=TOON('#7a5838');
+let heapM=null;const HEAPMAT=TOON('#7a5838',{flatShading:true});
 function heapColor(mf){return mf>2.5?'#a8763e':mf>1.9?'#9c9488':mf>1.3?'#8e8a82':mf>0.6?'#c9a66b':mf>0.12?'#b0623a':'#7a5838'}
 function bkHeapDraw(){const V=CUTACC,now=performance.now();if(now-BKST.t<60)return;BKST.t=now;const s2=EXSC*EXSC*BKW*EXSC;
-  if(V<0.01||ex.tool!=='bucket'){if(heapM)heapM.visible=false;return}
+  if(V<0.01||ex.tool!=='bucket'){if(heapM)heapM.visible=false;hclMesh.visible=false;return}
   if(Math.abs(V-BKST.lastV)<0.004&&Math.abs(BKST.gx-BKST.lastG)<0.01&&heapM&&heapM.visible)return;BKST.lastV=V;BKST.lastG=BKST.gx;
   bkCapacity();const gx=BKST.tg[0],gy=BKST.tg[1];let poly;const Ar=V/s2;
   if(Ar<=BKST.Astr){let lo=-3,hi=BKST.lvl;for(let i=0;i<16;i++){const m=(lo+hi)/2;if(polyArea(clipLow(SHELL,gx,gy,m))<Ar)lo=m;else hi=m}poly=clipLow(SHELL,gx,gy,hi)}
   else{poly=clipLow(SHELL,gx,gy,BKST.lvl);const K=SHELL[0],I=SHELL[SHELL.length-1],extra=Math.min(BKST.heap,Ar-BKST.Astr),cl=Math.hypot(I[0]-K[0],I[1]-K[1]),hh=extra*2/cl;
     const mx=(K[0]+I[0])/2,my=(K[1]+I[1])/2;poly=poly.slice();poly.push([mx-gx*hh,my-gy*hh])}
-  if(poly.length<3){if(heapM)heapM.visible=false;return}
+  if(poly.length<3){if(heapM)heapM.visible=false;hclMesh.visible=false;return}
+  {const R=heapRough(poly,gx,gy);poly=R.poly;heapClods(R.surf,gx,gy,V)}
   const sh=new THREE.Shape();poly.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));const g=new THREE.ExtrudeGeometry(sh,{depth:BKW,bevelEnabled:false});g.translate(0,0,-BKW/2);
   if(!heapM){heapM=new THREE.Mesh(g,HEAPMAT);heapM.castShadow=true;bkG.add(heapM)}else{heapM.geometry.dispose();heapM.geometry=g}
-  HEAPMAT.color.set(heapColor(ex.mf||0)).convertSRGBToLinear();heapM.visible=true}
+  HEAPMAT.color.set(heapColor(ex.mf||0)).convertSRGBToLinear().multiplyScalar(0.82);heapM.visible=true}
 CAP=(polyArea(SHELL)+((Math.hypot(SHELL[SHELL.length-1][0]-SHELL[0][0],SHELL[SHELL.length-1][1]-SHELL[0][1]))**2/4)*0.7)*BKW;var CAP0=CAP;
 // kova gövdesinin gevşek toprağı itme direnci: pasif toprak basıncı (Rankine) ½·γ·z²·Kp·genişlik, noktanın hareketine karşı
 // (eski formül, durunca yol uzunluğu sıfırlandığı için kuvveti en büyüğe çıkarıp kovayı kilitliyordu)
@@ -3395,6 +3396,98 @@ function bodyForce(){BODYF.set(0,0,0);BODYP.set(0,0,0);let ws=0;if(ex.tool!=='bu
     const P=props(k),Kp0=Math.tan(Math.PI/4+P.phi/2)**2,Kp=1+(Kp0-1)*(1-Math.abs(_bm.y)),f=(0.5*P.rho*GRAV*Math.min(z,1.2)**2*Kp+2*P.c*Math.sqrt(Kp)*Math.min(z,1.2))*0.41*push;   // düşey harekette pasif değil yalnız üstündeki toprağın ağırlığı (K≈1)
     BODYF.addScaledVector(_bm,-f);BODYP.addScaledVector(tmp,f);ws+=f}
   if(ws>0)BODYP.divideScalar(ws)}
+
+/* ---------- v0.27: kova/bıçak dalması (sınırsız aşağı kazı) düzeltmesi + düzensiz kova yığını ----------
+   Sorun: (1) kova sırtı sağlam zemine bastırınca birkaç cm'de "göçtü" sayılıp zemin gevşetiliyordu; gevşek toprağın aşağı yönde direnci
+   yalnız üstündeki toprağın ağırlığıydı (K≈1) → kova gevşettiği toprağın içinde neredeyse dirençsiz batıyordu.
+   (2) kova doluyken kesilen toprak yana itiliyordu ama direnç yalnız dişlerin dar kesitindeydi → dolu kova sınırsız iniyordu.
+   (3) dozer/greyder kesme direnci kesit alanı 2.5/1.5 m²'de kırpılıyordu → hiç durmuyor, kendi kestiği çukura girip derinleşiyordu.
+   Şimdi: kova gövdesinin her yüz parçası hareket yönündeki zemine (gevşek ya da sağlam) Terzaghi taşıma gücü (aşağı), Rankine pasif basınç (yatay),
+   örtü ağırlığı (yukarı) ile karşılık görür; kova doluyken ağız düzlemi de kör yüz gibi davranır. Dozer/greyder: kama yöntemi, gerçek kesme derinliğiyle. */
+const BKFACE=[];{const cx=0.6,cy=0.65;for(let i=0;i<SHELL.length-1;i++){const a=SHELL[i],b=SHELL[i+1];let nx=b[1]-a[1],ny=-(b[0]-a[0]);const l=Math.hypot(nx,ny);nx/=l;ny/=l;
+    if(((a[0]+b[0])/2-cx)*nx+((a[1]+b[1])/2-cy)*ny<0){nx=-nx;ny=-ny}
+    for(const t of[0.25,0.75])for(const z of[-0.4,0,0.4])BKFACE.push({l:new V3(a[0]+(b[0]-a[0])*t+nx*0.02,a[1]+(b[1]-a[1])*t+ny*0.02,z),n:new V3(nx,ny,0),A:l*0.5*BKW/3,m:0,p:new V3(),ok:false})}
+  // ağız düzlemi (topuk–dudak kirişi): yalnız kova doluyken
+  const K=SHELL[0],I=SHELL[SHELL.length-1];let nx=I[1]-K[1],ny=-(I[0]-K[0]);const l=Math.hypot(nx,ny);nx/=l;ny/=l;if(((K[0]+I[0])/2-cx)*nx+((K[1]+I[1])/2-cy)*ny<0){nx=-nx;ny=-ny}
+  for(const t of[0.15,0.5,0.85])for(const z of[-0.4,0,0.4])BKFACE.push({l:new V3(K[0]+(I[0]-K[0])*t,K[1]+(I[1]-K[1])*t,z),n:new V3(nx,ny,0),A:l*BKW/9,m:1,p:new V3(),ok:false})}
+const _bfw=new V3(),_bfn=new V3(),_bfm=new V3();var BFDBG={n:0,F:0,mouth:0},BF2M=7;
+function bodyForce2(){BODYF.set(0,0,0);BODYP.set(0,0,0);let ws=0,nn=0,fm=0;if(ex.tool!=='bucket'){for(const p of BKFACE)p.ok=false;BFDBG.F=0;return}
+  const full=ex.fullT>0,s2=EXSC*EXSC;
+  for(const p of BKFACE){_bfw.copy(p.l).applyMatrix4(bkG.matrixWorld);const was=p.ok;_bfm.subVectors(_bfw,p.p);p.p.copy(_bfw);p.ok=true;
+    const k=T.near(_bfw.x,_bfw.z);if(k<0)continue;const h=T.h[k];if(h<=_bfw.y)continue;
+    const intact=T.c[k]>0.5,it=itopL(k);
+    // sağlam zemine giren kabuk noktaları exContact'ta (göçme/kalkma/durma kararıyla) hesaplanır; burada gevşek katman ve dolu ağız
+    if(!p.m&&(intact||_bfw.y<it-0.03))continue;
+    let ml=was?_bfm.length():0;if(ml<1e-5){_bfm.copy(vdem);ml=_bfm.length();if(ml<1e-3)continue}_bfm.divideScalar(ml);
+    _bfn.copy(p.n).transformDirection(bkG.matrixWorld);const push=_bfm.dot(_bfn);if(push<=0.05)continue;
+    const P=props(k),loc=!intact&&!p.m,tp=Math.tan(P.phi)*(loc?2/3:1),cB=P.c*(loc?2/3:1),ph=Math.atan(tp),Nq=Math.exp(Math.PI*tp)*Math.tan(Math.PI/4+ph/2)**2,Nc=(Nq-1)/Math.max(0.05,tp),Ng=2*(Nq+1)*tp,Kp=Math.tan(Math.PI/4+P.phi/2)**2;   // gevşek zeminde yerel kayma göçmesi (Terzaghi: tanφ'=⅔tanφ, c'=⅔c)
+    const z=Math.min(1.6,h-_bfw.y),g=P.rho*GRAV,B=0.6*EXSC;
+    const qb=cB*Nc+g*z*Nq+0.5*g*B*Ng,          // aşağı: taşıma gücü
+          qp=g*(z+0.15)*Kp+2*P.c*Math.sqrt(Kp),   // yatay: pasif basınç
+          qu=g*z+P.c;                             // yukarı: örtü ağırlığı + kohezyon
+    let f;if(!(BF2M&(p.m?(full?4:2):1)))continue;
+    if(p.m&&!full){// boş kova ağzıyla aşağı dalma (yalnız düşey bileşen; normal sürüklemede diş kaması zaten hesaplanıyor): toprak kovaya girer; direnç yan plaka/dudak kenarlarının taşıma gücü + kova içindeki toprağın duvarlara sürtünmesi
+      const fill=Math.min(1,CUTACC/Math.max(0.05,BKST.capEff||CAP)),tau=P.c*0.5+g*z*0.5*Math.tan(P.del);
+      const dn=Math.max(0,-_bfm.y);f=dn*push*((P.c*Nc+g*z*Nq)*0.15/9+tau*4.0*fill/9+2*Math.min(z,1.4)*1.38*(P.c+0.5*g*z*Math.tan(P.phi))/9)*s2*Math.min(1,z/0.05)}   // + yan plakaların kestiği iki düşey kayma yüzeyi
+    else if(p.m){// dolu kova ağzı: yalnız aşağı dalarken kör yüz (taşıma gücü); döndürme/sürüklemede ağızdaki malzeme kovayla birlikte döner, dudak keser
+      const dn=Math.max(0,-_bfm.y-0.3)/0.7;f=dn*qb*p.A*s2*push*Math.min(1,z/0.05)}
+    else{const dn=Math.max(0,-_bfm.y),up=Math.max(0,_bfm.y),q=dn*qb+up*qu+(1-dn-up)*qp;f=q*p.A*s2*push*Math.min(1,z/0.05)}
+    if(f<1)continue;
+    BODYF.addScaledVector(_bfm,-f);BODYP.addScaledVector(_bfw,f);ws+=f;nn++;if(p.m)fm+=f}
+  if(ws>0)BODYP.divideScalar(ws);
+  // tek adımda aşırı sıçramayı önle (zemin tepkisi silindir tahliyesiyle sınırlanır, burada yalnızca sayısal üst sınır)
+  const L=BODYF.length(),Lm=2.5e6*EXSC**2;if(L>Lm)BODYF.multiplyScalar(Lm/L);
+  BFDBG.n=nn;BFDBG.F=BODYF.length();BFDBG.mouth=fm}
+
+/* dozer / greyder: bıçak önündeki kama (McKyes), gerçek kesme derinliği d = kesit alanı / bıçak genişliği */
+var DZK=-1,DZKR=0,DZUND=0,GDK=-1,GDKR=0;const _dzw=[0,0];
+function bladeCutF(A,W,al,k){if(k<0||A<=1e-4)return 0;const P=props(k),d=Math.min(2.2,A/W);wedgeF(d,W,al,P.phi,P.del,P.c,P.c*0.5,P.rho,0,0,_dzw);return Math.hypot(_dzw[0],_dzw[1])}
+
+/* ---------- kova yığını: düzensiz yüzey + topaklar ---------- */
+const HCL={n:90,u:new Float32Array(90),z:new Float32Array(90),s:new Float32Array(90),r:[],c:[]};
+{let sd=91;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  for(let i=0;i<HCL.n;i++){HCL.u[i]=rnd();HCL.z[i]=(rnd()-0.5)*(BKW-0.16);HCL.s[i]=0.03+0.085*Math.pow(rnd(),1.8);HCL.r.push(new THREE.Euler(rnd()*6.3,rnd()*6.3,rnd()*6.3));HCL.c.push(0.62+rnd()*0.4)}}
+const hclMesh=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),TOON('#ffffff'),HCL.n);hclMesh.castShadow=true;hclMesh.frustumCulled=false;hclMesh.visible=false;
+{const c=new THREE.Color(1,1,1);for(let i=0;i<HCL.n;i++)hclMesh.setColorAt(i,c)}
+let hclAdded=false;const _hm=new THREE.Matrix4(),_hq=new THREE.Quaternion(),_hp=new V3(),_hs=new V3(),_hc=new THREE.Color();
+// sabit gürültü (aynı noktada her karede aynı) — yüzeyin titrememesi için
+const hnoise=x=>{const s=Math.sin(x*12.9898)*43758.5453;return s-Math.floor(s)};
+function shellDist(p){let best=1e9;for(let i=0;i<SHELL.length;i++){const a=SHELL[i],b=SHELL[(i+1)%SHELL.length],ex_=b[0]-a[0],ey=b[1]-a[1],L2=ex_*ex_+ey*ey;
+  const t=Math.max(0,Math.min(1,((p[0]-a[0])*ex_+(p[1]-a[1])*ey)/L2)),dx=p[0]-a[0]-ex_*t,dy=p[1]-a[1]-ey*t;best=Math.min(best,dx*dx+dy*dy)}return Math.sqrt(best)}
+// çokgende serbest yüzey kenarlarını (kabuk üzerinde olmayan) bul, alt bölüp düzensizleştir; topaklar bu yüzey boyunca dizilir
+function heapRough(poly,gx,gy){const out=[],surf=[];
+  for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];out.push(a);const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    if(L<0.05||shellDist(mid)<0.01)continue;
+    const n=Math.max(3,Math.round(L/0.09));surf.push([a,b]);
+    for(let j=1;j<n;j++){const t=j/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,e=Math.sin(Math.PI*t);   // kenarlarda (kabuğa değdiği yerde) sıfır
+      const r=(hnoise(j*1.7+n*0.31)-0.45)*0.075*e+(hnoise(j*5.3+2.1)-0.5)*0.03*e;out.push([x-gx*r,y-gy*r])}}
+  return {poly:out,surf}}
+function heapClods(surf,gx,gy,V){if(!hclAdded){bkG.add(hclMesh);hclAdded=true}
+  if(!surf.length||V<0.04){hclMesh.visible=false;return}
+  let tot=0;const lens=surf.map(([a,b])=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);tot+=l;return l});
+  const base=new THREE.Color(heapColor(ex.mf||0)).convertSRGBToLinear(),show=Math.min(HCL.n,Math.round(20+V*45));
+  for(let i=0;i<HCL.n;i++){if(i>=show){_hm.makeScale(0,0,0);hclMesh.setMatrixAt(i,_hm);continue}
+    let u=HCL.u[i]*tot,si=0;while(si<lens.length-1&&u>lens[si]){u-=lens[si];si++}const[a,b]=surf[si],t=Math.min(1,u/lens[si]);
+    const s=HCL.s[i]*(0.6+0.4*Math.sin(Math.PI*t));_hp.set(a[0]+(b[0]-a[0])*t-gx*s*0.35,a[1]+(b[1]-a[1])*t-gy*s*0.35,HCL.z[i]);
+    _hq.setFromEuler(HCL.r[i]);_hs.set(s,s*0.75,s*0.9);_hm.compose(_hp,_hq,_hs);hclMesh.setMatrixAt(i,_hm);
+    _hc.copy(base).multiplyScalar(HCL.c[i]);hclMesh.setColorAt(i,_hc)}
+  hclMesh.instanceMatrix.needsUpdate=true;if(hclMesh.instanceColor)hclMesh.instanceColor.needsUpdate=true;hclMesh.visible=true}
+// bıçağın hemen önündeki zeminin ortalama kesme derinliği: sağlam kısım (gevşek örtünün altındaki) sağlam zemin özellikleriyle, gevşek kısım gevşek özellikleriyle;
+// ilk arazi kotunun üstündeki yığın ayrıca 'vpile' ile hesaplanır. Hıza bağlı değil: ızgara adımı sıçraması olmaz, durunca da yüz direnci kalır
+function bladeF2(dI,dT,W,al,k){if(k<0||dT<=0.005)return 0;let F=0;const c0=T.c[k];
+  if(dI>0.005){T.c[k]=1;const P=props(k);T.c[k]=c0;wedgeF(Math.min(2.2,dI),W,al,P.phi,P.del,P.c,P.c*0.5,P.rho,0,0,_dzw);F+=Math.hypot(_dzw[0],_dzw[1])}
+  if(dT-dI>0.005&&c0<0.5){const P=props(k);wedgeF(Math.min(2.2,dT),W,al,P.phi,P.del,P.c,P.c*0.5,P.rho,0,0,_dzw);let f=Math.hypot(_dzw[0],_dzw[1]);
+    if(dI>0.005){wedgeF(Math.min(2.2,dI),W,al,P.phi,P.del,P.c,P.c*0.5,P.rho,0,0,_dzw);f-=Math.hypot(_dzw[0],_dzw[1])}F+=Math.max(0,f)}
+  return F}
+function cutDepthAt(kk,y,cap){const top=Math.min(T.h[kk],T.h0[kk]+0.05);return[Math.max(0,Math.min(cap,Math.min(top,itopL(kk))-y)),Math.max(0,Math.min(cap,top-y))]}
+function dzCutF(){let sI=0,sT=0,n=0,dm=-1,km=-1;for(let zs=-2.0;zs<=2.01;zs+=0.5){const ye=DZ.bl+DZ.tilt*(zs/4.3);let dI=0,dT=0,k=-1;
+    for(const xl of[4.05,4.45]){_p1.set(xl,ye,zs);dzG.localToWorld(_p1);const kk=T.near(_p1.x,_p1.z);if(kk<0||((AS[kk]||T.cc[kk]>0)&&T.h[kk]-T.b[kk]<0.08))continue;const d=cutDepthAt(kk,_p1.y,1.5);if(d[1]>=dT){dI=d[0];dT=d[1];k=kk}}
+    if(k<0)continue;n++;sI+=dI;sT+=dT;if(dT>dm){dm=dT;km=k}}
+  return n?bladeF2(sI/n,sT/n,4.3,55*DEG,km):0}
+function gdCutF(nx,nz){let sI=0,sT=0,n=0,dm=-1,km=-1;for(let q=0;q<GDE.length;q++){_p1.copy(GDE[q]).applyMatrix4(gdB.matrixWorld);let dI=0,dT=0,k=-1;
+    for(const f of[0.3,0.65]){const kk=T.near(_p1.x+nx*f,_p1.z+nz*f);if(kk<0||((AS[kk]||T.cc[kk]>0)&&T.h[kk]-T.b[kk]<0.08))continue;const d=cutDepthAt(kk,_p1.y,1.2);if(d[1]>=dT){dI=d[0];dT=d[1];k=kk}}
+    if(k<0)continue;n++;sI+=dI;sT+=dT;if(dT>dm){dm=dT;km=k}}
+  const W=3.66*Math.max(0.5,Math.abs(Math.cos(GD.ang)));return n?bladeF2(sI/n,sT/n,W,50*DEG,km):0}
 
 /* ---------- Makine seçimi ve motorlar ---------- */
 const ACT={ex:true,dz:true,tr:true,sh:true,mt:true,gd:true},MORD=['ex','ex2','dz','tr','sh','mt','gd','dr','ch','pv','rl','pk','hv','wl','lb'];
@@ -3636,7 +3729,7 @@ function step(dt){const u=(MACH==='ex'&&started&&!WALK.on&&ex.eng===2)?readInput
     {const nowB=performance.now();if(nowB-(ex.lastBump||0)>180){ex.lastBump=nowB;const A=0.05+0.16*Math.min(1,sv),sg=(v0.boom+0.4*v0.arm)<0?1:-1,cs=Math.cos(ex.swing),sn=Math.sin(ex.swing);
       shk('ex',A*cs*sg,-A*sn*sg*0.8+v0.swing*0.12,0.06*Math.min(1,sv));if(col.what==='truck')shk(col.tid,A*0.5*(col.tid==='mt'?0.3:1),(Math.random()-.5)*A,-0.05)}}
     const now2=performance.now();
-    if(col.n>cb){if(col.what!=='arm'&&now2-ex.lastHit>450)sfx.hit(Math.min(1,sv*1.2),col.what);ex.lastHit=now2}
+    if(col.n>cb){if(col.what!=='arm'&&now2-ex.lastHit>450)sfx.hit(Math.min(1,sv*1.2),col.what);ex.lastHit=now2;if(col.what==='self'&&now2-(ex.lastSelfT||0)>4000){ex.lastSelfT=now2;toast('Kova makineye dayanıyor: önce kolu aç (W) ya da kovayı aç (→)','self')}}
     else{if(now2-ex.lastRock>450)sfx.scrapeRock();ex.lastRock=now2}}
   // kalkmış makine kendi ağırlığıyla iner; kova taşıyorsa havada kalır
   if(ex.liftHold>0)ex.liftHold-=dt;
