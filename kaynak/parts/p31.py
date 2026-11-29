@@ -23,6 +23,8 @@ rep("HEAPMAT.color.set(heapColor(ex.mf||0)).convertSRGBToLinear();","HEAPMAT.col
 rep('<span class="tag">prototip v0.26</span>','<span class="tag">prototip v0.27</span>')
 # kova/kol makinenin kendisine (palet/üst yapı) dayanınca neden hareket etmediği söylenir
 rep("if(col.n>cb){if(col.what!=='arm'&&now2-ex.lastHit>450)sfx.hit(Math.min(1,sv*1.2),col.what);ex.lastHit=now2}","if(col.n>cb){if(col.what!=='arm'&&now2-ex.lastHit>450)sfx.hit(Math.min(1,sv*1.2),col.what);ex.lastHit=now2;if(col.what==='self'&&now2-(ex.lastSelfT||0)>4000){ex.lastSelfT=now2;toast('Kova makineye dayanıyor: önce kolu aç (W) ya da kovayı aç (→)','self')}}")
+rep("  bucketStep(dt)}\n\n/* ---------- Palet izleri","  bucketStep(dt);wallStep(dt)}\n\n/* ---------- Palet izleri")
+rep('<span class="tag">prototip v0.27</span>','<span class="tag">prototip v0.27.1</span>')
 M='/* ---------- Makine seçimi ve motorlar ---------- */'
 rep(M,open(P+'v25e.js').read()+'\n'+M)
 open(p,'w').write(s);print('p31 ok')
