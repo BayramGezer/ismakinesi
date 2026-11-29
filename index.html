@@ -91,7 +91,7 @@ body,button,.touch,.stick,.panel,.btns{-webkit-user-select:none;user-select:none
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
-<div class="top"><h1>İş makinesi · altın madeni</h1><span class="tag">prototip v0.27.1</span></div>
+<div class="top"><h1>İş makinesi · altın madeni</h1><span class="tag">prototip v0.28</span></div>
 <aside class="panel gauges">
   <div class="g"><label><span id="lB">Kova</span> <b id="tB">0.00 m³</b></label><div class="bar"><i id="gB"></i></div></div>
   <div class="g"><label>Kamyon <b id="tT">0.0 m³ · 0.0 t</b></label><div class="bar"><i id="gT" class="grn"></i></div></div>
@@ -1500,7 +1500,7 @@ function soil(dt){nO.copy(NOPEN).transformDirection(bkG.matrixWorld);let cutV=0;
     // kova sırtı ve arm yerinde (sıkı) toprağı kesmez: bastırınca direnç oluşur, yalnızca gevşek toprağı yana iter
     if(!tooth&&T.c[k]>0.5)return;
     const sk=sigAt(k),mf=T.matF(k),wasI=T.c[k]>0.5,sod=wasI&&Math.abs(hs-T.h0[k])<0.05&&T.w[k]<0.45&&!(FIELDK&&FIELDK[k]);let vol=rem*DX*DX*cutMul(k);T.h[k]=tgt;T.cp[k]*=rem>0.15?0.2:0.7;T.touch(k);const sp=Math.hypot(vx,vy,vz);cutV=Math.max(cutV,sp);
-    if(tooth)CUT.D=Math.max(CUT.D,hs-ty);
+    if(tooth){CUT.D=Math.max(CUT.D,hs-ty);TCUT=0.3}
     const bv=rem*DX*DX*(tooth?1:1.6);CUT.V+=bv;CUT.S+=bv*sk;
     const vn=vx*nO.x+vy*nO.y+vz*nO.z;
     // kova ağzı yönünde kesilen toprak kovaya girer; kovada yer yoksa önüne itilir
@@ -3281,7 +3281,7 @@ liInit();
    Freq ≤ Fcap < Fs → makinenin önü kalkar (hızı silindir hızıyla sınırlı, adım başına en fazla 0.15 rad/s)
    aksi halde → silindir durur, tahliye valfi açar. Tepki kuvveti (PLOWF) temas noktasından hidroliğe aktarılır, temas bitince yumuşakça söner. */
 const _fc=new V3(),_mv=new V3(),_dirF=new V3(),PLOWF=new V3(),PLOWP=new V3(),_cp=new V3(),_upv=new V3(0,1,0),_rdv=new V3(),_pvv=new V3(),_cgv=new V3();
-var CONT={Fs:0,Fcap:0,Freq:0,mode:-1,n:0,d:0};
+var CONT={Fs:0,Fcap:0,Freq:0,mode:-1,n:0,d:0},PENJ='',TCUT=0;
 function exMassMoment(piv,dir){const s=EXSC,s3=s*s*s;let M=0;const add=(m,p)=>{M+=m*GRAV*((p.x-piv.x)*dir.x+(p.z-piv.z)*dir.z)};
   add(9500*s3,chassis.position);_cgv.set(-0.75*s,1.2*s,0).applyMatrix4(upper.matrixWorld);add(8600*s3,_cgv);
   for(const[f,p,m]of[[boomG,[2.8,0.35],1700*s3],[armG,[1.1,0.05],950*s3],[bkG,[0.6,0.7],(ex.tool==='hammer'?1900:780)*s3],[bkG,[0.6,0.7],ex.load*rhoL(ex.mf||0)]]){_cgv.set(p[0],p[1],0).applyMatrix4(f.matrixWorld);add(m,_cgv)}return M}
@@ -3290,7 +3290,7 @@ function exContact(){let n=0,dmax=0;const pts=[];_fc.set(0,0,0);_cp.set(0,0,0);l
     const P=props(k),tp=Math.tan(P.phi),Nq=Math.exp(Math.PI*tp)*Math.tan(Math.PI/4+P.phi/2)**2,Nc=(Nq-1)/Math.max(0.05,tp),Ng=2*(Nq+1)*tp,z=-c;
     // noktanın hareketi: zemine dik bastırma → taşıma gücü (c·Nc + γ·z·Nq + ½γBNγ)·alan; teğet sürtme → sığ kama (sürme direnci)
     _mv.subVectors(tmp,p.p);const ml=_mv.length();let fr=1;if(ml>1e-5){_mv.divideScalar(ml);fr=Math.max(0,-_mv.y)}else _mv.set(0,-1,0);
-    const fn=(P.c*Nc+P.rho*GRAV*z*Nq+0.5*P.rho*GRAV*0.3*Ng)*0.06*Math.min(1,z/0.08);
+    const fn=(P.c*Nc+P.rho*GRAV*z*Nq+0.5*P.rho*GRAV*0.3*Ng)*0.06*(TCUT>0?Math.min(1,z/0.08):Math.min(1,0.5+z/0.04));
     wedgeF(Math.min(z,0.6),0.41,85*DEG,P.phi,P.del,P.c,P.c*0.5,P.rho,0,0,_wo);const ft=Math.hypot(_wo[0],_wo[1]);
     const f=fr*fn+(1-fr)*ft;_fc.addScaledVector(_mv,-f);_cp.addScaledVector(tmp,f);wsum+=f;n++;pts.push([k,tmp.y]);dmax=Math.max(dmax,z)}
   if(wsum>0)_cp.divideScalar(wsum);const Fs=_fc.length();if(Fs>1)_dirF.copy(_fc).divideScalar(Fs);else _dirF.set(0,1,0);
@@ -3508,7 +3508,7 @@ function wallCheck(cx,cz,R){const ci=Math.round((cx-T.ox)/DX),cj=Math.round((cz-
       const w=(a[0]+b[0]+1)*DX,base=Math.max(a[1],b[1]),H=it-base,c=props(k).c,Ha=Math.min(3,w*(1.2+c/20e3));
       if(H>Ha+0.05){if(loosenK(k,Math.min(H-Ha,0.6))>0){n++;i0=Math.min(i0,i);i1=Math.max(i1,i);j0=Math.min(j0,j);j1=Math.max(j1,j)}break}}}
   if(n){T.relax(6,i0-6,i1+6,j0-6,j1+6);WCN+=n}return n}
-function wallStep(dt){WCT+=dt;if(WCT<0.25)return;WCT=0;_p1.copy(TIP).applyMatrix4(bkG.matrixWorld);wallCheck(_p1.x,_p1.z,6*EXSC)}
+function wallStep(dt){TCUT=Math.max(0,TCUT-dt);WCT+=dt;if(WCT<0.25)return;WCT=0;_p1.copy(TIP).applyMatrix4(bkG.matrixWorld);wallCheck(_p1.x,_p1.z,6*EXSC)}
 
 /* ---------- Makine seçimi ve motorlar ---------- */
 const ACT={ex:true,dz:true,tr:true,sh:true,mt:true,gd:true},MORD=['ex','ex2','dz','tr','sh','mt','gd','dr','ch','pv','rl','pk','hv','wl','lb'];
@@ -3738,12 +3738,20 @@ function step(dt){const u=(MACH==='ex'&&started&&!WALK.on&&ex.eng===2)?readInput
   for(const j of['boom','arm','bucket']){ex[j]+=ex.v[j]*dt;const[a,b]=LIM[j];if(ex[j]<a){ex[j]=a;ex.v[j]=0}if(ex[j]>b){ex[j]=b;ex.v[j]=0}}
   pose();
   let ra=rockClear(),col=collisions(),pa=plowClear(),oa=boulderClear();
-  let pen=pa<-0.06&&pa<pb-0.0015;
+  const PTOL=TCUT>0?0.0015:0.0003;let pen=pa<-0.06&&pa<pb-PTOL;
   // kova zemine bastırılınca: hidrolik güç makineyi devrilme kenarı etrafında kaldırır (en fazla ~11°)
   if(pen&&!(oa<-0.02&&oa<ob-0.0015)){const md=exContact();
     if(md===1){pa=plowClear();pen=false}
-    else if(md===2){const l0=ex.lift,A_=exLiftArm(),lmax=Math.min(0.2,l0+0.15*dt);for(let it=0;it<4&&pen&&ex.lift<lmax;it++){ex.lift=Math.min(lmax,ex.lift+(-pa-0.045)/A_);pose();pa=plowClear();pen=pa<-0.06&&pa<pb-0.0015}
+    else if(md===2){const l0=ex.lift,A_=exLiftArm(),lmax=Math.min(0.2,l0+0.15*dt);for(let it=0;it<4&&pen&&ex.lift<lmax;it++){ex.lift=Math.min(lmax,ex.lift+(-pa-0.045)/A_);pose();pa=plowClear();pen=pa<-0.06&&pa<pb-PTOL}
       if(pen){ex.lift=l0;pose();pa=plowClear()}else{ex.lv=0;ra=rockClear();if(ex.lift>0.02&&Math.random()<0.05)sfx.clank&&sfx.clank()}}}
+  if(pen&&!(oa<-0.02&&oa<ob-0.0015)){const cur=[ex.swing,ex.boom,ex.arm,ex.bucket],keep=[0,0,0,0],J=['swing','boom','arm','bucket'],bad=q=>q<-0.06&&q<pb-PTOL;
+    for(let q=0;q<4;q++){if(cur[q]===prev[q])continue;const a=prev.slice();a[q]=cur[q];[ex.swing,ex.boom,ex.arm,ex.bucket]=a;pose();if(!bad(plowClear()))keep[q]=1}
+    let ok=false;if(keep.some(x=>x)){const a=prev.map((v,q)=>keep[q]?cur[q]:v);[ex.swing,ex.boom,ex.arm,ex.bucket]=a;pose();const pq=plowClear();
+      if(!bad(pq)){ok=true;pen=false;pa=pq;for(let q=0;q<4;q++)if(!keep[q])ex.v[J[q]]=0;ra=rockClear();col=collisions();PENJ=keep.join('')}}
+    // kol/kova hareketi tabanı zemine bastırıyorsa: zemin tepkisi bomu yukarı iter (taban zeminde kayar, batmaz) — bom en az ne kadar kalkmalı
+    if(!ok&&(cur[2]!==prev[2]||cur[3]!==prev[3])){for(let db=0.002;db<=0.03;db+=0.002){[ex.swing,ex.boom,ex.arm,ex.bucket]=cur;ex.boom=Math.max(cur[1],prev[1])+db;pose();const pq=plowClear();
+        if(!bad(pq)){ok=true;pen=false;pa=pq;ex.v.boom=Math.max(0,ex.v.boom);ra=rockClear();col=collisions();PENJ='b';break}}}
+    if(!ok){[ex.swing,ex.boom,ex.arm,ex.bucket]=cur;pose();PENJ='x'}}
   if(pen||(oa<-0.02&&oa<ob-0.0015)){{const nowB=performance.now(),sv=Math.abs(ex.v.boom)+Math.abs(ex.v.arm)+Math.abs(ex.v.bucket);if(nowB-(ex.lastBump||0)>250&&sv>0.15){ex.lastBump=nowB;shk('ex',0.08*Math.min(1,sv)*Math.cos(ex.swing),-0.06*Math.min(1,sv)*Math.sin(ex.swing),0.03)}}[ex.swing,ex.boom,ex.arm,ex.bucket]=prev;for(const j of['swing','boom','arm','bucket'])ex.v[j]=0;pose()}
   else if((ra<-0.03&&ra<rb-0.0015)||col.n>cb){const sv=Math.abs(ex.v.swing)+Math.abs(ex.v.boom)+Math.abs(ex.v.arm)+Math.abs(ex.v.bucket),v0={...ex.v};
     [ex.swing,ex.boom,ex.arm,ex.bucket]=prev;for(const j of['swing','boom','arm','bucket'])ex.v[j]=-v0[j]*0.22;pose();
