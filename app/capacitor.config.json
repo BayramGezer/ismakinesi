@@ -1,0 +1,12 @@
+{
+  "appId": "com.bayramgezer.ismakinesi",
+  "appName": "Heavy Ground",
+  "webDir": "www",
+  "backgroundColor": "#0a0d13",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile"
+  }
+}

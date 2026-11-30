@@ -5,7 +5,7 @@ index.html tek dosya; bu klasör onu üreten yamaları içerir.
 ## Derleme
 ```
 cp kaynak/v015b.html index.html
-for f in p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35; do python3 kaynak/parts/$f.py; done
+for f in p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36; do python3 kaynak/parts/$f.py; done
 ```
 Yamalar `/home/claude/ekskavator/index.html` ve `/home/claude/ekskavator/parts/` yollarını kullanır; başka yerde derlerken yolları düzelt.
 Her yama `rep(a,b,cnt)` ile tam metin değiştirir ve eşleşme sayısını doğrular.
@@ -20,3 +20,10 @@ Sözdizimi: en uzun `<script>` bloğunu çıkar, `node --check` ile denetle.
 `test/fiz.py`: görev tanımındaki 9 testi ve adım süresini ölçer (kütle defteri dahil). Sonuçlar `/tmp/fiz.json`.
 `test/jump2.py`: kepçe-zemin teması / zıplama testi (6 senaryo: makine kalkma açısı, adım başı sıçrama, salınım, kuvvet sıçraması, tahliye oranı).
 `test/kova.py`: 6 noktada operatör sırası (bom indir → arm+kepçe → kepçe kapat → bom kaldır → dön → boşalt), her adımda kova yükü.
+
+## App Store (iOS) paketi — `app/`
+- `app/app.json`: uygulama adı, paket kimliği, sürüm. İsim değişince burası + `capacitor.config.json` + `ios/App/App/Info.plist` (CFBundleDisplayName).
+- `app/release.py`: `index.html` → `app/www/` (three.js ve yazı tipleri gömülü, yorumlar silinir, prototip etiketi/QR kalkar, yasaklı marka kelimesi denetimi).
+- `.github/workflows/ios.yml`: GitHub'ın Mac makinesinde derler. Elle çalıştırıp "upload" işaretlenirse App Store Connect'e yükler (TestFlight).
+  Gerekli gizli değişkenler (Settings → Secrets → Actions): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (.p8 dosyasının içeriği), `APPLE_TEAM_ID`.
+- `privacy.html`: gizlilik politikası (App Store'da istenen adres).

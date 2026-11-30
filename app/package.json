@@ -1,0 +1,20 @@
+{
+  "name": "ismakinesi-app",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "www": "python3 release.py"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/share": "^9.0.2",
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/assets": "^4.0.0",
+    "terser": "^5.51.4"
+  }
+}
