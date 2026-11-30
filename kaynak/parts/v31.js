@@ -83,8 +83,12 @@ async function svGz(str){if(typeof CompressionStream==='undefined')return new Bl
 async function svGunz(blob){const b=new Uint8Array(await blob.slice(0,2).arrayBuffer());if(b[0]===0x1f&&b[1]===0x8b){if(typeof DecompressionStream==='undefined')throw new Error('Bu tarayıcı sıkıştırılmış kaydı açamıyor');
   return await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).text()}return await blob.text()}
 async function svExport(slot){let o;try{o=slot?await svGet(slot):svCapture()}catch(e){o=null}if(!o){toast('Aktarılacak kayıt yok','sv');return}
-  const blob=await svGz(svEnc(o)),d=new Date(o.date),p=n=>String(n).padStart(2,'0');
+  const d=new Date(o.date),p=n=>String(n).padStart(2,'0');
   const name='IsMakinesi_'+(o.mode==='career'?'kariyer':'serbest')+'_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.ismkayit';
+  // claude.ai artifact görünümünde doğrudan indirme yok: platformun downloads yeteneği (izin listesinde .json var, sıkıştırmasız)
+  const dl=(window.claude&&typeof window.claude.use==='function')?await window.claude.use('downloads').catch(()=>null):null;
+  if(dl){try{await dl.save({filename:name.replace('.ismkayit','.json'),data:svEnc(o)});toast('📤 '+name.replace('.ismkayit','.json'),'sv')}catch(e){toast(e&&e.code==='declined'?'Dosyaya aktarma iptal edildi':'Bu görünümde dosya indirilemiyor; oyunu tarayıcıda (site) aç','sv')}return}
+  const blob=await svGz(svEnc(o));
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('📤 '+name+' ('+(blob.size/1048576).toFixed(1)+' MB)','sv')}
 function svImport(){const inp=document.createElement('input');inp.type='file';inp.accept='.ismkayit,.json,.gz,application/gzip,application/json';
   inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;try{const o=svDec(await svGunz(f));if(!o||o.v!==18||!o.base||!o.terr)throw new Error('geçersiz dosya');
