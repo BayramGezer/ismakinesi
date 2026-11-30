@@ -91,7 +91,7 @@ body,button,.touch,.stick,.panel,.btns{-webkit-user-select:none;user-select:none
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
-<div class="top"><h1>İş makinesi · altın madeni</h1><span class="tag">prototip v0.31</span></div>
+<div class="top"><h1>İş makinesi · altın madeni</h1><span class="tag">prototip v0.32</span></div>
 <aside class="panel gauges">
   <div class="g"><label><span id="lB">Kova</span> <b id="tB">0.00 m³</b></label><div class="bar"><i id="gB"></i></div></div>
   <div class="g"><label>Kamyon <b id="tT">0.0 m³ · 0.0 t</b></label><div class="bar"><i id="gT" class="grn"></i></div></div>
@@ -124,6 +124,7 @@ body,button,.touch,.stick,.panel,.btns{-webkit-user-select:none;user-select:none
   <button id="bTasks" class="car">📋 Görevler (J)</button>
   <button id="bPlant">🏭 Tesis (L)</button>
   <button id="bHoles">🔬 Sondaj (K)</button>
+  <button id="bSave">💾 Kaydet / Yükle (F6)</button>
   <button id="bReset">Araziyi sıfırla</button>
   <button id="bFiz">🔬 Fizik paneli (F9)</button>
   <button id="bRight">⤴ Makineyi doğrult</button>
@@ -137,8 +138,8 @@ body,button,.touch,.stick,.panel,.btns{-webkit-user-select:none;user-select:none
 </div>
 <section id="help" class="help">
   <h2>İş Makinesi Simülatörü</h2>
-  <div class="msel" id="msel"><h3>Oyun modu</h3><div class="modes"><button id="bCar" class="pri">⛏ Kariyer: Altın madeni</button><button id="bCont" class="hidden">▶ Kariyere devam et</button></div>
-    <p class="story">Kariyer: nehir kıyısında tava ile altın ara, sat, makine ve tesis al. Sonra doğudaki kaya platoda sondajla cevheri bul, patlat, kır, liçle, külçe dök. İlerleme tarayıcıya kaydedilir.</p>
+  <div class="msel" id="msel"><h3>Oyun modu</h3><div class="modes"><button id="bCar" class="pri">⛏ Kariyer: Altın madeni</button><button id="bLoadA" class="hidden pri">▶ Devam et</button><button id="bSaves">📂 Kayıtlı oyunlar</button><button id="bCont" class="hidden">▶ Eski kariyer kaydı</button></div>
+    <p class="story">Kariyer: nehir kıyısında tava ile altın ara, sat, makine ve tesis al. Sonra doğudaki kaya platoda sondajla cevheri bul, patlat, kır, liçle, külçe dök. Oyun her dakika otomatik kaydedilir; Ayarlar → Kaydet / Yükle'den 3 ayrı kayıt yeri ve dosyaya aktarma var.</p>
     <h3>Serbest mod: sahaya çıkacak makineler</h3>
     <label><input type="checkbox" id="mEx" checked> Ekskavatör (20 t)</label>
     <label><input type="checkbox" id="mEx2" checked> Büyük ekskavatör (70 t)</label>
@@ -1332,7 +1333,7 @@ function touchUI(){if(!TCH.on)return;const t=$('tbtn');t.innerHTML='';const L=$(
 function dzAuto(){DZ.auto=!DZ.auto;DZ.hY=null;toast(DZ.auto?'Otomatik bıçak açık: kesme kotu sabit tutulur':'Otomatik bıçak kapalı');touchUI()}
 for(const ev of['contextmenu','selectstart','dragstart'])addEventListener(ev,e=>{if(!(e.target&&e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()},{passive:false});
 const tdz=v=>Math.abs(v)<0.12?0:(v-Math.sign(v)*0.12)/0.88;
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='F9'&&!e.repeat){e.preventDefault();fizToggle()}if(/^Arrow|Space/.test(e.code))e.preventDefault();if(e.code==='KeyV'&&!e.repeat)toggleCam();if(!e.repeat&&started){if(e.code==='Digit1'){if(MACH==='ex'&&(ACT.ex2||ACT.ex3))setMach(ACT.ex2&&ACT.ex3?(EXNXT=EXNXT==='ex2'?'ex3':'ex2'):ACT.ex2?'ex2':'ex3');else setMach('ex')}if(e.code==='Digit2')setMach('dz');if(e.code==='Digit3')setMach('tr');if(e.code==='Digit4')setMach('sh');if(e.code==='Digit5')setMach('mt');if(e.code==='Digit6')setMach('gd');{const dk={Digit7:'dr',Digit8:'ch',Digit9:'pv',Digit0:'rl',Minus:'pk',Equal:'hv',Backslash:'wl',IntlBackslash:'wl',BracketRight:'lb'}[e.code];if(dk)setMach(dk)}if(e.code==='KeyX')blastStart();if(e.code==='KeyN'&&!e.repeat)toggleNight();if(e.code==='KeyP')panStart();if(e.code==='KeyT'&&MACH==='dr')toggleHT();if(e.code==='KeyB'&&CAREER())(PNL.cur==='shop'?pnlClose():pnlShop());if(e.code==='KeyJ'&&CAREER())(PNL.cur==='tasks'?pnlClose():pnlTasks());if(e.code==='KeyK')(PNL.cur==='holes'?pnlClose():pnlHoles());if(e.code==='KeyL')(PNL.cur==='plant'?pnlClose():pnlPlant());if(e.code==='Escape')pnlClose();if(e.code==='KeyM')toggleEngine();if(e.code==='KeyT'&&MACH==='ex')setTool({bucket:'hammer',hammer:'grapple',grapple:'bucket'}[ex.tool]);if(e.code==='KeyG'&&MACH==='dz'&&!WALK.on)dzAuto()}});
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='F9'&&!e.repeat){e.preventDefault();fizToggle()}if(/^Arrow|Space/.test(e.code))e.preventDefault();if(e.code==='KeyV'&&!e.repeat)toggleCam();if(!e.repeat&&started){if(e.code==='Digit1'){if(MACH==='ex'&&(ACT.ex2||ACT.ex3))setMach(ACT.ex2&&ACT.ex3?(EXNXT=EXNXT==='ex2'?'ex3':'ex2'):ACT.ex2?'ex2':'ex3');else setMach('ex')}if(e.code==='Digit2')setMach('dz');if(e.code==='Digit3')setMach('tr');if(e.code==='Digit4')setMach('sh');if(e.code==='Digit5')setMach('mt');if(e.code==='Digit6')setMach('gd');{const dk={Digit7:'dr',Digit8:'ch',Digit9:'pv',Digit0:'rl',Minus:'pk',Equal:'hv',Backslash:'wl',IntlBackslash:'wl',BracketRight:'lb'}[e.code];if(dk)setMach(dk)}if(e.code==='KeyX')blastStart();if(e.code==='KeyN'&&!e.repeat)toggleNight();if(e.code==='KeyP')panStart();if(e.code==='KeyT'&&MACH==='dr')toggleHT();if(e.code==='KeyB'&&CAREER())(PNL.cur==='shop'?pnlClose():pnlShop());if(e.code==='F6'){e.preventDefault();PNL.cur==='save'?pnlClose():pnlSave()}if(e.code==='KeyJ'&&CAREER())(PNL.cur==='tasks'?pnlClose():pnlTasks());if(e.code==='KeyK')(PNL.cur==='holes'?pnlClose():pnlHoles());if(e.code==='KeyL')(PNL.cur==='plant'?pnlClose():pnlPlant());if(e.code==='Escape')pnlClose();if(e.code==='KeyM')toggleEngine();if(e.code==='KeyT'&&MACH==='ex')setTool({bucket:'hammer',hammer:'grapple',grapple:'bucket'}[ex.tool]);if(e.code==='KeyG'&&MACH==='dz'&&!WALK.on)dzAuto()}});
 addEventListener('keyup',e=>{keys[e.code]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 const ax=(p,n)=>(keys[p]?1:0)-(keys[n]?1:0);
@@ -2330,16 +2331,17 @@ const SKEY='ismakinesi_kariyer_v17';let SAVT=0,B0=null;
 function saveSoon(){SAVT=Math.min(SAVT,2)}
 function b64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
 function ub64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-function saveGame(){if(!CAREER()||!started)return;try{
-  const idx=[],vh=[],vb=[],vm=[];for(let k=0;k<N*N;k++){if(Math.abs(T.h[k]-T.h0[k])>0.004||T.c[k]<0.5||T.b[k]!==B0[k]||AS[k]){idx.push(k);vh.push(Math.round(T.h[k]*100));vb.push(Math.round(Math.max(-320,Math.min(320,T.b[k]))*100));vm.push(Math.round(Math.max(-300,Math.min(320,T.m[k]))*100))}}
+function capOld(){{
+  const idx=[],vh=[],vb=[],vm=[];if(!SV.noTerr)for(let k=0;k<N*N;k++){if(Math.abs(T.h[k]-T.h0[k])>0.004||T.c[k]<0.5||T.b[k]!==B0[k]||AS[k]){idx.push(k);vh.push(Math.round(T.h[k]*100));vb.push(Math.round(Math.max(-320,Math.min(320,T.b[k]))*100));vm.push(Math.round(Math.max(-300,Math.min(320,T.m[k]))*100))}}
   const cc=new Uint8Array(idx.length);for(let i=0;i<idx.length;i++)cc[i]=(T.c[idx[i]]<0.5?1:0)|(AS[idx[i]]<<1)|(T.cc[idx[i]]>0?8:0);
   const mach={};for(const k of MORD)if(ACT[k]){const o=MOBJ()[k];mach[k]=[+o.x.toFixed(2),+o.z.toFixed(2),+o.yaw.toFixed(3)]}
   const bl=BLD.map(b=>b64(b.alive));const tr=[];for(let i=0;i<TRE.n;i++)if(TRE.st[i]||TRE.stump[i])tr.push([i,+TRE.x[i].toFixed(2),+TRE.z[i].toFixed(2),TRE.dx[i],TRE.dz[i],TRE.st[i],TRE.root[i],TRE.stump[i]]);const logs=TRE.logs,rbs=TRE.rb.map(R=>[R.x,R.z,R.s,R.ry]);
   const o={v:17,eco:ECO,pl:{built:PL.built,feed:PL.feed,pad:PL.pad,pond:PL.pond,slot:PL.slot,sl:PL.sl},pumps:PUMPS,holes:HOLES.map(h=>({x:h.x,z:h.z,y0:h.y0,depth:h.depth,t:h.t,tgt:h.tgt,done:h.done,charged:h.charged,res:h.res,max:h.max})),mach,bl,tr,logs,rbs,pan:[...PAN.dep],
     ti:b64(new Uint8Array(new Int32Array(idx).buffer)),th:b64(new Uint8Array(new Int16Array(vh).buffer)),tb:b64(new Uint8Array(new Int16Array(vb).buffer)),tm:b64(new Uint8Array(new Int16Array(vm).buffer)),tc:b64(cc)};
-  localStorage.setItem(SKEY,JSON.stringify(o));SAVT=45}catch(e){SAVT=90;toast('Kayıt yapılamadı (tarayıcı depolama kapalı ya da dolu)','sv')}}
+  return o}}
 function hasSave(){try{return!!localStorage.getItem(SKEY)}catch(e){return false}}
-function loadGame(){let o;try{o=JSON.parse(localStorage.getItem(SKEY))}catch(e){return false}if(!o||o.v!==17)return false;
+function loadGame(){let o;try{o=JSON.parse(localStorage.getItem(SKEY))}catch(e){return false}if(!o||o.v!==17)return false;return applyOld(o)}
+function applyOld(o){
   Object.assign(ECO,o.eco);Object.assign(PL,{feed:o.pl.feed,pad:o.pl.pad,pond:o.pl.pond,slot:o.pl.slot,sl:o.pl.sl});
   const idx=new Int32Array(ub64(o.ti).buffer),vh=new Int16Array(ub64(o.th).buffer),vb=new Int16Array(ub64(o.tb).buffer),vm=new Int16Array(ub64(o.tm).buffer),cc=ub64(o.tc);
   for(let i=0;i<idx.length;i++){const k=idx[i];T.h[k]=vh[i]/100;T.b[k]=vb[i]/100;T.m[k]=vm[i]/100;T.c[k]=(cc[i]&1)?0:1;AS[k]=(cc[i]>>1)&3;if(!(cc[i]&8)&&T.cc[k]>0){T.cc[k]=0;ROADK[k]=0}}
@@ -2367,7 +2369,7 @@ function v16Frame(dt){WSA+=dt;let n=0;while(WSA>1/30&&n<2){wsStep(1/30);WSA-=1/3
   if(CAREER()){for(const k of MORD){if(!ACT[k])continue;const m=MOBJ()[k];if(m.eng===2){const f=(FUEL[k]||0.05)*(0.25+(m.pow||0));ECO.money-=f*dt;ECO.fuel+=f*dt}}if(ECO.money<0)ECO.money=0;
     ECO.t+=dt;if(frameN%60===0)ECO.price=Math.max(60,Math.min(110,ECO.price*(1+(Math.random()-.5)*0.01)));SAVT-=dt;if(SAVT<=0)saveGame();if(frameN%30===0)taskTick()}
   for(const id of VORD)if(ACT[id])vPose(VEH[id]);
-  if(frameN%10===0)ecoHud()}
+  svTick(dt);if(frameN%10===0)ecoHud()}
 const FUEL={ex2:0.22,ex3:0.38,lb:0.05,wl:0.06,hv:0.05,ex:0.08,dz:0.15,tr:0.08,sh:1.2,mt:0.6,gd:0.08,dr:0.1,ch:0.06,pv:0.06,rl:0.04,pk:0.02};
 function ecoHud(){const e=$('eco');if(!e)return;const ps=panSpot(),pb=$('bPan');if(pb)pb.style.display=ps&&(MACH==='pk'||!CAREER())?'block':'none';
   const nch=HOLES.filter(h=>h.charged).length,nbl=HOLES.filter(h=>h.t==='bl'&&h.done&&!h.charged).length,bb=$('bBlast');bb.style.display='block';{const f=$('bBlastF');if(f){f.style.display=nch&&started?'block':'none';f.textContent='💥 PATLAT ('+nch+')'}}bb.textContent=nch?'💥 Patlat ('+nch+' dolu)':'💥 Patlatma';bb.classList.toggle('pri',nch>0);
@@ -2400,7 +2402,7 @@ function vehTouch(t,L,Rl){L.textContent='Gaz · direksiyon';
   else Rl.textContent='—'}
 function vehHelp(m){return{dr:'Sondaj: R/F direk, Space del, T delik tipi (patlatma/arama), K sonuçlar',ch:'Şarj aracı: patlatma deliğinin yanında dur, Space basılı tut. X ile ateşle',pv:'Finişer: F/↓ tablayı indir, yavaşça sür. Silindirle sıkıştır',rl:'Silindir: taze asfaltın üstünden geç',wl:'Ön yükleyici: kovayı yere indir, yığına sür (dolar), ↑ ile kaldır, kamyonun yanında ← ile boşalt. Kovayı bastırınca ön taraf kalkar',hv:'Harvester: ağaca yaklaş, dur, Space ile kes. Kütükleri ekskavatör ya da dozerle sök',pk:'Pikap: nehir kenarında dur, P ile tava çalkala'}[m]}
 function startMode(mode,cont){MODE=mode;document.body.classList.toggle('career',mode==='career');
-  if(mode==='career'){for(const k of MORD){const el=$('m'+k[0].toUpperCase()+k[1]);if(el)el.checked=(k==='ex'||k==='pk')}
+  if(mode==='career'){for(const k of MORD){const el=$('m'+k[0].toUpperCase()+k.slice(1));if(el)el.checked=(k==='ex'||k==='pk')}
     if(!cont){Object.assign(ECO,{money:300,gold:0,price:85,sold:0,prod:0,pans:0,sluiceG:0,assays:0,best:0,blasts:0,holesBl:0,oreT:0,buyT:0,paved:0,fuel:0,tasks:{},t:0})}}
   start();
   if(mode==='free')freeSetup();
@@ -2879,7 +2881,7 @@ function digSlider(){const w=document.createElement('div');w.className='dsl';w.o
   const l=document.createElement('label');const r=document.createElement('input');r.type='range';r.min='0.5';r.max='2';r.step='0.05';r.value=String(DIGK);
   const upd=()=>{l.textContent='⛏ Kazı zorluğu: '+digName(DIGK)+' ('+DIGK.toFixed(2)+')'};upd();
   r.oninput=()=>{DIGK=parseFloat(r.value);upd();try{localStorage.setItem('ism_digk',String(DIGK))}catch(e){}};w.append(l,r);return w}
-function goMenu(){const car=CAREER();if(!confirm(car?'Ana menüye dönülsün mü? Kariyer kaydedilecek.':'Ana menüye dönülsün mü? Serbest moddaki değişiklikler kaybolur.'))return;if(car){try{saveGame()}catch(e){}}try{sessionStorage.setItem('ism_menu','1')}catch(e){}location.reload()}
+function goMenu(){if(!confirm('Ana menüye dönülsün mü? Oyun otomatik kayda yazılacak.'))return;const go=()=>{SV.noAuto=true;location.reload()};svAuto().then(go,go)}
 /* ---------- Menüler: alt çubuk sade, ayarlar açılır menülerde ---------- */
 const MENU={};
 function mkMenu(key,label,ids){const dd=document.createElement('div');dd.className='dd';dd.id='dd_'+key;const t=document.createElement('button');t.className='ddt';t.textContent=label;const m=document.createElement('div');m.className='menu';
@@ -2900,7 +2902,7 @@ function menuRefresh(){if(!MENU.arac)return;
   {const d=MENU.ayar.dyn;d.innerHTML='';d.append(digSlider(),mbtn('🏠 Ana menü (mod seç)',goMenu),mbtn((NG.on?'☀️ Gündüz':'🌙 Gece')+' (N)',toggleNight,NG.on,true),mbtn((RAIN.on?'☀️ Yağmuru durdur':'🌧 Yağmur')+' (Y)',toggleRain,RAIN.on,true))}}
 (function(){const bar=document.querySelector('.btns');const hid=document.createElement('div');hid.style.display='none';document.body.append(hid);for(const id of['bNight','bRain'])$(id)&&hid.append($(id));
   const keep=['bEng','bWalk','bBlast'];
-  const mm=mkMenu('mach','🚜 Makine ▾',[]),ar=mkMenu('arac','⚙ Araç ▾',['bCam','bTool','bDump']),is=mkMenu('is','💼 İş ▾',['bShop','bTasks','bSell','bPlant','bHoles','bPan']),ay=mkMenu('ayar','☰ Ayarlar ▾',['bSnd','bHelp','bQR','bReset','bFiz','bRight']);
+  const mm=mkMenu('mach','🚜 Makine ▾',[]),ar=mkMenu('arac','⚙ Araç ▾',['bCam','bTool','bDump']),is=mkMenu('is','💼 İş ▾',['bShop','bTasks','bSell','bPlant','bHoles','bPan']),ay=mkMenu('ayar','☰ Ayarlar ▾',['bSave','bSnd','bHelp','bQR','bReset','bFiz','bRight']);
   const bm=$('bMach');bm.remove();MENU.mach.t.id='bMach';MENU.mach.t.classList.add('pri');
   const be=$('bEng'),bw=$('bWalk'),bb=$('bBlast');bar.innerHTML='';bar.append(mm,be,bw,ar,is,ay,bb);
   addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('.dd'))menuClose()});
@@ -3718,6 +3720,119 @@ function liftSolve(pa,pb,PTOL,lmax){let A=exLiftArm();
     ex.lift=Math.min(lmax,ex.lift+Math.max(3e-4,(Math.min(-0.045,pb)-pa)/A));pose();pa=plowClear();const d=(pa-p0)/Math.max(1e-6,ex.lift-l0);if(d>0.3)A=d}
   return pa}
 
+
+/* ==================== v0.32: kayıt sistemi — 3 kayıt yeri + otomatik, serbest mod da, dosyaya aktar/dosyadan yükle ==================== */
+// Kayıtlar IndexedDB'de (localStorage 5 MB'a sığmaz); gzip ile sıkıştırılmış dosya olarak dışa aktarılır.
+// Yükleme sayfayı temiz yeniden açıp oyun başlarken uygulanır (oyun ortasında kısmi durum kalmaz).
+// Eski kayıt (v17, yalnız kariyer) capOld/applyOld ile aynen; üstüne tam hassasiyetli arazi katmanları ve makine durumları eklenir.
+const SV={db:null,t:60,busy:false,slots:['auto','1','2','3'],last:0,ready:null};
+const SVNAME={auto:'Otomatik kayıt',1:'Kayıt 1',2:'Kayıt 2',3:'Kayıt 3'};
+function svDB(){if(SV.ready)return SV.ready;SV.ready=new Promise((res,rej)=>{try{const r=indexedDB.open('ismakinesi_kayit',1);
+  r.onupgradeneeded=()=>{r.result.createObjectStore('slots')};r.onsuccess=()=>{SV.db=r.result;res(SV.db)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return SV.ready}
+async function svPut(k,v){const db=await svDB();return new Promise((res,rej)=>{const tx=db.transaction('slots','readwrite');tx.objectStore('slots').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
+async function svGet(k){const db=await svDB();return new Promise((res,rej)=>{const r=db.transaction('slots').objectStore('slots').get(k);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error)})}
+async function svDel(k){const db=await svDB();return new Promise((res,rej)=>{const tx=db.transaction('slots','readwrite');tx.objectStore('slots').delete(k);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error)})}
+// kayıt yeri bilgisi (liste için hafif): ayrı anahtar 'meta:<slot>'
+async function svMeta(k){try{return await svGet('meta:'+k)}catch(e){return null}}
+
+// ---- durum yakalama ----
+const SVF=['h','h0','b','m','c','w','cp','cc','bo'];
+function svPrim(o){const r={};if(!o)return r;for(const k in o){const v=o[k];const t=typeof v;if(v===null||(t==='number'?isFinite(v):t==='boolean'||t==='string'))r[k]=v}return r}
+function svPrimSet(o,p){if(!o||!p)return;for(const k in p){const v=p[k],w=o[k];if(!(k in o))continue;if(v===null){if(w===null||typeof w!=='object')o[k]=null}else if(w===null||typeof w===typeof v)o[k]=v}}
+function svTerrain(){const n=N*N,idx=[];
+  for(let k=0;k<n;k++){if(T.h[k]!==T.h0[k]||T.c[k]<0.5||T.b[k]!==B0[k]||AS[k]||LI[k]>-1e8||VB[k]>-1e8||LD[k]!==1)idx.push(k)}
+  const m=idx.length,o={n:m,idx:new Int32Array(idx),AS:new Uint8Array(m),RK:new Uint8Array(m),LI:new Float32Array(m),LD:new Float32Array(m),VB:new Float32Array(m),VT:new Float32Array(m),VTM:new Float32Array(m)};
+  for(const f of SVF)o[f]=new Float32Array(m);
+  for(let i=0;i<m;i++){const k=idx[i];for(const f of SVF)o[f][i]=T[f][k];o.AS[i]=AS[k];o.RK[i]=ROADK[k];o.LI[i]=LI[k];o.LD[i]=LD[k];o.VB[i]=VB[k];o.VT[i]=VT[k];o.VTM[i]=VTM[k]}
+  return o}
+function svMachines(){const M={MACH,EXSC};
+  const e=exState();delete e.u;e.tool=ex.tool;M.ex=e;M.cut=[ex.load||0,ex.mf||2.6];
+  if(EXP)M.ex2=JSON.parse(JSON.stringify(EXP));if(EXP3)M.ex3=JSON.parse(JSON.stringify(EXP3));
+  M.dz=svPrim(DZ);M.gd=svPrim(GD);M.sh=svPrim(SH);M.veh={};for(const id of VORD)M.veh[id]=svPrim(VEH[id]);
+  M.tr={};for(const c of TRUCKS){const B=c.Bed;M.tr[c.id]={TRK:svPrim(c.TRK),h:Float32Array.from(B.h),b:Float32Array.from(B.b),m:Float32Array.from(B.m),c:Float32Array.from(B.c)}}
+  M.LBD=svPrim(LBD);if(typeof LGD!=='undefined')M.LGD=svPrim(LGD);if(typeof TRL!=='undefined')M.TRL=svPrim(TRL);
+  if(typeof GRB!=='undefined')M.held=GRB.held.map(h=>TRE.logs.indexOf(h.l)).filter(i=>i>=0);
+  M.world={night:!!NG.on,rain:!!RAIN.on};return M}
+function svCapture(){SV.noTerr=true;let base;try{base=capOld()}finally{SV.noTerr=false}const E0=b64(new Uint8Array(0));base.ti=base.th=base.tb=base.tm=base.tc=E0;
+  return{v:18,mode:MODE,date:Date.now(),base,terr:svTerrain(),mach:svMachines()}}
+function svInfo(o){const ks=Object.keys(o.base.mach||{});return{v:18,mode:o.mode,date:o.date,money:o.base.eco?o.base.eco.money:0,mach:ks.length,cur:(o.mach&&MNAME[o.mach.MACH])||'',cells:o.terr.n}}
+
+// ---- uygulama (yüklemede, start() sonrası) ----
+function svApply(o){
+  applyOld(o.base);
+  const t=o.terr;for(let i=0;i<t.n;i++){const k=t.idx[i];for(const f of SVF)if(t[f])T[f][k]=t[f][i];AS[k]=t.AS[i];ROADK[k]=t.RK[i];LI[k]=t.LI[i];LD[k]=t.LD[i];VB[k]=t.VB[i];VT[k]=t.VT[i];VTM[k]=t.VTM[i];if(VB[k]>-1e8)VLIST.add(k)}
+  OVD=true;T.dirty=true;T.dj0=0;T.dj1=N-1;h0Sync();
+  const M=o.mach;if(M){
+    if(M.ex){exLoad(M.ex);ex.u=null;if(M.ex.tool&&M.ex.tool!==ex.tool)setTool(M.ex.tool);CUTACC=Math.max(0,M.cut?M.cut[0]:0);ex.mf=M.cut?M.cut[1]:ex.mf;CUTMF=CUTACC*ex.mf}
+    if(M.ex2&&EXP){Object.assign(EXP,M.ex2);if(ACT.ex2)parkBuild()}if(M.ex3&&EXP3){Object.assign(EXP3,M.ex3);if(ACT.ex3)inSlot('ex3',parkBuild)}
+    if(typeof M.EXSC==='number'&&Math.abs(M.EXSC-EXSC)>1e-6){const c=exState();exApplyScale(M.EXSC);exLoad(c)}exNames();pose();drawCyls();
+    if(ACT.dz){svPrimSet(DZ,M.dz);dzPose()}if(ACT.gd){svPrimSet(GD,M.gd);gdPose()}if(ACT.sh){svPrimSet(SH,M.sh);shPose()}
+    for(const id of VORD)if(ACT[id]&&M.veh[id]){svPrimSet(VEH[id],M.veh[id]);vPose(VEH[id])}
+    for(const c of TRUCKS){const s=M.tr[c.id];if(!s||!ACT[c.id])continue;svPrimSet(c.TRK,s.TRK);const B=c.Bed;B.h.set(s.h);B.b.set(s.b);B.m.set(s.m);B.c.set(s.c);B.dirty=true;useTruck(c);trkPose()}
+    svPrimSet(LBD,M.LBD);if(M.LGD&&typeof LGD!=='undefined')svPrimSet(LGD,M.LGD);if(M.TRL&&typeof TRL!=='undefined')svPrimSet(TRL,M.TRL);
+    if(typeof lbPose==='function'&&ACT.lb)try{lbPose()}catch(e){}if(typeof lgPose==='function')try{lgPose()}catch(e){}
+    if(M.held&&typeof logRest==='function'){for(const i of M.held){const l=TRE.logs[i];if(l&&!l.tr)try{logRest(l)}catch(e){}}if(typeof logDraw==='function')logDraw()}
+    if(M.world){if(M.world.night!==!!NG.on)toggleNight();if(M.world.rain!==!!RAIN.on)toggleRain()}
+    if(M.MACH&&ACT[M.MACH]&&M.MACH!==MACH)setMach(M.MACH)}
+  syncRows(T,tMesh,tColor,0,0,N-1);T.dj0=1e9;T.dj1=-1;GRD=true;GK0=0;GK1=N*N;wsInit()}
+
+// ---- kaydet ----
+async function svSave(slot,quiet){if(!started||SV.busy)return false;SV.busy=true;
+  try{const o=svCapture();await svPut(slot,o);await svPut('meta:'+slot,svInfo(o));SV.t=60;SV.last=Date.now();if(!quiet)toast('💾 '+SVNAME[slot]+' kaydedildi','sv');return true}
+  catch(e){if(!quiet)toast('Kayıt yapılamadı: tarayıcı depolaması kapalı ya da dolu','sv');SV.t=120;return false}finally{SV.busy=false}}
+function svAuto(){if(started&&!SV.noAuto)return svSave('auto',true);return Promise.resolve(false)}
+function saveGame(){SAVT=1e9;svAuto()}
+function svTick(dt){if(!started)return;SV.t-=dt;if(SV.t<=0){SV.t=60;svAuto()}}
+
+// ---- yükle: sayfayı yeniden aç, açılışta uygula ----
+async function svLoadSlot(slot){if(!started){let o=null;try{o=await svGet(slot)}catch(e){}if(!o||o.v!==18){toast('Kayıt bulunamadı','sv');return}pnlClose();svStart(o,slot);return}
+  try{sessionStorage.setItem('ism_load',slot)}catch(e){toast('Yükleme için oturum depolaması gerekli','sv');return}SV.noAuto=true;location.reload()}
+async function svBoot(){let slot=null;try{slot=sessionStorage.getItem('ism_load');sessionStorage.removeItem('ism_load')}catch(e){}if(!slot)return;
+  let o=null;try{o=slot==='file'?await svGet('file'):await svGet(slot)}catch(e){}
+  if(!o||o.v!==18){toast('Kayıt bulunamadı','sv');return}
+  svStart(o,slot)}
+function svStart(o,slot){MODE=o.mode;document.body.classList.toggle('career',o.mode==='career');
+  for(const k of MORD){const el=$(mcbId(k));if(el)el.checked=!!(o.base.mach&&o.base.mach[k])}
+  start();
+  try{svApply(o);toast('📂 '+(SVNAME[slot]||'Dosyadan')+' yüklendi'+(o.mode==='career'?' · '+fmt$(ECO.money):''),'sv')}catch(e){console.error(e);toast('Kayıt yüklenirken hata: '+e.message,'sv')}
+  SV.t=60;SAVT=1e9;ecoHud();if(window.__svHook)try{window.__svHook()}catch(e){}}
+function mcbId(k){return'm'+k[0].toUpperCase()+k.slice(1)}
+
+// ---- dosyaya aktar / dosyadan yükle (gzip'li JSON; telefondan bilgisayara taşınır) ----
+function svEnc(o){return JSON.stringify(o,(k,v)=>ArrayBuffer.isView(v)?{__ta:v.constructor.name,d:b64(new Uint8Array(v.buffer,v.byteOffset,v.byteLength))}:v)}
+function svDec(s){return JSON.parse(s,(k,v)=>{if(v&&v.__ta){const u=ub64(v.d),C=self[v.__ta];return new C(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength))}return v})}
+async function svGz(str){if(typeof CompressionStream==='undefined')return new Blob([str],{type:'application/json'});
+  return await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).blob()}
+async function svGunz(blob){const b=new Uint8Array(await blob.slice(0,2).arrayBuffer());if(b[0]===0x1f&&b[1]===0x8b){if(typeof DecompressionStream==='undefined')throw new Error('Bu tarayıcı sıkıştırılmış kaydı açamıyor');
+  return await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).text()}return await blob.text()}
+async function svExport(slot){let o;try{o=slot?await svGet(slot):svCapture()}catch(e){o=null}if(!o){toast('Aktarılacak kayıt yok','sv');return}
+  const blob=await svGz(svEnc(o)),d=new Date(o.date),p=n=>String(n).padStart(2,'0');
+  const name='IsMakinesi_'+(o.mode==='career'?'kariyer':'serbest')+'_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.ismkayit';
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('📤 '+name+' ('+(blob.size/1048576).toFixed(1)+' MB)','sv')}
+function svImport(){const inp=document.createElement('input');inp.type='file';inp.accept='.ismkayit,.json,.gz,application/gzip,application/json';
+  inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;try{const o=svDec(await svGunz(f));if(!o||o.v!==18||!o.base||!o.terr)throw new Error('geçersiz dosya');
+    await svPut('file',o);svLoadSlot('file')}catch(e){toast('Dosya okunamadı: '+e.message,'sv')}};inp.click()}
+
+// ---- panel ----
+function svWhen(t){if(!t)return'';const d=new Date(t),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())}
+async function pnlSave(){const rows=[];for(const s of SV.slots)rows.push([s,await svMeta(s)]);let old=false;try{old=!!localStorage.getItem(SKEY)}catch(e){}
+  let h='<h2>Kaydet / Yükle</h2><p class="mut">Kayıtlar bu tarayıcıda tutulur. Otomatik kayıt her dakika ve uygulamadan çıkınca yapılır. Telefon ile bilgisayar arasında taşımak ya da yedeklemek için dosyaya aktar.</p><div class="svl">';
+  for(const[s,m]of rows){const inf=m?(m.mode==='career'?'⛏ Kariyer · '+fmt$(m.money):'🏗 Serbest mod')+' · '+svWhen(m.date)+(m.cur?' · '+m.cur:''):'<i>boş</i>';
+    h+='<div class="svr"><b>'+SVNAME[s]+'</b><span class="mut">'+inf+'</span><span class="svb">'+(started&&s!=='auto'?'<button data-sv="save" data-s="'+s+'">💾 Kaydet</button>':'')+(m?'<button data-sv="load" data-s="'+s+'">📂 Yükle</button><button data-sv="exp" data-s="'+s+'">📤 Dosyaya</button><button data-sv="del" data-s="'+s+'">🗑</button>':'')+'</span></div>'}
+  h+='</div><p>'+(started?'<button data-sv="expnow">📤 Şu anki oyunu dosyaya aktar</button> ':'')+'<button data-sv="imp">📥 Dosyadan yükle</button>'+(old?' <button data-sv="old">▶ Eski kariyer kaydı (v0.31 öncesi)</button>':'')+'</p>';
+  h+='<p class="mut">Kaydedilenler: arazi (kazı, yığınlar, gevşek/sağlam katman, oyuklar), tüm makinelerin yeri, eklemleri, kova ve kamyon yükü, ataşman, dorse ve tomruklar, ağaçlar, binalar, tesis, sondajlar, para, gece/yağmur. Uçuşan topaklar kaydedilmez (kova içindeki yük hacim olarak korunur).</p>';
+  pnlOpen('save',h)}
+$('pnlB').addEventListener('click',async e=>{const b=e.target.closest('button[data-sv]');if(!b)return;const a=b.dataset.sv,s=b.dataset.s;
+  if(a==='save'){const m=await svMeta(s);if(m&&!confirm(SVNAME[s]+' üzerine yazılsın mı?'))return;await svSave(s);pnlSave()}
+  else if(a==='load'){if(started&&!confirm(SVNAME[s]+' yüklensin mi? Kaydedilmemiş ilerleme kaybolur.'))return;svLoadSlot(s)}
+  else if(a==='del'){if(!confirm(SVNAME[s]+' silinsin mi? Geri alınamaz.'))return;try{await svDel(s);await svDel('meta:'+s)}catch(e){}pnlSave()}
+  else if(a==='exp')svExport(s);else if(a==='expnow')svExport(null);else if(a==='imp')svImport();
+  else if(a==='old'){pnlClose();if(started){try{sessionStorage.setItem('ism_oldcar','1')}catch(e){}location.reload()}else startMode('career',true)}});
+addEventListener('load',()=>setTimeout(()=>{svBoot();try{if(sessionStorage.getItem('ism_oldcar')){sessionStorage.removeItem('ism_oldcar');startMode('career',true)}}catch(e){}
+  svMeta('auto').then(m=>{if(m&&$('bLoadA')){$('bLoadA').textContent='▶ Devam et: '+(m.mode==='career'?'kariyer':'serbest mod')+' · '+svWhen(m.date);$('bLoadA').classList.remove('hidden')}}).catch(()=>{})},60));
+
+$('bSave').onclick=()=>{PNL.cur==='save'?pnlClose():pnlSave()};$('bSaves').onclick=()=>pnlSave();$('bLoadA').onclick=()=>svLoadSlot('auto');
+{const st=document.createElement('style');st.textContent='.svl{margin:6px 0}.svr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12)}.svr b{min-width:112px}.svr .mut{flex:1 1 210px;font-size:13px}.svb{display:flex;gap:4px;flex-wrap:wrap}.svb button,#pnlB button[data-sv]{padding:5px 9px}#pnl{z-index:60;background:rgba(20,20,23,.99)}';document.head.appendChild(st)}
 
 /* ---------- Makine seçimi ve motorlar ---------- */
 const ACT={ex:true,dz:true,tr:true,sh:true,mt:true,gd:true},MORD=['ex','ex2','ex3','dz','tr','sh','mt','gd','dr','ch','pv','rl','pk','hv','wl','lb'];
