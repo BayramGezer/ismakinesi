@@ -12,16 +12,17 @@ LIB=r"""(()=>{const ex=__ex,T=__T2,N=__N,DX=__DX,TIP=__get('TIP');const ci=v=>Ma
    ex.boom=0.6;ex.arm=o.arm??-1.2;
    // kova tabanı yataya (diş yönü BK_TD yatay)
    let best=1e9,bb=0;const td=new THREE.Vector3();for(let b=-2.2;b<=1.0;b+=0.01){ex.bucket=b;__pose();td.set(0.596,-0.803,0).transformDirection(__bk.matrixWorld);const e=Math.abs(td.y-(o.tdy??0))+(td.x*Math.cos(0)<0?0:0);if(e<best){best=e;bb=b}}
-   ex.bucket=o.bucket??bb;
+   if(o.mouthUp){let bm=-1e9;const nv=new THREE.Vector3();for(let b=-2.2;b<=1.0;b+=0.01){ex.bucket=b;__pose();nv.copy(__get('NOPEN')).transformDirection(__bk.matrixWorld);if(nv.y>bm){bm=nv.y;bb=b}}}
+   ex.bucket=o.mouthUp?bb:(o.bucket??bb);
    // bomu en alçak kabuk noktası zeminden gap kadar yukarıda kalacak kadar indir
    for(let it=0;it<400;it++){__pose();const c=PC();if(c<(o.gap??0.03))break;ex.boom-=0.004}
    for(let i=0;i<20;i++)__step(1/120);
    if(o.load){__set('CUTACC',o.load);__set('CUTMF',0);__set('CUTW',o.load);__set('CUTZ',0)}
-   S.k0=[];const t=S.tip();for(let j=ci(t.z)-10;j<=ci(t.z)+10;j++)for(let i=ci(t.x)-10;i<=ci(t.x)+10;i++){const k=j*N+i;S.k0.push([k,T.h[k]])}
+   S.k0=[];const t=S.tip();for(let j=ci(t.z)-5;j<=ci(t.z)+5;j++)for(let i=ci(t.x)-5;i<=ci(t.x)+5;i++){const k=j*N+i;S.k0.push([k,T.h[k]])}
    S.m0=LG().total;S.t0=t;S.y0=T.h[T.near(t.x,t.z)];return {bucket:+ex.bucket.toFixed(2),boom:+ex.boom.toFixed(2),clr:+PC().toFixed(3)}};
- S.bury=(dh,loose)=>{const t=S.tip();const LI=__LIA(),LD=__LDA();for(let j=ci(t.z)-12;j<=ci(t.z)+12;j++)for(let i=ci(t.x)-12;i<=ci(t.x)+12;i++){const k=j*N+i;
+ S.bury=(dh,loose)=>{if(loose==='L1'){const t=S.tip();const LI=__LIA(),LD=__LDA();for(let j=ci(t.z)-30;j<=ci(t.z)+30;j++)for(let i=ci(t.x)-30;i<=ci(t.x)+30;i++){const k=j*N+i;const it=__itopL(k);LI[k]=it-1.0;T.c[k]=0;LD[k]=1;T.h[k]=it+0.25;T.touch(k)}for(let q=0;q<6;q++)T.relax(4,ci(t.x)-40,ci(t.x)+40,ci(t.z)-40,ci(t.z)+40);S.k0=[];for(let j=ci(t.z)-5;j<=ci(t.z)+5;j++)for(let i=ci(t.x)-5;i<=ci(t.x)+5;i++){const k=j*N+i;S.k0.push([k,T.h[k]])}return}const t=S.tip();const LI=__LIA(),LD=__LDA();for(let j=ci(t.z)-12;j<=ci(t.z)+12;j++)for(let i=ci(t.x)-12;i<=ci(t.x)+12;i++){const k=j*N+i;
      if(loose){LI[k]=__itopL(k);T.c[k]=0;LD[k]=1;T.h[k]+=dh}else{T.h[k]+=dh;T.h0[k]+=dh;T.c[k]=1;LI[k]=-1e9}T.touch(k)}
-   S.k0=[];for(let j=ci(t.z)-10;j<=ci(t.z)+10;j++)for(let i=ci(t.x)-10;i<=ci(t.x)+10;i++){const k=j*N+i;S.k0.push([k,T.h[k]])}S.m0=LG().total};
+   S.k0=[];for(let j=ci(t.z)-5;j<=ci(t.z)+5;j++)for(let i=ci(t.x)-5;i<=ci(t.x)+5;i++){const k=j*N+i;S.k0.push([k,T.h[k]])}S.m0=LG().total};
  S.run=(seq)=>{let modes={},pj={},minClr=1e9,maxLift=0;for(const[keys,tt]of seq){for(const k of keys)__dbg.keys[k]=true;const n=Math.round(tt*120);
      for(let i=0;i<n;i++){__get('CONT').mode=-9;__step(1/120);const m=__get('CONT').mode;if(m!==-9)modes[m]=(modes[m]||0)+1;let p='';try{p=__get('PENJ')}catch(e){}if(p){pj[p]=(pj[p]||0)+1;__set('PENJ','')}
        minClr=Math.min(minClr,PC());maxLift=Math.max(maxLift,ex.lift);if(i%4==0){__frameFns();const t=S.tip();T.relax(2,ci(t.x)-40,ci(t.x)+40,ci(t.z)-40,ci(t.z)+40)}}
@@ -45,6 +46,10 @@ TESTS=[
  ('S9 sağlam zemine gömülü (1 m): bom yukarı + kova kapat',110,{'load':1.0},(1.0,False),[[["ArrowDown","ArrowLeft"],5]], lambda r: r['tipRise']>0.8),
  ('S10 normal kazı döngüsü dolum',120,{'bucket':-0.6,'gap':0.3},None,[[["ArrowUp"],1.6],[["KeyS","ArrowUp"],2],[["KeyS","ArrowLeft"],2],[["ArrowLeft"],0.8],[["ArrowDown"],2]], lambda r: r['load']>=0.9),
  ('S11 dişler dik, bom aşağı dalma sınırlı',130,{'bucket':-0.4,'arm':-1.9,'gap':0.4},None,[[["ArrowUp"],5]], lambda r: r['tipVsGround']>-1.7),
+
+ ('S12 kova kapalı, sırtla sağlam zemine bastırma (bom aşağı)',140,{'mouthUp':1,'arm':-1.6,'gap':0.03},None,[[["ArrowUp"],3]], lambda r: r['dGround']>-0.15 and r['lift']>1.0),
+ ('S13 kova kapalı, sırtla gevşek toprağa bastırma',150,{'mouthUp':1,'arm':-1.6,'gap':0.03},(0.0,'L1'),[[["ArrowUp"],3]], lambda r: r['lift']>1.0 and r['load']<0.2),
+ ('S14 yüklü kova sırtla bastırma + kol içeri',45,{'mouthUp':1,'arm':-1.6,'gap':0.03,'load':1.3},None,[[["ArrowUp","KeyS"],3]], lambda r: r['dGround']>-0.12),
 ]
 async def main():
     async with async_playwright() as p:
@@ -62,7 +67,7 @@ async def main():
             await pg.goto('file://'+HTML);await pg.wait_for_function("window.__dbg",timeout=120000)
             await pg.evaluate("__startMode('free')");await pg.wait_for_timeout(200);await pg.evaluate(LIB)
             st=await pg.evaluate("S.setup(%d,-95,%s)"%(X,json.dumps(o)))
-            if bury: await pg.evaluate("S.bury(%s,%s)"%(bury[0],'true' if bury[1] else 'false'))
+            if bury: await pg.evaluate("S.bury(%s,%s)"%(bury[0],json.dumps(bury[1]) if isinstance(bury[1],str) else ('true' if bury[1] else 'false')))
             r=await pg.evaluate("S.run(%s)"%json.dumps(seq))
             good=ok(r) and not errs;allok&=good
             print(('GEÇTİ ' if good else 'KALDI ')+nm,'|',st,'|',r,errs[:1],flush=True);await pg.close()
