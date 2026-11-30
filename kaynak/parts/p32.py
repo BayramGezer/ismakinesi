@@ -6,7 +6,7 @@ def rep(a,b,cnt=1):
 # Eskiden 8 cm'lik doğrusal rampa yüzünden ilk temasta Fs ~0 çıkıyor, yüklü kovanın ağırlığı bile "zemin göçtü" kararını verdirip
 # tabanın altını her adımda 12 cm'e kadar gevşetiyordu → kova tabanı yeri kazıyor, gömülüyordu.
 # yalnız dişler o an kesmiyorsa (kova tabanı/sırtı zemine dayanıyor): dişler kesiyorsa kazı akışı eskisi gibi (taban dişin açtığı yolu izler)
-rep("    if(tooth)CUT.D=Math.max(CUT.D,hs-ty);","    if(tooth){CUT.D=Math.max(CUT.D,hs-ty);TCUT=0.3}")
+rep("    if(tooth)CUT.D=Math.max(CUT.D,hs-ty);","    if(tooth){CUT.D=Math.max(CUT.D,hs-ty);if(wasI&&hs-ty>0.02)TCUT=0.3}")
 rep("*0.06*Math.min(1,z/0.08)","*0.06*(TCUT>0?Math.min(1,z/0.08):Math.min(1,0.5+z/0.04))")
 # batmayı artıran hareket geri alınırken yalnız suçlu eklem(ler) durdurulur; batmayı artırmayan eklemlerin hareketi kalır (gömülü kovadan çıkış)
 rep("  if(pen||(oa<-0.02&&oa<ob-0.0015)){{const nowB",

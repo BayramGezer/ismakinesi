@@ -26,8 +26,9 @@ LIB=r"""(()=>{const ex=__ex,T=__T2,N=__N,DX=__DX,TIP=__get('TIP');const ci=v=>Ma
      for(let i=0;i<n;i++){__get('CONT').mode=-9;__step(1/120);const m=__get('CONT').mode;if(m!==-9)modes[m]=(modes[m]||0)+1;let p='';try{p=__get('PENJ')}catch(e){}if(p){pj[p]=(pj[p]||0)+1;__set('PENJ','')}
        minClr=Math.min(minClr,PC());maxLift=Math.max(maxLift,ex.lift);if(i%4==0){__frameFns();const t=S.tip();T.relax(2,ci(t.x)-40,ci(t.x)+40,ci(t.z)-40,ci(t.z)+40)}}
      for(const k of keys)__dbg.keys[k]=false}
-   let dmin=0;for(const[k,h]of S.k0)dmin=Math.min(dmin,T.h[k]-h);const t=S.tip();
-   return {dGround:+dmin.toFixed(3),tipRise:+(t.y-S.t0.y).toFixed(2),tipVsGround:+(t.y-S.y0).toFixed(2),load:+ex.load.toFixed(2),minClr:+minClr.toFixed(3),lift:+(maxLift*57.3).toFixed(1),modes,pj}};
+   let dep='';try{dep=JSON.stringify(__get('DEPY'))+' TCUT'+__get('TCUT')}catch(e){}
+  let dmin=0;for(const[k,h]of S.k0)dmin=Math.min(dmin,T.h[k]-h);const t=S.tip();
+   return {dep,dGround:+dmin.toFixed(3),tipRise:+(t.y-S.t0.y).toFixed(2),tipVsGround:+(t.y-S.y0).toFixed(2),load:+ex.load.toFixed(2),minClr:+minClr.toFixed(3),lift:+(maxLift*57.3).toFixed(1),modes,pj}};
  return 1})()"""
 import os
 ONLY=os.environ.get('ONLY')
