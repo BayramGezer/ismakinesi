@@ -21,7 +21,7 @@ function bodyForce2(){BODYF.set(0,0,0);BODYP.set(0,0,0);let ws=0,nn=0,fm=0;if(ex
     if(!p.m&&(intact||_bfw.y<it-0.03))continue;
     let ml=was?_bfm.length():0;if(ml<1e-5){_bfm.copy(vdem);ml=_bfm.length();if(ml<1e-3)continue}_bfm.divideScalar(ml);
     _bfn.copy(p.n).transformDirection(bkG.matrixWorld);const push=_bfm.dot(_bfn);if(push<=0.05)continue;
-    const P=props(k),loc=!intact&&!p.m,tp=Math.tan(P.phi)*(loc?2/3:1),cB=P.c*(loc?2/3:1),ph=Math.atan(tp),Nq=Math.exp(Math.PI*tp)*Math.tan(Math.PI/4+ph/2)**2,Nc=(Nq-1)/Math.max(0.05,tp),Ng=2*(Nq+1)*tp,Kp=Math.tan(Math.PI/4+P.phi/2)**2;   // gevşek zeminde yerel kayma göçmesi (Terzaghi: tanφ'=⅔tanφ, c'=⅔c)
+    const P=props(k),loc=false,tp=Math.tan(P.phi)*(loc?2/3:1),cB=P.c*(loc?2/3:1),ph=Math.atan(tp),Nq=Math.exp(Math.PI*tp)*Math.tan(Math.PI/4+ph/2)**2,Nc=(Nq-1)/Math.max(0.05,tp),Ng=2*(Nq+1)*tp,Kp=Math.tan(Math.PI/4+P.phi/2)**2;   // gevşek zeminde yerel kayma göçmesi (Terzaghi: tanφ'=⅔tanφ, c'=⅔c)
     const z=Math.min(1.6,h-_bfw.y),g=P.rho*GRAV,B=0.6*EXSC;
     const qb=cB*Nc+g*z*Nq+0.5*g*B*Ng,          // aşağı: taşıma gücü
           qp=g*(z+0.15)*Kp+2*P.c*Math.sqrt(Kp),   // yatay: pasif basınç

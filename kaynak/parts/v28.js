@@ -5,7 +5,7 @@
    önündeki henüz kazılmamış sütunun tepesine, yani 2 m yukarıda yüzeye bırakılıyordu. Gerçekte dolu kova, önü sağlam duvarken toprağı
    o duvarın içine itemez (önündeki sütun kesim kotundan 0.9 m'den yüksekse): dişler kesmez, kova duvara dayanır (direnç). Yukarı (kapatma/kaldırma) hareketinde toprağı almayan kovanın üstündeki toprak
    kesilip öne taşınmaz; kova içinden geçerken yerinde kalır. Önü açıksa (hendek tabanı, düşük yığın) eskisi gibi önüne iter. */
-var DEPY={blk:0,up:0,side:0,inb:0,roof:0};const BLK={F:new V3(),P:new V3(),w:0,n:0};
+var DEPY={blk:0,up:0,side:0,inb:0,roof:0,press:0,noPress:true};const BLK={F:new V3(),P:new V3(),w:0,n:0};
 function pushBlocked(wx,wz,vx,vz,ty){let hx=vx,hz=vz,m=Math.hypot(hx,hz);if(m<0.05){hx=wx-ex.x;hz=wz-ex.z;m=Math.hypot(hx,hz)||1}hx/=m;hz/=m;
   let hi=0,n=0;for(const f of[0.75,1.25]){const q=T.near(wx+hx*DX*f*1.6,wz+hz*DX*f*1.6);if(q<0)continue;n++;if(T.h[q]>ty+0.9)hi++}return n>0&&hi===n}
 var FORCEIN=false;
@@ -25,7 +25,8 @@ function digGuard(k,ty,rem,vx,vy,vz,wx,wz,atk,up_){FORCEIN=false;if(DEPY.off)ret
 function roofBreak(){let n=0;for(const p of PLOW){if(p.f!==bkG)continue;tmp.copy(p.l).applyMatrix4(bkG.matrixWorld);const k=T.near(tmp.x,tmp.z);if(k<0||VB[k]<-1e8)continue;
     if(tmp.y>VT[k]-0.05&&tmp.y<T.h[k]&&T.h[k]-VT[k]<2.5){ovCollapse(k);n++}}if(n){DEPY.roof+=n;if(!roofBreak.t||performance.now()-roofBreak.t>4000){roofBreak.t=performance.now();toast('Kova oyuğun tavanını kırdı')}}return n>0}
 // kova sırtının gevşek toprağı yana itmesi: yandaki sütun buradan çok yüksekse (hendek duvarı) toprak duvarın tepesine taşınmaz
-function sideBlocked(wx,wz,hs){if(DEPY.off||DEPY.noSide)return false;const q=T.near(wx+_l.x*0.75,wz+_l.z*0.75);if(q>=0&&T.h[q]>hs+1.0){DEPY.side++;return true}return false}
+// kova sırtı gevşek toprağa aşağı doğru bastırıyorsa toprak yana itilip çukur açılmaz: sıkışır ve taşıma gücüyle direnir (bodyForce2), yetmezse makinenin önü kalkar
+function sideBlocked(wx,wz,hs,vx,vy,vz){if(DEPY.off)return false;PRESSF=!DEPY.noPress&&vy!==undefined&&vy<-0.5*Math.hypot(vx,vy,vz)&&ex.u&&ex.u.boom<-0.1;if(PRESSF)DEPY.press++;if(DEPY.noSide)return false;const q=T.near(wx+_l.x*0.75,wz+_l.z*0.75);if(q>=0&&T.h[q]>hs+1.0){DEPY.side++;return true}return false}
 
 /* ---------- 2) Ağaç devirme: ekskavatörün bomu, kolu, kovası ve üst yapısı gövdeye yandan bastırınca ağaç eğilir, kökleri kopunca devrilir ----------
    Temas noktası gövdeyi yarıçapı kadar itecek kadar ağaç kök plakası etrafında döner (eğim = batma / temas yüksekliği): yüksekten itmek
@@ -37,7 +38,7 @@ const EXTC=[];
   for(const p of SHELL)for(const z of[-0.62,0,0.62])add(bkG,p[0],p[1],z);
   for(const[x,y]of[[-2.45,0.7],[-2.45,1.5],[-1.4,1.2],[0,1.2],[1.1,1.2]])for(const z of[-1.3,0,1.3])add(upper,x,y,z)}
 const _tcw=new V3(),_tcd=new V3();var TPUSH={n:0,fell:0};
-function exTreeStep(dt){if(!ACT.ex||!TRE.n)return;for(const p of EXTC){
+function exTreeStep(dt){YDt+=dt;if(!ACT.ex||!TRE.n)return;for(const p of EXTC){
     _tcw.copy(p.l).applyMatrix4(p.f.matrixWorld);if(!p.ok){p.p.copy(_tcw);p.ok=true;continue}_tcd.subVectors(_tcw,p.p);p.p.copy(_tcw);
     if(_tcd.x*_tcd.x+_tcd.z*_tcd.z<1e-8||_tcd.lengthSq()>1)continue;treePush(_tcw.x,_tcw.y,_tcw.z,_tcd.x,_tcd.z)}}
 function treePush(x,y,z,mx,mz){tgNear(x,z,i=>{if(TRE.st[i]!==0)return;const s=TRE.s[i],yb=TRE.y[i]-0.2,hh=y-yb,Ht=TH0*s;if(hh<0.15||hh>Ht)return;
@@ -158,3 +159,23 @@ function trlCouple(){const v=VEH.lb;if(!v||MACH!=='lb')return;if(Math.abs(v.v)>0
   TRL.att=best;if(best==='log'){lgUpd(v)}else{lbUpd(v)}SND.thud();toast((best==='low'?'Lowbed':'Tomruk dorsesi')+' takıldı')}
 addEventListener('keydown',e=>{if(!started||e.repeat||WALK.on)return;if(e.code==='KeyO'&&MACH==='lb')trlCouple();if(e.code==='Space'&&MACH==='ex'&&ex.tool==='grapple')grapToggle()});
 function trlLab(v){const n=TRE.logs.filter(l=>l.tr).length;return['Dorse',TRL.att==='log'?'tomruk dorsesi · '+n+' tomruk':'yok (yalnız çekici)',n/12,'O: dorse ayır / tak · tomruk dorsesine ekskavatör kıskacıyla yükle']}
+
+/* ---------- v0.30: kovayla gevşek toprağa bastırınca makinenin önü kalkar ----------
+   Gevşek toprakta kova sırtının taşıma tepkisi (bodyForce2) makinenin önünü kaldırmaya yeten kuvveti (devrilme kenarı etrafındaki
+   ağırlık momenti / kol) aşarsa bom daha aşağı inmez; bom hareketi makinenin önünü kaldırır (sağlam zemindeki exContact mod 2 ile aynı). */
+const _llr=new V3(),_llp=new V3();var LLIFT={n:0};
+function looseFreq(px,pz){const dc=Math.cos(ex.swing),ds=Math.sin(ex.swing),L=EXSC*Math.min(2.3/Math.max(1e-3,Math.abs(dc)),1.62/Math.max(1e-3,Math.abs(ds)));
+  _llr.set(dc,0,-ds).applyQuaternion(chassis.quaternion);_llr.y=0;_llr.normalize();_llp.copy(chassis.position).addScaledVector(_llr,-L);
+  const d=(px-_llp.x)*_llr.x+(pz-_llp.z)*_llr.z;return d>0.3?Math.max(0,exMassMoment(_llp,_llr))/d:1e12}
+function looseLift(prev,dt){if(ex.tool!=='bucket'||!ex.u||ex.u.boom>-0.1||BODYF.y<=1||TCUT>0)return;const db=prev[1]-ex.boom;if(db<=0)return;
+  const Fq=looseFreq(BODYP.x,BODYP.z);if(BODYF.y<Fq*0.95)return;
+  ex.boom=prev[1];ex.lift=Math.min(0.2,ex.lift+Math.min(0.15*dt,db*1.2));ex.liftHold=0.15;ex.lv=0;pose();LLIFT.n++}
+
+// kova boşluğuna gevşek toprak ancak ağız kenarı toprağın içindeyse (toprak kenardan taşıp girebilir) alınır: ağzı yukarıda, sırtıyla bastırılan kova toprağı "yutmaz"
+var RIMY=0,PRESSF=false;const _rim=new V3();function rimLow(){let y=1e9;for(const p of[SHELL[0],SHELL[SHELL.length-1]]){_rim.set(p[0],p[1],0).applyMatrix4(bkG.matrixWorld);y=Math.min(y,_rim.y)}return y}
+
+/* v0.30 kova sırtı/tabanı ile bastırma: dişler kesmiyorken taban altındaki sağlam zemin en fazla ~5 cm göçer (basınç ampulü sıkışır),
+   sonrası taşıma; kuvvet artarsa makinenin önü kalkar. Diş kesimi (TCUT) sürerken sınır yok. */
+var YLD=new Map(),YDt=0;const YCAP=0.05;
+function yCap(k){const e=YLD.get(k);return e&&YDt-e.t<2?Math.max(0,YCAP-e.d):YCAP}
+function yAdd(k,r){const e=YLD.get(k);if(e&&YDt-e.t<2){e.d+=r;e.t=YDt}else YLD.set(k,{d:r,t:YDt});if(YLD.size>4000)YLD.clear()}
