@@ -61,6 +61,17 @@ F5b=r"""(()=>{const ex=__ex,T=__T2,N=__N,DX=__DX,X=60,Z=-95;__setMach('ex');ex.e
   const t0=TIPW();window.MX={bf:0,pa:0,pb:0,n:0};RUN(['KeyS','ArrowUp'],3.0,i=>{const B=__get('BFDBG');MX.bf=Math.max(MX.bf,B.F);MX.pa=Math.max(MX.pa,(ex.p.arm||0)/1e5);MX.n=Math.max(MX.n,__get('BLK').n)});const t1=TIPW();
   let rise=0,rk=-1;for(const[k,h]of snap){if(T.h[k]-h>rise){rise=T.h[k]-h;rk=k}}let ra=0;for(const[k,h]of snap){const x=-160+(k%N)*DX;if(x<X+8.3)ra=Math.max(ra,T.h[k]-h)}const rpos=rk>=0?[+((-160+(rk%N)*DX)-X).toFixed(2),+((-160+((rk/N)|0)*DX)-Z).toFixed(2),T.c[rk]]:null;let D=null;try{D=__get('DEPY')}catch(e){}
   return {MX:JSON.stringify(MX),fitErr:+best.toFixed(2),tipMove:+(t0.x-t1.x).toFixed(2),tipDepth:+(t1.y-g0).toFixed(2),surfaceRise:+rise.toFixed(3),riseAhead:+ra.toFixed(3),risePos:rpos,load:+ex.load.toFixed(2),dep:D?JSON.stringify(D):null}})()"""
+F5c=r"""(()=>{const ex=__ex,T=__T2,N=__N,DX=__DX,X=60,Z=-95;__setMach('ex');ex.eng=2;ex.rpm=1850;ex.x=X;ex.z=Z;ex.yaw=0;ex.swing=0;ex.lift=0;ex.tip=0;
+  const ci=v=>Math.round((v+160)/DX);const g0=T.h[T.near(X+5,Z)];const DEP=2.2;const inT=(i,j)=>{const x=-160+i*DX,z=-160+j*DX;return x>X+3.6&&x<X+8.5&&Math.abs(z-Z)<1.0};
+  for(let j=ci(Z-4);j<=ci(Z+4);j++)for(let i=ci(X+1);i<=ci(X+11);i++){const k=j*N+i;if(inT(i,j)){T.h[k]=g0-DEP;T.c[k]=1;T.touch(k)}}
+  // kovayı hendeğin uzak ucunun tabanına koy (diş ucu x≈X+7.6)
+  let best=1e9,bb=null;const ybot=g0-DEP;const td=new THREE.Vector3();for(let b=-0.7;b<=1.0;b+=0.03)for(let a=-2.4;a<=-0.3;a+=0.04)for(let c=-2.2;c<=0.8;c+=0.06){ex.boom=b;ex.arm=a;ex.bucket=c;__pose();const w=TIPW();td.set(0.596,-0.803,0).transformDirection(__bk.matrixWorld);const e=Math.hypot(w.x-(X+7.6),(w.y-(ybot+0.12))*2,w.z-Z)+Math.hypot(td.x+0.92,td.y+0.38)*1.5;if(e<best){best=e;bb=[b,a,c]}}
+  ex.boom=bb[0];ex.arm=bb[1];ex.bucket=bb[2];__pose();for(let q=0;q<300&&__get('plowClear')()<-0.02;q++){ex.boom+=0.002;__pose()}for(let i=0;i<10;i++)__step(1/120);
+  __set('CUTACC',1.75);__set('CUTW',1.75);__set('CUTMF',0);__set('CUTZ',0);
+  const snap=[];for(let j=ci(Z-4);j<=ci(Z+4);j++)for(let i=ci(X+1);i<=ci(X+11);i++){const k=j*N+i;if(!inT(i,j))snap.push([k,T.h[k]])}
+  const t0=TIPW();window.MX={bf:0,pa:0,pb:0,n:0};RUN(['KeyS','ArrowUp'],3.0,i=>{const B=__get('BFDBG');MX.bf=Math.max(MX.bf,B.F);MX.pa=Math.max(MX.pa,(ex.p.arm||0)/1e5);MX.n=Math.max(MX.n,__get('BLK').n)});const t1=TIPW();
+  let rise=0,rk=-1;for(const[k,h]of snap){if(T.h[k]-h>rise){rise=T.h[k]-h;rk=k}}let ra=0;for(const[k,h]of snap){const x=-160+(k%N)*DX;if(x<X+8.3)ra=Math.max(ra,T.h[k]-h)}const rpos=rk>=0?[+((-160+(rk%N)*DX)-X).toFixed(2),+((-160+((rk/N)|0)*DX)-Z).toFixed(2),T.c[rk]]:null;let D=null;try{D=__get('DEPY')}catch(e){}
+  return {MX:JSON.stringify(MX),fitErr:+best.toFixed(2),tipMove:+(t0.x-t1.x).toFixed(2),tipDepth:+(t1.y-g0).toFixed(2),surfaceRise:+rise.toFixed(3),riseAhead:+ra.toFixed(3),risePos:rpos,load:+ex.load.toFixed(2),dep:D?JSON.stringify(D):null}})()"""
 F2=r"""(()=>{const ex=__ex,TRE=__get('TRE');__setMach('ex');ex.eng=2;ex.rpm=1850;
   // ağacı ekskavatörün kolunun yanına taşı: kolun 4 m ötesinde, dönüş yönünde
   let ti=0;for(let i=0;i<TRE.n;i++)if(TRE.st[i]===0){ti=i;break}const X=ex.x,Z=ex.z;ex.yaw=0;ex.swing=0;ex.boom=0.5;ex.arm=-1.2;ex.bucket=-0.5;__pose();
@@ -97,7 +108,7 @@ F4=r"""(()=>{const V=__get('VEH'),v=V.lb,LGD=__get('LGD'),LBD=__get('LBD'),TRL=_
   r.onTrailer=L.filter(l=>l.tr).length;const k0=[LGD.Kx,LGD.Kz],l0=[L[n0].x,L[n0].z];
   RUN(['KeyW'],6);r.trailerMoved=+Math.hypot(LGD.Kx-k0[0],LGD.Kz-k0[1]).toFixed(2);r.logMoved=+Math.hypot(L[n0].x-l0[0],L[n0].z-l0[1]).toFixed(2);
   r.lowbedStayed=+Math.hypot(LBD.Kx-lbK[0],LBD.Kz-lbK[1]).toFixed(3);r.mass=v.M;r.v=+v.v.toFixed(2);r.logAboveDeck=+(L[n0].y-(LGD.gK+1.55)).toFixed(2);return r})()"""
-T={'F1':F1,'F1b':F1b,'F5':F5,'F5b':F5b,'F2':F2,'F3':F3,'F4':F4}
+T={'F1':F1,'F1b':F1b,'F5':F5,'F5b':F5b,'F5c':F5c,'F2':F2,'F3':F3,'F4':F4}
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])

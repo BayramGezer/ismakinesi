@@ -91,7 +91,7 @@ body,button,.touch,.stick,.panel,.btns{-webkit-user-select:none;user-select:none
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
-<div class="top"><h1>İş makinesi · altın madeni</h1><span class="tag">prototip v0.30</span></div>
+<div class="top"><h1>İş makinesi · altın madeni</h1><span class="tag">prototip v0.31</span></div>
 <aside class="panel gauges">
   <div class="g"><label><span id="lB">Kova</span> <b id="tB">0.00 m³</b></label><div class="bar"><i id="gB"></i></div></div>
   <div class="g"><label>Kamyon <b id="tT">0.0 m³ · 0.0 t</b></label><div class="bar"><i id="gT" class="grn"></i></div></div>
@@ -142,6 +142,7 @@ body,button,.touch,.stick,.panel,.btns{-webkit-user-select:none;user-select:none
     <h3>Serbest mod: sahaya çıkacak makineler</h3>
     <label><input type="checkbox" id="mEx" checked> Ekskavatör (20 t)</label>
     <label><input type="checkbox" id="mEx2" checked> Büyük ekskavatör (70 t)</label>
+    <label><input type="checkbox" id="mEx3" checked> Maden ekskavatörü (120 t)</label>
     <label><input type="checkbox" id="mDz"> Dozer (D9 sınıfı, 49 t)</label>
     <label><input type="checkbox" id="mTr" checked> Kaya kamyonu (belden kırma, 6x6)</label>
     <label><input type="checkbox" id="mSh"> Shovel (EX5600 sınıfı, 540 t)</label>
@@ -171,7 +172,7 @@ body,button,.touch,.stick,.panel,.btns{-webkit-user-select:none;user-select:none
     <div><h3>Şarj (8) · Finişer (9) · Silindir (0) · Pikap (-)</h3><ul><li><kbd>Space</kbd>Şarj: yakındaki deliği doldur</li><li><kbd>F</kbd>/<kbd>R</kbd>Finişer tablası indir / kaldır</li><li><kbd>P</kbd>Tava (suyun kenarında)</li><li><kbd>X</kbd>Dolu delikleri ateşle (💥 düğmesi)</li></ul></div>
     <div><h3>Lowbed (])</h3><ul><li><kbd>↓</kbd> rampayı indir (dururken), <kbd>↑</kbd> kaldır</li><li>Taşınacak makineyle rampadan güverteye çık, park et</li><li>Lowbed'e geç (]), rampayı kaldır, sür: güvertedeki makineler birlikte gider</li></ul></div>
     <div><h3>Ön yükleyici (\\)</h3><ul><li><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd>Sür (belden kırma)</li><li><kbd>↑</kbd><kbd>↓</kbd>Kol kaldır/indir</li><li><kbd>←</kbd><kbd>→</kbd> / <kbd>Q</kbd><kbd>E</kbd>Kova topla / boşalt</li><li>Yığına sürerek doldur; kovayı yere bastırırsan ön taraf kalkar</li></ul></div>
-    <div><h3>Genel</h3><ul><li><kbd>N</kbd>Gece / gündüz</li><li><kbd>Y</kbd>Yağmur: ıslak kil kayar, çukurda su birikir</li><li><kbd>Enter</kbd>Makineden in / bin</li><li><kbd>U</kbd>Farlar · <kbd>I</kbd> döner tepe lambası</li><li><kbd>1</kbd> ekskavatördeyken tekrar basınca büyük ekskavatöre (70 t) geçer</li><li>Alt çubuk: 🚜 Makine, ⚙ Araç (ışıklar, motor, kamera), 💼 İş, ☰ Ayarlar</li></ul></div>
+    <div><h3>Genel</h3><ul><li><kbd>N</kbd>Gece / gündüz</li><li><kbd>Y</kbd>Yağmur: ıslak kil kayar, çukurda su birikir</li><li><kbd>Enter</kbd>Makineden in / bin</li><li><kbd>U</kbd>Farlar · <kbd>I</kbd> döner tepe lambası</li><li><kbd>1</kbd> ekskavatördeyken tekrar bastıkça 20 t → 70 t → 120 t maden ekskavatörü arasında geçer · kovayı yere bastırınca (bom aşağı) makinenin önü/yanı kalkar</li><li>Alt çubuk: 🚜 Makine, ⚙ Araç (ışıklar, motor, kamera), 💼 İş, ☰ Ayarlar</li></ul></div>
     <div><h3>Yaya</h3><ul><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>Yürü, <kbd>Shift</kbd> koş, <kbd>Space</kbd> zıpla</li><li><kbd>G</kbd>Kazık çak · <kbd>Q</kbd><kbd>E</kbd> kot ∓0.25 m · <kbd>Z</kbd> sök</li><li>Dozerde otomatik bıçak (G) kazık kotuna göre düzler</li><li><kbd>H</kbd>Makineyi kancala → öbür makineye/kayaya götür → H (kayaya önce ankraj delinir)</li></ul></div>
     <div><h3>Harvester (=)</h3><ul><li><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd>Sür</li><li><kbd>Space</kbd>Vinç menzilindeki ağacı kes ve tomrukla</li><li>Kalan kütüğü ekskavatör kovası ya da dozerle sök</li></ul></div>
     <div><h3>Genel</h3><ul><li><kbd>1</kbd>-<kbd>0</kbd>, <kbd>-</kbd>Makine seç</li><li><kbd>B</kbd>Mağaza · <kbd>J</kbd>Görevler · <kbd>L</kbd>Tesis</li><li><kbd>M</kbd>Motoru çalıştır / durdur</li><li><kbd>V</kbd>Kamera değiştir</li><li>Fare sürükle: kamera, tekerlek: zoom</li></ul></div>
@@ -1331,7 +1332,7 @@ function touchUI(){if(!TCH.on)return;const t=$('tbtn');t.innerHTML='';const L=$(
 function dzAuto(){DZ.auto=!DZ.auto;DZ.hY=null;toast(DZ.auto?'Otomatik bıçak açık: kesme kotu sabit tutulur':'Otomatik bıçak kapalı');touchUI()}
 for(const ev of['contextmenu','selectstart','dragstart'])addEventListener(ev,e=>{if(!(e.target&&e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()},{passive:false});
 const tdz=v=>Math.abs(v)<0.12?0:(v-Math.sign(v)*0.12)/0.88;
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='F9'&&!e.repeat){e.preventDefault();fizToggle()}if(/^Arrow|Space/.test(e.code))e.preventDefault();if(e.code==='KeyV'&&!e.repeat)toggleCam();if(!e.repeat&&started){if(e.code==='Digit1'){if(MACH==='ex'&&ACT.ex2)setMach('ex2');else setMach('ex')}if(e.code==='Digit2')setMach('dz');if(e.code==='Digit3')setMach('tr');if(e.code==='Digit4')setMach('sh');if(e.code==='Digit5')setMach('mt');if(e.code==='Digit6')setMach('gd');{const dk={Digit7:'dr',Digit8:'ch',Digit9:'pv',Digit0:'rl',Minus:'pk',Equal:'hv',Backslash:'wl',IntlBackslash:'wl',BracketRight:'lb'}[e.code];if(dk)setMach(dk)}if(e.code==='KeyX')blastStart();if(e.code==='KeyN'&&!e.repeat)toggleNight();if(e.code==='KeyP')panStart();if(e.code==='KeyT'&&MACH==='dr')toggleHT();if(e.code==='KeyB'&&CAREER())(PNL.cur==='shop'?pnlClose():pnlShop());if(e.code==='KeyJ'&&CAREER())(PNL.cur==='tasks'?pnlClose():pnlTasks());if(e.code==='KeyK')(PNL.cur==='holes'?pnlClose():pnlHoles());if(e.code==='KeyL')(PNL.cur==='plant'?pnlClose():pnlPlant());if(e.code==='Escape')pnlClose();if(e.code==='KeyM')toggleEngine();if(e.code==='KeyT'&&MACH==='ex')setTool({bucket:'hammer',hammer:'grapple',grapple:'bucket'}[ex.tool]);if(e.code==='KeyG'&&MACH==='dz'&&!WALK.on)dzAuto()}});
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='F9'&&!e.repeat){e.preventDefault();fizToggle()}if(/^Arrow|Space/.test(e.code))e.preventDefault();if(e.code==='KeyV'&&!e.repeat)toggleCam();if(!e.repeat&&started){if(e.code==='Digit1'){if(MACH==='ex'&&(ACT.ex2||ACT.ex3))setMach(ACT.ex2&&ACT.ex3?(EXNXT=EXNXT==='ex2'?'ex3':'ex2'):ACT.ex2?'ex2':'ex3');else setMach('ex')}if(e.code==='Digit2')setMach('dz');if(e.code==='Digit3')setMach('tr');if(e.code==='Digit4')setMach('sh');if(e.code==='Digit5')setMach('mt');if(e.code==='Digit6')setMach('gd');{const dk={Digit7:'dr',Digit8:'ch',Digit9:'pv',Digit0:'rl',Minus:'pk',Equal:'hv',Backslash:'wl',IntlBackslash:'wl',BracketRight:'lb'}[e.code];if(dk)setMach(dk)}if(e.code==='KeyX')blastStart();if(e.code==='KeyN'&&!e.repeat)toggleNight();if(e.code==='KeyP')panStart();if(e.code==='KeyT'&&MACH==='dr')toggleHT();if(e.code==='KeyB'&&CAREER())(PNL.cur==='shop'?pnlClose():pnlShop());if(e.code==='KeyJ'&&CAREER())(PNL.cur==='tasks'?pnlClose():pnlTasks());if(e.code==='KeyK')(PNL.cur==='holes'?pnlClose():pnlHoles());if(e.code==='KeyL')(PNL.cur==='plant'?pnlClose():pnlPlant());if(e.code==='Escape')pnlClose();if(e.code==='KeyM')toggleEngine();if(e.code==='KeyT'&&MACH==='ex')setTool({bucket:'hammer',hammer:'grapple',grapple:'bucket'}[ex.tool]);if(e.code==='KeyG'&&MACH==='dz'&&!WALK.on)dzAuto()}});
 addEventListener('keyup',e=>{keys[e.code]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 const ax=(p,n)=>(keys[p]?1:0)-(keys[n]?1:0);
@@ -1364,7 +1365,7 @@ function bkR(t){const s=rot2(t,BK_S),S=[2.9+s[0],s[1]];const R=circ(BK_Q,BK_L1,S
 const CYLLEN={boom:t=>{const b=rot2(t,BOOM_B);return Math.hypot(b[0]-BOOM_A[0],b[1]-BOOM_A[1])},
   arm:t=>{const b=rot2(t,ARM_B);return Math.hypot(5.7+b[0]-ARM_A[0],b[1]-ARM_A[1])},
   bucket:t=>{const R=bkR(t);return Math.hypot(R[0]-BK_A[0],R[1]-BK_A[1])}};
-const dLdt=j=>{const f=CYLLEN[j],t=ex[j];const d=(f(t+1e-3)-f(t-1e-3))/2e-3;return Math.abs(d)<0.05?(d<0?-0.05:0.05):d};
+const dLdt=j=>{const f=CYLLEN[j],t=ex[j];const d=(f(t+1e-3)-f(t-1e-3))/2e-3;return (Math.abs(d)<0.05?(d<0?-0.05:0.05):d)*EXSC};
 // 20 t sınıfı değerler: çap/kol çapı, makaralı valf debisi
 const CYL={boom:{Ap:0.02262,Ar:0.01127,Q:0.0047},arm:{Ap:0.01539,Ar:0.00754,Q:0.0047},bucket:{Ap:0.0154,Ar:0.0077,Q:0.0042}};
 const LIM={boom:[-0.65,1.0],arm:[-2.7,-0.5],bucket:[-3.05,0.28]};
@@ -1541,7 +1542,7 @@ function ruts(dt){if(onLoose(ex.x,ex.z))ex.mudT=Math.min(1.2,ex.mudT+(Math.abs(e
 // itilen toprak: tek noktaya değil, ileriye doğru yelpaze şeklinde bırakılır ve hemen doğal şev açısına (34°) oturtulur
 const PDB={i0:1e9,i1:-1,j0:1e9,j1:-1};
 function pushDep(x,z,dx,dz,vol,mf){const m=Math.hypot(dx,dz)||1;dx/=m;dz/=m;const lx=-dz,lz=dx;const W=[[0.45,0,0.22],[0.8,-0.35,0.13],[0.8,0.35,0.13],[0.85,0,0.16],[1.25,-0.4,0.1],[1.25,0.4,0.1],[1.3,0,0.16]];
-  for(const[f,l,w]of W)T.deposit(x+dx*f+lx*l,z+dz*f+lz*l,vol*w,mf);
+  const hs0=T.sample(x,z);for(const[f,l,w]of W){const tx=x+dx*f+lx*l,tz=z+dz*f+lz*l;if(T.sample(tx,tz)>hs0+0.9){T.deposit(x,z,vol*w,mf);PDWALL++}else T.deposit(tx,tz,vol*w,mf)}
   const i=Math.round((x-T.ox)/DX),j=Math.round((z-T.oz)/DX);PDB.i0=Math.min(PDB.i0,i-8);PDB.i1=Math.max(PDB.i1,i+8);PDB.j0=Math.min(PDB.j0,j-8);PDB.j1=Math.max(PDB.j1,j+8)}
 function pushSettle(){if(PDB.i1<0)return;if(PDB.i1-PDB.i0<120&&PDB.j1-PDB.j0<120)T.relax(4,PDB.i0,PDB.i1,PDB.j0,PDB.j1);PDB.i0=PDB.j0=1e9;PDB.i1=PDB.j1=-1}
 /* ---------- Greyder (CAT 140 sınıfı: ~17 t, 140 kW, 3.66 m bıçak, ön dingil - tandem ortası 6.9 m) ---------- */
@@ -1823,7 +1824,7 @@ const BODY={ex:[[2.3,0.5,-1.6],[2.3,0.5,0],[2.3,0.5,1.6],[-2.3,0.5,-1.6],[-2.3,0
 const MASSF={ex:2.0,dz:4.9,gd:1.7,sh:54,tr:2.2,mt:16};
 function bodyLocal(id){if(BODY[id])return BODY[id];if(VEH[id])return VEH[id].body;const c=TRUCKS.find(t=>t.id===id);if(!c)return[];const f=c.cfg,x1=f.blkO+f.blkL,x0=f.blkO-f.blkL,w=f.blkW,h=f.big?1.6:0.9;
   return[[x1,h,-w],[x1,h,0],[x1,h,w],[x1,h*2,0],[x1,h*2.8,-w*0.6],[x1,h*2.8,w*0.6],[0,h*3,0],[x0,h,-w],[x0,h,w],[0,h,-w],[0,h,w],[x1*0.5,h,-w],[x1*0.5,h,w]]}
-const MGRP=()=>({ex:chassis,ex2:PARKG||EMPTYG,dz:dzG,gd:gdG,sh:shG,tr:TRUCKS[0].truck,mt:TRUCKS[1].truck,dr:VEH.dr.g,ch:VEH.ch.g,pv:VEH.pv.g,rl:VEH.rl.g,pk:VEH.pk.g,hv:VEH.hv.g,wl:VEH.wl.g,lb:VEH.lb.g});
+const MGRP=()=>({ex:chassis,ex2:PARKG||EMPTYG,ex3:PARKG3||EMPTYG,dz:dzG,gd:gdG,sh:shG,tr:TRUCKS[0].truck,mt:TRUCKS[1].truck,dr:VEH.dr.g,ch:VEH.ch.g,pv:VEH.pv.g,rl:VEH.rl.g,pk:VEH.pk.g,hv:VEH.hv.g,wl:VEH.wl.g,lb:VEH.lb.g});
 const _vq=new V3();
 // gövde temas kontrolü; true dönerse hareket engellenir (sağlam blok önünde)
 function bldMach(id,dx,dz,dt,thr=1){const g=MGRP()[id];if(!g)return false;let blocked=false;const mf=MASSF[id]||(VEH[id]?VEH[id].M/10000:2),mx=g.position.x,mz=g.position.z;const near=BLD.some(b=>bNear(b,mx+dx,mz+dz,9));
@@ -2043,7 +2044,7 @@ function vPose0(v){const c=Math.cos(v.yaw),s=Math.sin(v.yaw),H=(a,b)=>T.sample(v
 function vehBlock(x,z,rad,skip){for(const id of VORD){const v=VEH[id];if(v===skip||!ACT[id])continue;const dx=x-v.x,dz=z-v.z,c=Math.cos(v.yaw),s=Math.sin(v.yaw),lx=dx*c-dz*s,lz=dx*s+dz*c;
   if(Math.abs(lx-(v.L0+v.L1)/2)<(v.L1-v.L0)/2+rad&&Math.abs(lz)<v.W+rad)return true}return false}
 function vehHit(v,nx,nz,ny){if(v.id==='lb'&&v.cargo&&v.cargo.length&&!vehHit.in){vehHit.in=1;const sv=v.cargo.map(k=>[k,ACT[k]]);for(const k of v.cargo)ACT[k]=false;try{return vehHit(v,nx,nz,ny)}finally{for(const[k,a]of sv)ACT[k]=a;vehHit.in=0}}const c=Math.cos(ny),s=Math.sin(ny),r=v.W;for(let a=v.L0+r*0.6;a<=v.L1-r*0.6+0.01;a+=Math.max(0.8,(v.L1-v.L0-r)/4)){const px=nx+c*a,pz=nz-s*a;
-  if(ACT.ex&&Math.hypot(px-ex.x,pz-ex.z)<2.5*EXSC+r||(ACT.ex2&&EXP&&Math.hypot(px-EXP.x,pz-EXP.z)<2.5*EXP.s+r))return true;if(ACT.dz&&Math.hypot(px-DZ.x,pz-DZ.z)<3.0+r)return true;
+  if(ACT.ex&&Math.hypot(px-ex.x,pz-ex.z)<2.5*EXSC+r||(ACT.ex2&&EXP&&Math.hypot(px-EXP.x,pz-EXP.z)<2.5*EXP.s+r)||(ACT.ex3&&EXP3&&Math.hypot(px-EXP3.x,pz-EXP3.z)<2.5*EXP3.s+r))return true;if(ACT.dz&&Math.hypot(px-DZ.x,pz-DZ.z)<3.0+r)return true;
   if(trkBlock(px,pz,r)||shBlock(px,pz,r)||gdBlock0(px,pz,r)||vehBlock(px,pz,r,v))return true}return false}
 const Z_VH=()=>({thr:0,st:0,ax:0,act:0,tl:0});
 function readVeh(){const i={thr:ax('KeyW','KeyS'),st:ax('KeyA','KeyD'),ax:ax('KeyR','KeyF')+ax('ArrowUp','ArrowDown'),tl:ax('ArrowLeft','ArrowRight')+ax('KeyQ','KeyE'),act:(keys.Space||TCH.hit)?1:0};
@@ -2264,8 +2265,8 @@ function stack(p){const st=PL.stk,bm=st.userData.bm;STK.a+=STK.da*0.05;if(STK.a>
   if(PL.built.pad){PL.pad.t+=p.t;PL.pad.rem+=p.g*0.82}}
 
 /* ---------- Mağaza, görevler, paneller ---------- */
-const MPRICE={ex2:65000,lb:12000,wl:14000,hv:10000,ex:12000,tr:6000,dz:12000,gd:9000,dr:9000,ch:4000,pv:8000,rl:4000,pk:3000,mt:40000,sh:90000};
-const MDESC={ex2:'70 t sınıfı, ~3.5 m³ kova: 20 t ekskavatörün 1.5 katı',lb:'Çekici + rampalı alçak römork: makineleri taşır',wl:'Belden kırma ön yükleyici, 4.2 m³ kova',hv:'Ağaç keser, tomruklar (vinç 10 m)',ex:'20 t paletli ekskavatör',tr:'6x6 arazi damperi, ~12 m³',dz:'D9 sınıfı dozer, ripper',gd:'Yol ve şev tesviyesi',dr:'Arama sondajı + patlatma deliği',ch:'Patlatma deliklerini doldurur',pv:'Toprak yolu asfaltlar',rl:'Asfaltı ve dolguyu sıkıştırır',pk:'Hızlı ulaşım, tava',mt:'230 t yük, rijit şasi',sh:'540 t, 29 m³ kova'};
+const MPRICE={ex2:65000,ex3:120000,lb:12000,wl:14000,hv:10000,ex:12000,tr:6000,dz:12000,gd:9000,dr:9000,ch:4000,pv:8000,rl:4000,pk:3000,mt:40000,sh:90000};
+const MDESC={ex3:'120 t maden ekskavatörü (PC1250 sınıfı), ~6 m³ kova: kamyon yükler, kovayla kendini kaldırır',ex2:'70 t sınıfı, ~3.5 m³ kova: 20 t ekskavatörün 1.5 katı',lb:'Çekici + rampalı alçak römork: makineleri taşır',wl:'Belden kırma ön yükleyici, 4.2 m³ kova',hv:'Ağaç keser, tomruklar (vinç 10 m)',ex:'20 t paletli ekskavatör',tr:'6x6 arazi damperi, ~12 m³',dz:'D9 sınıfı dozer, ripper',gd:'Yol ve şev tesviyesi',dr:'Arama sondajı + patlatma deliği',ch:'Patlatma deliklerini doldurur',pv:'Toprak yolu asfaltlar',rl:'Asfaltı ve dolguyu sıkıştırır',pk:'Hızlı ulaşım, tava',mt:'230 t yük, rijit şasi',sh:'540 t, 29 m³ kova'};
 const PNL={cur:null};
 function pnlOpen(id,html){PNL.cur=id;$('pnlB').innerHTML=html;$('pnl').classList.add('on')}
 function pnlClose(){PNL.cur=null;$('pnl').classList.remove('on');cv.focus()}
@@ -2317,11 +2318,11 @@ function sellGold(){if(ECO.gold<0.005){toast('Satacak altın yok');return}const 
 
 /* ---------- Makineleri sahaya çıkarma (kariyerde satın alınca) ---------- */
 const DEFP={};
-function machObjs(k){switch(k){case'ex2':return PARKG?[PARKG]:[];case'ex':return[chassis,...cylBoom.map(c=>c.g),cylArm.g,cylBk.g,...sideL.map(c=>c.g),...hL.map(c=>c.g)];case'dz':return[dzG,...dzArms.map(c=>c.g),...dzLift.map(c=>c.g),dzTiltC.g,...dzRipC.map(c=>c.g)];
+function machObjs(k){switch(k){case'ex2':return PARKG?[PARKG]:[];case'ex3':return PARKG3?[PARKG3]:[];case'ex':return[chassis,...cylBoom.map(c=>c.g),cylArm.g,cylBk.g,...sideL.map(c=>c.g),...hL.map(c=>c.g)];case'dz':return[dzG,...dzArms.map(c=>c.g),...dzLift.map(c=>c.g),dzTiltC.g,...dzRipC.map(c=>c.g)];
   case'sh':return[shG,...Object.values(SHCYL).flat().map(c=>c.g)];case'gd':return[gdG,...gdBar.map(c=>c.g),...gdLift.map(c=>c.g)];case'tr':case'mt':{const c=TRUCKS.find(t=>t.id===k);return[c.truck,...c.hoists.map(h=>h.g)]}default:return VEH[k]?[VEH[k].g]:[]}}
 function capDef(){DEFP.ex={x:ex.x,z:ex.z,yaw:ex.yaw};DEFP.dz={x:DZ.x,z:DZ.z,yaw:DZ.yaw};DEFP.sh={x:SH.x,z:SH.z,yaw:SH.yaw};DEFP.gd={x:GD.x,z:GD.z,yaw:GD.yaw};for(const c of TRUCKS)DEFP[c.id]={x:c.TRK.x,z:c.TRK.z,yaw:c.TRK.yaw};for(const k of VORD)DEFP[k]={x:VEH[k].x,z:VEH[k].z,yaw:VEH[k].yaw}}
-function activate(k,pos){if(k==='ex2')exInitPark();if(k==='ex2'&&EXP&&!PARKG){ACT.ex2=true;EXP.x=(pos||DEFP.ex2).x;EXP.z=(pos||DEFP.ex2).z;parkBuild()}const was=ACT[k];if(was&&!pos)return;ACT[k]=true;if(!was)for(const o of machObjs(k))o.visible=true;const p=pos||DEFP[k],o=MOBJ()[k];o.x=p.x;o.z=p.z;o.yaw=p.yaw;
-  if(k==='ex')pose();else if(k==='ex2')parkUpd();else if(k==='dz')dzPose();else if(k==='sh')shPose();else if(k==='gd')gdPose();else if(VEH[k])vPose(VEH[k]);else{const c=TRUCKS.find(t=>t.id===k);useTruck(c);c.truck.position.set(p.x,0,p.z);trkPose();TACT=TRUCKS.filter(t=>ACT[t.id])}hudM=''}
+function activate(k,pos){if(k==='ex3'){exInitPark3();if(!PARKG3){ACT.ex3=true;EXP3.x=(pos||DEFP.ex3).x;EXP3.z=(pos||DEFP.ex3).z;inSlot('ex3',parkBuild)}}if(k==='ex2')exInitPark();if(k==='ex2'&&EXP&&!PARKG){ACT.ex2=true;EXP.x=(pos||DEFP.ex2).x;EXP.z=(pos||DEFP.ex2).z;parkBuild()}const was=ACT[k];if(was&&!pos)return;ACT[k]=true;if(!was)for(const o of machObjs(k))o.visible=true;const p=pos||DEFP[k],o=MOBJ()[k];o.x=p.x;o.z=p.z;o.yaw=p.yaw;
+  if(k==='ex')pose();else if(k==='ex2')parkUpd();else if(k==='ex3')inSlot('ex3',parkUpd);else if(k==='dz')dzPose();else if(k==='sh')shPose();else if(k==='gd')gdPose();else if(VEH[k])vPose(VEH[k]);else{const c=TRUCKS.find(t=>t.id===k);useTruck(c);c.truck.position.set(p.x,0,p.z);trkPose();TACT=TRUCKS.filter(t=>ACT[t.id])}hudM=''}
 function hideVeh(){for(const k of VORD)if(!ACT[k]){VEH[k].g.visible=false;VEH[k].x=VEH[k].z=9000;vPose(VEH[k])}}
 
 /* ---------- Kayıt (yalnızca kariyer) ---------- */
@@ -2345,7 +2346,7 @@ function loadGame(){let o;try{o=JSON.parse(localStorage.getItem(SKEY))}catch(e){
   T.dirty=true;T.dj0=0;T.dj1=N-1;
   for(const id in o.pl.built)if(o.pl.built[id]&&id!=='pump')buildPart(id,false);for(const p of(o.pumps||[])){PUMPS.push(p);PG.pump.position.set(p.x,T.sample(p.x,p.z),p.z);PG.pump.visible=true;PL.built.pump=true}
   HOLES.length=0;for(const h of o.holes)HOLES.push(h);holesDraw();
-  for(const k in o.mach)activate(k,{x:o.mach[k][0],z:o.mach[k][1],yaw:o.mach[k][2]});if(ECO.exBig)exSetBig(true);
+  for(const k in o.mach)activate(k,{x:o.mach[k][0],z:o.mach[k][1],yaw:o.mach[k][2]});exRestoreScales();
   o.bl.forEach((s,bi)=>{const b=BLD[bi],a=ub64(s);for(let q=0;q<a.length;q++)if(!a[q]&&b.alive[q]){b.alive[q]=0;const id=b.id[q];for(let r=0;r<16;r++){bIM.instanceMatrix.array[id*16+r]=0;bIMO.instanceMatrix.array[id*16+r]=0}}});bIM.instanceMatrix.needsUpdate=bIMO.instanceMatrix.needsUpdate=true;
   for(const[i,x,z,dx,dz,st,root,stp]of o.tr){if(stp){TRE.stump[i]=1;TRE.sx[i]=TRE.x[i];TRE.sz[i]=TRE.z[i];TRE.sy[i]=TRE.y[i]}TRE.x[i]=x;TRE.z[i]=z;TRE.dx[i]=dx;TRE.dz[i]=dz;TRE.st[i]=st===undefined?2:(st===1?2:st);TRE.root[i]=root||0;TRE.th[i]=TRE.st[i]?1.48:0;TRE.y[i]=T.sample(x,z);tgSet(i);treeMat(i)}treesUpd();
   if(o.logs){TRE.logs.length=0;TRE.logs.push(...o.logs);logDraw()}if(o.rbs){TRE.rb.length=0;for(const[x,z,s_,ry]of o.rbs)TRE.rb.push({x,z,s:s_,ry,y:T.sample(x,z)+0.35*s_,pf:-1});rbDraw()}
@@ -2367,7 +2368,7 @@ function v16Frame(dt){WSA+=dt;let n=0;while(WSA>1/30&&n<2){wsStep(1/30);WSA-=1/3
     ECO.t+=dt;if(frameN%60===0)ECO.price=Math.max(60,Math.min(110,ECO.price*(1+(Math.random()-.5)*0.01)));SAVT-=dt;if(SAVT<=0)saveGame();if(frameN%30===0)taskTick()}
   for(const id of VORD)if(ACT[id])vPose(VEH[id]);
   if(frameN%10===0)ecoHud()}
-const FUEL={ex2:0.22,lb:0.05,wl:0.06,hv:0.05,ex:0.08,dz:0.15,tr:0.08,sh:1.2,mt:0.6,gd:0.08,dr:0.1,ch:0.06,pv:0.06,rl:0.04,pk:0.02};
+const FUEL={ex2:0.22,ex3:0.38,lb:0.05,wl:0.06,hv:0.05,ex:0.08,dz:0.15,tr:0.08,sh:1.2,mt:0.6,gd:0.08,dr:0.1,ch:0.06,pv:0.06,rl:0.04,pk:0.02};
 function ecoHud(){const e=$('eco');if(!e)return;const ps=panSpot(),pb=$('bPan');if(pb)pb.style.display=ps&&(MACH==='pk'||!CAREER())?'block':'none';
   const nch=HOLES.filter(h=>h.charged).length,nbl=HOLES.filter(h=>h.t==='bl'&&h.done&&!h.charged).length,bb=$('bBlast');bb.style.display='block';{const f=$('bBlastF');if(f){f.style.display=nch&&started?'block':'none';f.textContent='💥 PATLAT ('+nch+')'}}bb.textContent=nch?'💥 Patlat ('+nch+' dolu)':'💥 Patlatma';bb.classList.toggle('pri',nch>0);
   const hint=nch?'Patlatmaya hazır: makineleri 30 m uzaklaştır → 💥 Patlat (X)':nbl?nbl+' boş delik: şarj aracını (8) deliğin yanına getir, Space basılı tut':(MACH==='dr'?'Sondaj: R ile direği kaldır, T ile delik tipi, Space ile del':'');
@@ -2747,8 +2748,8 @@ const wkG=new THREE.Group();scene.add(wkG);wkG.visible=false;
   const arms=[];for(const s of[-1,1]){const a=new THREE.Group();a.position.set(0,1.48,s*0.26);wkG.add(a);box(0.12,0.56,0.12,VE,a,0,-0.25,0);box(0.1,0.1,0.1,SK,a,0,-0.57,0);arms.push(a)}
   box(0.2,0.08,0.18,SK,wkG,0,1.56,0);rbox(0.22,0.24,0.22,0.06,SK,wkG,0,1.72,0);{const h=cyl(0.15,0.1,HH,wkG,0,1.86,0,null,12);cyl(0.19,0.025,HH,wkG,0.03,1.82,0,null,14)}
   wkG.userData={legs,arms};outline(wkG)}
-function mHalf(id){return{ex:2.6*EXSC,ex2:2.6*(EXP&&EXP.s||1),dz:3.4,tr:5.6,mt:6.6,sh:6.5,gd:5.0}[id]||(VEH[id]?Math.max(-VEH[id].L0,VEH[id].L1):3)}
-function walkBlock(x,z){const O=MOBJ();for(const id of MORD){if(!ACT[id])continue;const m=O[id],c=Math.cos(m.yaw),s=Math.sin(m.yaw),dx=x-m.x,dz=z-m.z,lx=dx*c-dz*s,lz=dx*s+dz*c,hw=VEH[id]?VEH[id].W+0.15:{ex:1.65*EXSC,ex2:1.65*(EXP&&EXP.s||1),dz:1.9,tr:1.5,mt:3.8,sh:4.5,gd:1.3}[id]||1.5;
+function mHalf(id){return{ex:2.6*EXSC,ex2:2.6*(EXP&&EXP.s||1),ex3:2.6*(EXP3&&EXP3.s||1),dz:3.4,tr:5.6,mt:6.6,sh:6.5,gd:5.0}[id]||(VEH[id]?Math.max(-VEH[id].L0,VEH[id].L1):3)}
+function walkBlock(x,z){const O=MOBJ();for(const id of MORD){if(!ACT[id])continue;const m=O[id],c=Math.cos(m.yaw),s=Math.sin(m.yaw),dx=x-m.x,dz=z-m.z,lx=dx*c-dz*s,lz=dx*s+dz*c,hw=VEH[id]?VEH[id].W+0.15:{ex:1.65*EXSC,ex2:1.65*(EXP&&EXP.s||1),ex3:1.65*(EXP3&&EXP3.s||1),dz:1.9,tr:1.5,mt:3.8,sh:4.5,gd:1.3}[id]||1.5;
   if(Math.abs(lx)<mHalf(id)*0.9+0.25&&Math.abs(lz)<hw+0.25)return true}return false}
 function nearMach(x,z,pad){let best=null,bd=1e9;const O=MOBJ();for(const id of MORD){if(!ACT[id])continue;const m=O[id];const d=Math.hypot(m.x-x,m.z-z)-mHalf(id);if(d<pad&&d<bd){bd=d;best=id}}return best}
 function walkOn(){if(WALK.on)return;const m=curM(),c=Math.cos(m.yaw),s=Math.sin(m.yaw),b=(VEH[MACH]?VEH[MACH].W:MACH==='sh'?4:MACH==='mt'?3.8:1.7)+1.2;
@@ -2778,7 +2779,7 @@ function stakeKey(code,fine){if(code==='KeyG'){const x=WALK.x+Math.cos(WALK.yaw)
   if(code==='KeyZ'){stkDel(s);toast('Kazık söküldü');return}const d=(fine?0.05:0.25)*(code==='KeyE'?1:-1);s.y+=d;stkLabel(s);stkDraw(s);const o=s.y-T.sample(s.x,s.z);toast('Kazık kotu '+(o>=0?'+':'')+o.toFixed(2)+' m · '+(o>0.02?'dolgu':o<-0.02?'kazı':'mevcut zemin'))}
 
 /* ---------- Zincir ve kanca: makine ↔ makine, makine ↔ kaya ---------- */
-const CH=[];const MMASS={ex:21000,dz:48000,tr:30000,mt:160000,sh:540000,gd:17000};
+const CH=[];const MMASS={ex:21000,ex2:70875,ex3:122472,dz:48000,tr:30000,mt:160000,sh:540000,gd:17000};
 const chM=new THREE.InstancedMesh(new THREE.BoxGeometry(0.11,0.05,0.07),new THREE.MeshToonMaterial({color:lin('#8a8f96'),gradientMap:GRAD}),8*60);chM.count=0;chM.frustumCulled=false;scene.add(chM);
 function endPos(e,out){if(e.t==='r')return out.set(DM.x[e.i],DM.y[e.i]+DM.r[e.i]*0.6,DM.z[e.i]);const g=MGRP()[e.id];out.set(e.lx,e.ly,0);g.localToWorld(out);return out}
 function mEnd(id,x,z){const m=MOBJ()[id],c=Math.cos(m.yaw),s=Math.sin(m.yaw),h=mHalf(id)*0.92,fx=m.x+c*h,fz=m.z-s*h,bx=m.x-c*h,bz=m.z+s*h;const front=Math.hypot(fx-x,fz-z)<Math.hypot(bx-x,bz-z);return{t:'m',id,lx:front?h:-h,ly:id==='mt'?1.4:id==='sh'?1.6:0.8}}
@@ -3047,7 +3048,7 @@ function ovReset(){for(const k of VLIST)VB[k]=-1e9;VLIST.clear();OVD=true}
 /* ---------- Büyük ekskavatör (70 t sınıfı, CAT 374 boyutu): aynı fizik, ölçek 1.5 ---------- */
 EMPTYG=new THREE.Group();
 const CYL0=JSON.parse(JSON.stringify(CYL)),HYD0={QPUMP,PENG,SWT,QSW,QTR},EXBIG=1.5;
-function exApplyScale(s){EXSC=s;chassis.scale.setScalar(s);for(const j in CYL){CYL[j].Ap=CYL0[j].Ap*s*s;CYL[j].Ar=CYL0[j].Ar*s*s;CYL[j].Q=CYL0[j].Q*s*s*s}
+function exApplyScale(s){EXSC=s;chassis.scale.setScalar(s);for(const j in CYL){const e=j==='boom'?3:2;CYL[j].Ap=CYL0[j].Ap*s**e;CYL[j].Ar=CYL0[j].Ar*s**e;CYL[j].Q=CYL0[j].Q*s**(j==='boom'?3.5:3)}
   QPUMP=HYD0.QPUMP*s**3;PENG=HYD0.PENG*s**3;SWT=HYD0.SWT*s**4;QSW=HYD0.QSW*s**3;QTR=HYD0.QTR*s**3;CAP=CAP0*s**3;MMASS.ex=Math.round(21000*s**3);chassis.updateMatrixWorld(true)}
 function exState(){const o={};for(const k in ex){const v=ex[k];o[k]=(v&&typeof v==='object')?JSON.parse(JSON.stringify(v)):v}return o}
 function exLoad(o){for(const k in o){if(k==='s')continue;const v=o[k];if(v&&typeof v==='object'&&ex[k]&&typeof ex[k]==='object')Object.assign(ex[k],v);else ex[k]=v}}
@@ -3056,14 +3057,11 @@ function exInitPark(){if(EXP)return;EXP=exState();Object.assign(EXP,{x:9000,z:90
 function parkBuild(){if(!EXP)return;if(PARKG){scene.remove(PARKG)}const cur=exState(),cs=EXSC;exLoad(EXP);exApplyScale(EXP.s);pose();drawCyls();
   const piv=new THREE.Group(),y0=T.sample(EXP.x,EXP.z);piv.position.set(EXP.x,y0,EXP.z);piv.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(piv.matrixWorld).invert(),m4=new THREE.Matrix4();
   for(const p of[chassis,...cylBoom.map(c=>c.g),cylArm.g,cylBk.g,...sideL.map(c=>c.g),...hL.map(c=>c.g)]){p.updateMatrixWorld(true);const c=p.clone(true);const dl=[];c.traverse(o=>{if(o.isLight||o.isCamera)dl.push(o)});for(const o of dl)o.parent&&o.parent.remove(o);m4.multiplyMatrices(inv,p.matrixWorld);m4.decompose(c.position,c.quaternion,c.scale);piv.add(c)}
-  piv.userData={yaw0:EXP.yaw};PARKG=piv;scene.add(piv);piv.visible=!!ACT.ex2&&EXP.x<5000;exLoad(cur);exApplyScale(cs);pose();drawCyls()}
-function parkUpd(){if(!PARKG||!EXP)return;PARKG.visible=!!ACT.ex2&&EXP.x<5000;if(!PARKG.visible)return;PARKG.position.set(EXP.x,T.sample(EXP.x,EXP.z),EXP.z);PARKG.rotation.y=EXP.yaw-PARKG.userData.yaw0}
-function exSwap(){if(!EXP||!ACT.ex2)return false;for(let i=0;i<DM.max;i++)if(DM.a[i]&&DM.inB[i]){DM.a[i]=0;DM.inB[i]=0;DM.n--}
-  const cur=exState();cur.s=EXSC;const nx=EXP;exLoad(nx);exApplyScale(nx.s);EXP=cur;pose();drawCyls();parkBuild();
-  const t=MNAME.ex;MNAME.ex=MNAME.ex2;MNAME.ex2=t;MMASS.ex2=Math.round(21000*EXP.s**3);ECO.exBig=EXSC>1.2?1:0;
-  cam.tx=undefined;cam.dist=EXSC>1.2?Math.max(cam.dist,27):Math.min(cam.dist,22);toast(MNAME.ex+' · '+(EXSC>1.2?'kova ~3.5 m³, 70 t':'kova 1.05 m³, 21 t'));return true}
+  piv.userData={yaw0:EXP.yaw};PARKG=piv;scene.add(piv);piv.visible=!!ACT[PSLOT]&&EXP.x<5000;exLoad(cur);exApplyScale(cs);pose();drawCyls()}
+function parkUpd(){if(!PARKG||!EXP)return;PARKG.visible=!!ACT[PSLOT]&&EXP.x<5000;if(!PARKG.visible)return;PARKG.position.set(EXP.x,T.sample(EXP.x,EXP.z),EXP.z);PARKG.rotation.y=EXP.yaw-PARKG.userData.yaw0}
+function exSwapOld(){}
 function exSetBig(big){if((EXSC>1.2)===!!big)return;const cur=exState();exApplyScale(big?EXBIG:1);if(EXP){EXP.s=big?1:EXBIG;parkBuild()}if(big){MNAME.ex='Büyük ekskavatör (70 t)';MNAME.ex2='Ekskavatör'}else{MNAME.ex='Ekskavatör';MNAME.ex2='Büyük ekskavatör (70 t)'}pose();drawCyls()}
-function v23Step(dt){ovStep(dt);parkUpd()}
+function v23Step(dt){ovStep(dt);parkUpd();inSlot('ex3',parkUpd)}
 
 /* ==================== v0.25: fiziksel zemin modeli ====================
    Tek malzeme tablosu, kütle defteri, kazı kuvveti (kama denge yöntemi), makine dengesi, palet/lastik-zemin etkileşimi.
@@ -3305,7 +3303,7 @@ function exContact(){if(ex.tool==='grapple'){PLOWF.set(0,0,0);CONT.mode=0;return
   // makinenin önünü kaldırmak için gereken kuvvet (arka palet kenarı etrafında)
   const dc=Math.cos(ex.swing),ds=Math.sin(ex.swing),L=EXSC*Math.min(2.3/Math.max(1e-3,Math.abs(dc)),1.62/Math.max(1e-3,Math.abs(ds)));
   _rdv.set(dc,0,-ds).applyQuaternion(chassis.quaternion);_rdv.y=0;_rdv.normalize();_pvv.copy(chassis.position).addScaledVector(_rdv,-L);
-  const dcp=(_cp.x-_pvv.x)*_rdv.x+(_cp.z-_pvv.z)*_rdv.z,Freq=dcp>0.3&&_dirF.y>0.2?Math.max(0,exMassMoment(_pvv,_rdv))/(dcp*_dirF.y):1e12;
+  const dcp=(_cp.x-_pvv.x)*_rdv.x+(_cp.z-_pvv.z)*_rdv.z,Freq=dcp>0.3&&_dirF.y>LIFTDY?Math.max(0,exMassMoment(_pvv,_rdv))/(dcp*_dirF.y):1e12;
   CONT.Fs=Fs;CONT.Fcap=Fcap;CONT.Freq=Freq;PLOWP.copy(_cp);
   const yOK=TCUT>0||pts.some(q=>q[2]||yCap(q[0])>0.002);
   if(Fs<Fcap&&Fs<Freq&&yOK){// zemin göçer: kova gövdesinin altındaki sağlam zemin yerinde gevşer (kabarır), kütle korunur
@@ -3685,7 +3683,7 @@ function looseFreq(px,pz){const dc=Math.cos(ex.swing),ds=Math.sin(ex.swing),L=EX
   const d=(px-_llp.x)*_llr.x+(pz-_llp.z)*_llr.z;return d>0.3?Math.max(0,exMassMoment(_llp,_llr))/d:1e12}
 function looseLift(prev,dt){if(ex.tool!=='bucket'||!ex.u||ex.u.boom>-0.1||BODYF.y<=1||TCUT>0)return;const db=prev[1]-ex.boom;if(db<=0)return;
   const Fq=looseFreq(BODYP.x,BODYP.z);if(BODYF.y<Fq*0.95)return;
-  ex.boom=prev[1];ex.lift=Math.min(0.2,ex.lift+Math.min(0.15*dt,db*1.2));ex.liftHold=0.15;ex.lv=0;pose();LLIFT.n++}
+  ex.boom=prev[1];ex.lift=Math.min(LIFTMAX,ex.lift+Math.min(LIFTRATE*dt,db*1.2));ex.liftHold=0.15;ex.lv=0;pose();LLIFT.n++}
 
 // kova boşluğuna gevşek toprak ancak ağız kenarı toprağın içindeyse (toprak kenardan taşıp girebilir) alınır: ağzı yukarıda, sırtıyla bastırılan kova toprağı "yutmaz"
 var RIMY=0,PRESSF=false;const _rim=new V3();function rimLow(){let y=1e9;for(const p of[SHELL[0],SHELL[SHELL.length-1]]){_rim.set(p[0],p[1],0).applyMatrix4(bkG.matrixWorld);y=Math.min(y,_rim.y)}return y}
@@ -3696,9 +3694,34 @@ var YLD=new Map(),YDt=0;const YCAP=0.05;
 function yCap(k){const e=YLD.get(k);return e&&YDt-e.t<2?Math.max(0,YCAP-e.d):YCAP}
 function yAdd(k,r){const e=YLD.get(k);if(e&&YDt-e.t<2){e.d+=r;e.t=YDt}else YLD.set(k,{d:r,t:YDt});if(YLD.size>4000)YLD.clear()}
 
+/* ==================== v0.31: maden ekskavatörü (120 t) + kendini kaldırma ==================== */
+// Üçüncü ekskavatör: aynı fizik, ölçek 1.8 (PC1250 sınıfı, ~6 m³ kova). Park yuvası ex3; aktif makineyle yer değiştirir (ex2 gibi).
+// dL/dθ ölçekle büyür (eski hata düzeltildi). Bom silindiri ağırlıkla (s³) büyür: ağır ataşmanı taşır, kova bastırılınca büyük makine de kalkar. Kol/kova (kazı) alanı s²; bom açısal hızı 1/√s.
+var EXP3=null,PARKG3=null,PSLOT='ex2',EXNXT='ex3';const EXMINE=1.8;
+function inSlot(k,f){if(k!=='ex3')return f();const sw=()=>{let t=EXP;EXP=EXP3;EXP3=t;t=PARKG;PARKG=PARKG3;PARKG3=t};sw();PSLOT='ex3';try{return f()}finally{sw();PSLOT='ex2'}}
+function exName(s){return s>1.65?'Maden ekskavatörü (120 t)':s>1.2?'Büyük ekskavatör (70 t)':'Ekskavatör'}
+function exNames(){const i=PSLOT==='ex3',e2=i?EXP3:EXP,e3=i?EXP:EXP3;MNAME.ex=exName(EXSC);if(e2){MNAME.ex2=exName(e2.s);MMASS.ex2=Math.round(21000*e2.s**3)}if(e3){MNAME.ex3=exName(e3.s);MMASS.ex3=Math.round(21000*e3.s**3)}}
+function exScales(){const i=PSLOT==='ex3',e2=i?EXP3:EXP,e3=i?EXP:EXP3;return[EXSC,e2?e2.s:EXBIG,e3?e3.s:EXMINE]}
+function exInitPark3(){if(EXP3)return;EXP3=exState();Object.assign(EXP3,{x:9000,z:9000,yaw:-0.5,swing:0,boom:0.75,arm:-1.9,bucket:-2.4,load:0,lift:0,lv:0,tip:0,eng:0,s:EXMINE});
+  if(!DEFP.ex3)DEFP.ex3={x:12,z:-60,yaw:-0.5};exNames()}
+function exRestoreScales(){let S=ECO.exS;if(!S&&ECO.exBig)S=[EXBIG,1,EXMINE];if(!S)return;const cur=exState();exApplyScale(S[0]);
+  if(EXP){EXP.s=S[1];if(ACT.ex2)parkBuild()}if(EXP3){EXP3.s=S[2];if(ACT.ex3)inSlot('ex3',parkBuild)}exNames();exLoad(cur);pose();drawCyls()}
+function exSwap(){if(!EXP||!ACT[PSLOT])return false;for(let i=0;i<DM.max;i++)if(DM.a[i]&&DM.inB[i]){DM.a[i]=0;DM.inB[i]=0;DM.n--}
+  const cur=exState();cur.s=EXSC;const nx=EXP;exLoad(nx);exApplyScale(nx.s);EXP=cur;pose();drawCyls();parkBuild();exNames();ECO.exS=exScales();ECO.exBig=EXSC>1.2?1:0;
+  cam.tx=undefined;cam.dist=EXSC>1.65?Math.max(cam.dist,32):EXSC>1.2?Math.max(cam.dist,27):Math.min(cam.dist,22);
+  toast(MNAME.ex+' · kova ~'+(1.05*EXSC**3).toFixed(1)+' m³, '+Math.round(21*EXSC**3)+' t');return true}
+// kova zemine bastırılınca makinenin kalkması: bom/kol/kova hareketinin kovayı zemine sokmayacağı kadar ön (ya da yan) kalkar.
+// Hedef: bu adımın hareketinin yarattığı ek batmayı gidermek (önceden gömülü kova makineyi fırlatmaz). Geometrik çözüm: sekant (gerçek kalkma–açıklık eğimi ölçülür), en çok LIFTMAX, hız LIFTRATE ile sınırlı (silindir hızı zaten hidrolikle sınırlı)
+var PDWALL=0,LIFTMAX=0.42,LIFTRATE=0.6,LIFTDY=0.6;
+function liftSolve(pa,pb,PTOL,lmax){let A=exLiftArm();
+  for(let it=0;it<10;it++){if(!(pa<-0.06&&pa<pb-PTOL)||ex.lift>=lmax)break;const l0=ex.lift,p0=pa;
+    ex.lift=Math.min(lmax,ex.lift+Math.max(3e-4,(Math.min(-0.045,pb)-pa)/A));pose();pa=plowClear();const d=(pa-p0)/Math.max(1e-6,ex.lift-l0);if(d>0.3)A=d}
+  return pa}
+
+
 /* ---------- Makine seçimi ve motorlar ---------- */
-const ACT={ex:true,dz:true,tr:true,sh:true,mt:true,gd:true},MORD=['ex','ex2','dz','tr','sh','mt','gd','dr','ch','pv','rl','pk','hv','wl','lb'];
-const MNAME={ex:'Ekskavatör',dz:'Dozer D9',tr:'Kaya kamyonu',sh:'Shovel 540 t',mt:'Maden kamyonu',gd:'Greyder',dr:'Sondaj makinesi',ch:'Şarj aracı',pv:'Asfalt finişeri',rl:'Silindir',pk:'Pikap',hv:'Harvester',wl:'Ön yükleyici',lb:'Lowbed'};
+const ACT={ex:true,dz:true,tr:true,sh:true,mt:true,gd:true},MORD=['ex','ex2','ex3','dz','tr','sh','mt','gd','dr','ch','pv','rl','pk','hv','wl','lb'];
+const MNAME={ex:'Ekskavatör',ex3:'Maden ekskavatörü (120 t)',dz:'Dozer D9',tr:'Kaya kamyonu',sh:'Shovel 540 t',mt:'Maden kamyonu',gd:'Greyder',dr:'Sondaj makinesi',ch:'Şarj aracı',pv:'Asfalt finişeri',rl:'Silindir',pk:'Pikap',hv:'Harvester',wl:'Ön yükleyici',lb:'Lowbed'};
 /* ---------- Ön kepçe (face shovel), EX5600 sınıfı: ~540 t, 29 m³ alttan boşaltmalı kova, 2 x 1450 kW ---------- */
 const SH={x:SHP.x,z:SHP.z,yaw:0,swing:0,boom:0.55,stick:-2.2,bk:0.25,clam:0,cutV:0,
   v:{swing:0,boom:0,stick:0,bk:0,clam:0,l:0,r:0},rpm:0,pow:0,load:0,mf:1,fcut:0,s:1,trk:{l:0,r:0},eng:0,crank:0,idle:true,lastIn:0,mudT:0,
@@ -3895,7 +3918,7 @@ function shStep(u,dt){SH.u=u;const now=performance.now();if(Object.values(u).som
   // devir
   const tgt=run?(SH.idle?1000:1800-220*SH.pow*SH.pow):SH.eng===1?190:0,rate=tgt>SH.rpm?520:380;SH.rpm+=Math.max(-rate*dt,Math.min(rate*dt,tgt-SH.rpm));if(run&&SH.rpm<650)SH.rpm=650}
 
-const MOBJ=()=>({ex,ex2:EXP||{x:9000,z:9000,yaw:0,eng:0,v:0},dz:DZ,tr:TRUCKS[0].TRK,sh:SH,mt:TRUCKS[1].TRK,gd:GD,dr:VEH.dr,ch:VEH.ch,pv:VEH.pv,rl:VEH.rl,pk:VEH.pk,hv:VEH.hv,wl:VEH.wl,lb:VEH.lb});
+const MOBJ=()=>({ex,ex2:EXP||{x:9000,z:9000,yaw:0,eng:0,v:0},ex3:EXP3||{x:9000,z:9000,yaw:0,eng:0,v:0},dz:DZ,tr:TRUCKS[0].TRK,sh:SH,mt:TRUCKS[1].TRK,gd:GD,dr:VEH.dr,ch:VEH.ch,pv:VEH.pv,rl:VEH.rl,pk:VEH.pk,hv:VEH.hv,wl:VEH.wl,lb:VEH.lb});
 function curM(){return MOBJ()[MACH]}
 function trucksStep(dt){for(const c of TACT){useTruck(c);const inp=(MACH===c.id&&started&&!WALK.on&&TRK.eng===2)?readTr():{thr:0,st:0,bed:0};trkStep(inp,dt)}}
 function engTick(m,dt){if(m.eng===1){m.crank=(m.crank||0)+dt;if(m.crank>1.3){m.eng=2;m.rpm=Math.max(m.rpm,760)}}}
@@ -3928,7 +3951,7 @@ function step(dt){const u=(MACH==='ex'&&started&&!WALK.on&&ex.eng===2)?readInput
   // kova zemine bastırılınca: hidrolik güç makineyi devrilme kenarı etrafında kaldırır (en fazla ~11°)
   if(pen&&!(oa<-0.02&&oa<ob-0.0015)){const md=exContact();
     if(md===1){pa=plowClear();pen=false}
-    else if(md===2){const l0=ex.lift,A_=exLiftArm(),lmax=Math.min(0.2,l0+0.15*dt);for(let it=0;it<4&&pen&&ex.lift<lmax;it++){ex.lift=Math.min(lmax,ex.lift+(-pa-0.045)/A_);pose();pa=plowClear();pen=pa<-0.06&&pa<pb-PTOL}
+    else if(md===2){const l0=ex.lift,lmax=Math.min(LIFTMAX,l0+LIFTRATE*dt);pa=liftSolve(pa,pb,PTOL,lmax);pen=pa<-0.06&&pa<pb-PTOL;
       if(pen){ex.lift=l0;pose();pa=plowClear()}else{ex.lv=0;ra=rockClear();if(ex.lift>0.02&&Math.random()<0.05)sfx.clank&&sfx.clank()}}}
   if(!pen)looseLift(prev,dt);
   if(pen&&!(oa<-0.02&&oa<ob-0.0015)){const cur=[ex.swing,ex.boom,ex.arm,ex.bucket],keep=[0,0,0,0],J=['swing','boom','arm','bucket'],bad=q=>q<-0.06&&q<pb-PTOL;
@@ -4089,13 +4112,13 @@ function hud(){const VT=viewTruck();if(VT)useTruck(VT);const bv=VT?Bed.volume():
   $('tS').textContent=delivered.toFixed(1)+' m³ · '+(delivered*DENS).toFixed(0)+' t · '+TRIPS+' sefer';
   if(MACH==='ex')for(const[id,j]of[['B','boom'],['A','arm'],['K','bucket'],['S','swing']]){const p=ex.p[j];$('p'+id).textContent=Math.round(p/1e5)+' bar';
     const b=$('b'+id);setBar(b.firstElementChild,p/PREL);b.classList.toggle('rel',p>=PREL-1)}}
-function setMach(m){if(m==='ex2'){if(!ACT.ex2)return;if(!ACT.ex){toast('Önce 20 t ekskavatörü de sahaya çıkar');return}exSwap();m='ex'}if(!ACT[m])return;menuClose&&menuClose();if(WALK.on){WALK.on=false;wkG.visible=false;WALK.pend=null;if(cam.dist0)cam.dist=cam.dist0}const was=MACH;MACH=m;cam.tx=undefined;if(m==='sh')cam.dist=Math.max(cam.dist,40);else if(m==='mt')cam.dist=Math.max(cam.dist,34);else if((was==='sh'||was==='mt')&&cam.dist>30)cam.dist=19;touchUI();engBtn();
+function setMach(m){if(m==='ex2'||m==='ex3'){if(!ACT[m])return;if(!ACT.ex){toast('Önce ilk ekskavatörü de sahaya çıkar');return}inSlot(m,exSwap);m='ex'}if(!ACT[m])return;menuClose&&menuClose();if(WALK.on){WALK.on=false;wkG.visible=false;WALK.pend=null;if(cam.dist0)cam.dist=cam.dist0}const was=MACH;MACH=m;cam.tx=undefined;if(m==='sh')cam.dist=Math.max(cam.dist,40);else if(m==='mt')cam.dist=Math.max(cam.dist,34);else if((was==='sh'||was==='mt')&&cam.dist>30)cam.dist=19;touchUI();engBtn();
   const hint=curM().eng!==2?' · motoru çalıştır: M':'';toast((m==='tr'||m==='mt'?(m==='mt'?'Maden kamyonu':'Kamyon')+': W gaz, S fren/geri, A/D direksiyon, R/F damper. Turuncu direkli döküm sahasına dök':m==='dz'?'Dozer: W/S gaz, A/D yön, ↑↓ bıçak, ←→ tilt, R/F ripper':m==='sh'?'Shovel: W/S arm, ↑↓ bom, ←→ kova, A/D dönüş, R alttan boşalt':VEH[m]?vehHelp(m):m==='gd'?'Greyder: W/S gaz, A/D direksiyon, ↑↓ bıçak, ←→ bıçak açısı, Q/E kaydır, R/F yan eğim':'Ekskavatör')+hint);cv.focus()}
 function nextMach(){const a=MORD.filter(k=>ACT[k]);setMach(a[(a.indexOf(MACH)+1)%a.length])}
 
 /* ---------- Butonlar ---------- */
-function applyMachines(){const sel={ex:$('mEx').checked,ex2:$('mEx2').checked,dz:$('mDz').checked,tr:$('mTr').checked,sh:$('mSh').checked,mt:$('mMt').checked,gd:$('mGd').checked,dr:$('mDr').checked,ch:$('mCh').checked,pv:$('mPv').checked,rl:$('mRl').checked,pk:$('mPk').checked,hv:$('mHv').checked,wl:$('mWl').checked,lb:$('mLb').checked};if(!Object.values(sel).some(v=>v))sel.ex=true;
-  for(const k of MORD)ACT[k]=sel[k];exInitPark();if(ACT.ex2){if(EXP.x>5000){EXP.x=DEFP.ex2.x;EXP.z=DEFP.ex2.z;EXP.yaw=DEFP.ex2.yaw}parkBuild()}else if(EXP){EXP.x=EXP.z=9000;parkUpd()}LBD.on=!!ACT.lb;lbT.visible=!!ACT.lb;if(typeof lgPose==='function')lgPose();
+function applyMachines(){const sel={ex:$('mEx').checked,ex2:$('mEx2').checked,ex3:$('mEx3').checked,dz:$('mDz').checked,tr:$('mTr').checked,sh:$('mSh').checked,mt:$('mMt').checked,gd:$('mGd').checked,dr:$('mDr').checked,ch:$('mCh').checked,pv:$('mPv').checked,rl:$('mRl').checked,pk:$('mPk').checked,hv:$('mHv').checked,wl:$('mWl').checked,lb:$('mLb').checked};if(!Object.values(sel).some(v=>v))sel.ex=true;
+  for(const k of MORD)ACT[k]=sel[k];exInitPark();if(ACT.ex2){if(EXP.x>5000){EXP.x=DEFP.ex2.x;EXP.z=DEFP.ex2.z;EXP.yaw=DEFP.ex2.yaw}parkBuild()}else if(EXP){EXP.x=EXP.z=9000;parkUpd()}exInitPark3();if(ACT.ex3){if(EXP3.x>5000){EXP3.x=DEFP.ex3.x;EXP3.z=DEFP.ex3.z;EXP3.yaw=DEFP.ex3.yaw}inSlot('ex3',parkBuild)}else if(EXP3){EXP3.x=EXP3.z=9000;inSlot('ex3',parkUpd)}LBD.on=!!ACT.lb;lbT.visible=!!ACT.lb;if(typeof lgPose==='function')lgPose();
   const hide=(list)=>list.forEach(o=>{o.visible=false});
   if(!ACT.ex){hide([chassis,...cylBoom.map(c=>c.g),cylArm.g,cylBk.g,...sideL.map(c=>c.g),...hL.map(c=>c.g)]);ex.x=ex.z=9000;pose()}
   if(!ACT.dz){hide([dzG,...dzArms.map(c=>c.g),...dzLift.map(c=>c.g),dzTiltC.g,...dzRipC.map(c=>c.g)]);DZ.x=DZ.z=9000;DZ.moving=false;dzPose()}
@@ -4124,7 +4147,7 @@ dzPose();shPose();gdPose();v15Init();v16Init();for(const c of TRUCKS){useTruck(c
 pose();for(const t of TEETH)t.p.copy(t.l).applyMatrix4(bkG.matrixWorld);for(const p of PLOW)p.p.copy(p.l).applyMatrix4(p.f.matrixWorld);
 let PB0=1e9,PB1=-1,last=performance.now(),acc=0,frameN=0,GRD=true,GK0=0,GK1=N*N;const H=1/120;
 // çarpma sarsıntısı: makine gövdesi yay-sönüm gibi kısa salınır (görsel; fizik pozunu bozmaz)
-const SHK={ex:{p:0,vp:0,r:0,vr:0,y:0,vy:0},dz:{p:0,vp:0,r:0,vr:0,y:0,vy:0},tr:{p:0,vp:0,r:0,vr:0,y:0,vy:0},sh:{p:0,vp:0,r:0,vr:0,y:0,vy:0},mt:{p:0,vp:0,r:0,vr:0,y:0,vy:0},gd:{p:0,vp:0,r:0,vr:0,y:0,vy:0}};for(const id of VORD)SHK[id]={p:0,vp:0,r:0,vr:0,y:0,vy:0};SHK.ex2={p:0,vp:0,r:0,vr:0,y:0,vy:0};
+const SHK={ex:{p:0,vp:0,r:0,vr:0,y:0,vy:0},dz:{p:0,vp:0,r:0,vr:0,y:0,vy:0},tr:{p:0,vp:0,r:0,vr:0,y:0,vy:0},sh:{p:0,vp:0,r:0,vr:0,y:0,vy:0},mt:{p:0,vp:0,r:0,vr:0,y:0,vy:0},gd:{p:0,vp:0,r:0,vr:0,y:0,vy:0}};for(const id of VORD)SHK[id]={p:0,vp:0,r:0,vr:0,y:0,vy:0};SHK.ex2={p:0,vp:0,r:0,vr:0,y:0,vy:0};SHK.ex3={p:0,vp:0,r:0,vr:0,y:0,vy:0};
 function shk(m,p,r,y){const s=SHK[m];s.vp+=p;s.vr+=r;s.vy+=y}
 function shkStep(dt){for(const k in SHK){const s=SHK[k],w=k==='tr'?11:k==='mt'?7:k==='sh'?9:15,z=k==='tr'||k==='mt'?0.16:0.22;
   s.vp+=(-w*w*s.p-2*z*w*s.vp)*dt;s.p+=s.vp*dt;s.vr+=(-w*w*s.r-2*z*w*s.vr)*dt;s.r+=s.vr*dt;s.vy+=(-w*w*s.y-2*z*w*s.vy)*dt;s.y+=s.vy*dt;
