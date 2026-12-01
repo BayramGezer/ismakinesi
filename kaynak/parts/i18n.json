@@ -3263,5 +3263,20 @@
 "Engineer view is not supported on this device",
 "Die Ingenieursansicht wird auf diesem Gerät nicht unterstützt",
 "La vista de ingeniero no es compatible con este dispositivo"
+],
+"Grafik: pil tasarrufu": [
+"Graphics: battery saver",
+"Grafik: Akkusparmodus",
+"Gráficos: ahorro de batería"
+],
+"Grafik: dengeli": [
+"Graphics: balanced",
+"Grafik: ausgewogen",
+"Gráficos: equilibrado"
+],
+"Grafik: akıcı": [
+"Graphics: smooth",
+"Grafik: flüssig",
+"Gráficos: fluido"
 ]
 }
