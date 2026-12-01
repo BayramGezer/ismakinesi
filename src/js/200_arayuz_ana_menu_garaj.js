@@ -51,7 +51,7 @@ const FE=uiEl('div','fe');FE.id='fe';document.body.append(FE);
 const FE_SIDE=uiEl('div','fe-side'),FE_MAIN=uiEl('div','fe-main');FE.append(FE_SIDE,FE_MAIN);
 {const lg=document.querySelector('#help .hglogo');if(lg){const c=lg.cloneNode(true);c.classList.add('fe-logo');FE_SIDE.append(c)}}
 const FE_NAV=uiEl('nav','fe-nav');FE_SIDE.append(FE_NAV);
-const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.43';FE_SIDE.append(FE_VER);
+const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.44';FE_SIDE.append(FE_VER);
 function feNav(){FE_NAV.innerHTML='';const it=[['play','Oyna','maps'],['garage','Garaj','garage'],['save','Kayıtlar','saves'],['gear','Ayarlar','settings'],['pad','Kontroller','controls']];
   if(typeof TUT!=='undefined')it.splice(1,0,['cap','Eğitim','tutorial']);
   for(const[ic,t,s]of it){const b=uiIB(ic,t,()=>feGo(s),'fe-nb'+(UI.scr===s?' on':''));FE_NAV.append(b)}
@@ -112,3 +112,9 @@ function uiSetIn(){const ov=uiEl('div','uipov');const card=uiEl('div','uipcard w
   ov.onclick=e=>{if(e.target===ov)ov.remove()};document.body.append(ov)}
 {const gp=document.querySelector('.panel.gauges');if(gp){gp.addEventListener('click',()=>{if(document.body.classList.contains('mobile'))gp.classList.toggle('min')});if(MOBILE)gp.classList.add('min')}}
 setTimeout(()=>{if(!started)feShow(true)},0);
+
+// telefonda düğmelerdeki klavye kısayolu ipuçlarını gizle: "Motor: çalıştır (M)" → "Motor: çalıştır"
+if(MOBILE){const KRE=/\s*\((?:[A-Z]|F\d{1,2}|Enter|Space|Shift[^)]*|[0-9\-\]\\]|[1-9]-[0-9])\)\s*$/;
+  const strip=el=>{for(const n of el.childNodes)if(n.nodeType===3&&KRE.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(KRE,'')};
+  const scan=r=>{if(r.nodeType!==1)return;if(r.matches&&r.matches('button'))strip(r);r.querySelectorAll&&r.querySelectorAll('button').forEach(strip)};
+  scan(document.body);new MutationObserver(L=>{for(const m of L){if(m.type==='characterData'){const p=m.target.parentElement;if(p&&p.matches('button')&&KRE.test(m.target.nodeValue))m.target.nodeValue=m.target.nodeValue.replace(KRE,'')}else{m.addedNodes.forEach(scan);if(m.target.matches&&m.target.matches('button'))strip(m.target)}}}).observe(document.body,{childList:true,subtree:true,characterData:true})}

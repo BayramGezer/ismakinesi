@@ -177,11 +177,13 @@ body.mobile .jobbar{width:min(330px,38vw);padding:6px 8px 6px 10px}body.mobile .
 body.ingame.hasjob .gauges{top:calc(max(8px,env(safe-area-inset-top)) + 128px)!important}body.mobile.ingame.hasjob .gauges{top:calc(max(8px,env(safe-area-inset-top)) + 108px)!important}body.mobile.hasjob .gauges.min .g:nth-child(n+2){display:none}
 .fe-logo .w2{margin-left:.2em!important}
 body.mobile.ingame .btns{max-width:58vw}body.mobile .jobbar{width:calc(42vw - 76px);min-width:220px}
+.fe-logo span{font-size:clamp(17px,2.3vw,26px)!important;white-space:nowrap}.fe-logo{flex-wrap:nowrap}
+body.mobile .fe{grid-template-columns:218px 1fr}body.mobile .fe-logo img{width:34px!important;height:34px!important}body.mobile .fe-logo span{font-size:19px!important}
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
-<div class="top"><h1>Heavy Ground</h1><span class="tag">prototip v0.43</span></div>
+<div class="top"><h1>Heavy Ground</h1><span class="tag">prototip v0.44</span></div>
 <aside class="panel gauges">
   <div class="g"><label><span id="lB">Kova</span> <b id="tB">0.00 m³</b></label><div class="bar"><i id="gB"></i></div></div>
   <div class="g"><label>Kamyon <b id="tT">0.0 m³ · 0.0 t</b></label><div class="bar"><i id="gT" class="grn"></i></div></div>
@@ -4834,7 +4836,7 @@ const FE=uiEl('div','fe');FE.id='fe';document.body.append(FE);
 const FE_SIDE=uiEl('div','fe-side'),FE_MAIN=uiEl('div','fe-main');FE.append(FE_SIDE,FE_MAIN);
 {const lg=document.querySelector('#help .hglogo');if(lg){const c=lg.cloneNode(true);c.classList.add('fe-logo');FE_SIDE.append(c)}}
 const FE_NAV=uiEl('nav','fe-nav');FE_SIDE.append(FE_NAV);
-const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.43';FE_SIDE.append(FE_VER);
+const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.44';FE_SIDE.append(FE_VER);
 function feNav(){FE_NAV.innerHTML='';const it=[['play',__L18(698),'maps'],['garage',__L18(699),'garage'],['save',__L18(686),'saves'],['gear',__L18(704),'settings'],['pad',__L18(42),'controls']];
   if(typeof TUT!=='undefined')it.splice(1,0,['cap',__L18(679),'tutorial']);
   for(const[ic,t,s]of it){const b=uiIB(ic,t,()=>feGo(s),'fe-nb'+(UI.scr===s?' on':''));FE_NAV.append(b)}
@@ -4895,10 +4897,17 @@ function uiSetIn(){const ov=uiEl('div','uipov');const card=uiEl('div','uipcard w
   ov.onclick=e=>{if(e.target===ov)ov.remove()};document.body.append(ov)}
 {const gp=document.querySelector('.panel.gauges');if(gp){gp.addEventListener('click',()=>{if(document.body.classList.contains('mobile'))gp.classList.toggle('min')});if(MOBILE)gp.classList.add('min')}}
 setTimeout(()=>{if(!started)feShow(true)},0);
+
+// telefonda düğmelerdeki klavye kısayolu ipuçlarını gizle: "Motor: çalıştır (M)" → "Motor: çalıştır"
+if(MOBILE){const KRE=/\s*\((?:[A-Z]|F\d{1,2}|Enter|Space|Shift[^)]*|[0-9\-\]\\]|[1-9]-[0-9])\)\s*$/;
+  const strip=el=>{for(const n of el.childNodes)if(n.nodeType===3&&KRE.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(KRE,'')};
+  const scan=r=>{if(r.nodeType!==1)return;if(r.matches&&r.matches('button'))strip(r);r.querySelectorAll&&r.querySelectorAll('button').forEach(strip)};
+  scan(document.body);new MutationObserver(L=>{for(const m of L){if(m.type==='characterData'){const p=m.target.parentElement;if(p&&p.matches('button')&&KRE.test(m.target.nodeValue))m.target.nodeValue=m.target.nodeValue.replace(KRE,'')}else{m.addedNodes.forEach(scan);if(m.target.matches&&m.target.matches('button'))strip(m.target)}}}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 /* ==================== v0.42: görev motoru — iş ilanları (bitmeyen), eğitim dersleri, proje kotu kazıkları ve kes/doldur haritası ====================
    Bir iş adımlardan oluşur: git, koşul (motor, bıçak...), tesviye (hedef yüzeye ±tolerans), kazı/dolgu hacmi, taşınan hacim.
    Tesviye hedefi bir düzlemdir (yatay, boyuna ya da enine eğimli); zeminde kazıklar (proje kotu) ve kırmızı/mavi/yeşil kes-doldur haritası görünür. */
 const JOB={cur:null,board:[],tick:0,vis:null};
+function cur$(v){return(LANG==='tr'?'₺':'$')+Math.round(v).toLocaleString()}
 const PROF=(()=>{let p=null;try{p=JSON.parse(localStorage.getItem('ism_prof')||'null')}catch(e){}return Object.assign({xp:0,cash:0,done:0,stars:0,tut:{},daily:''},p||{})})();
 function profSave(){try{localStorage.setItem('ism_prof',JSON.stringify(PROF))}catch(e){}}
 const RANKS=[[0,__L18(772)],[150,__L18(743)],[450,__L18(758)],[1000,__L18(733)],[1800,__L18(759)],[3000,__L18(778)],[5000,__L18(744)]];
@@ -5025,17 +5034,17 @@ function jobBar(e){if(!JBAR._f)return;JBAR._f.style.width=Math.round(e.p*100)+'%
 function jobBoard(){if(!started)return;const ov=uiEl('div','uipov');const card=uiEl('div','uipcard wide jbcard');ov.append(card);
   const r=rankOf(PROF.xp),nx=RANKS[r+1],h=uiEl('div','jb-prof');h.append(uiEl('h2','',__L18s(__L18(776))));
   const pr=uiEl('div','jb-pr');pr.append(uiEl('b','',rankName(r)));const xb=uiEl('div','jb-xp');const xi=uiEl('i','');xi.style.width=(nx?Math.round((PROF.xp-RANKS[r][0])/(nx[0]-RANKS[r][0])*100):100)+'%';xb.append(xi);pr.append(xb,uiEl('span','',PROF.xp+' XP'+(nx?' / '+nx[0]:'')));
-  pr.append(uiEl('span','jb-cash','₺'+PROF.cash.toLocaleString()+' · '+PROF.done+' '+__L18s(__L18(769))+' · ★'+PROF.stars));h.append(pr);card.append(h);
+  pr.append(uiEl('span','jb-cash',cur$(PROF.cash)+' · '+PROF.done+' '+__L18s(__L18(769))+' · ★'+PROF.stars));h.append(pr);card.append(h);
   if(!JOB.board.length)JOB.board=jobOffers();const g=uiEl('div','jb-grid');
   if(!JOB.board.length)g.append(uiEl('p','',__L18s(__L18(745))));
   for(const o of JOB.board){const c=uiEl('div','fe-card jb-card'+(o.daily?' daily':''));const ph=uiEl('div','fe-mimg');const im=uiEl('img','');im.alt='';im.dataset.iso=o.mach;ph.append(im);if(o.daily)ph.append(uiEl('span','fe-badge',__L18s(__L18(719))+' ×2'));
     const b=uiEl('div','fe-cbody');b.append(uiEl('h3','',o.title+(o.sub?' · '+o.sub:'')),uiEl('p','',o.desc));const meta=uiEl('div','jb-meta');meta.append(uiEl('span','',mName(o.mach)));if(o.size)meta.append(uiEl('span','',o.size));meta.append(uiEl('span','','⏱ '+Math.round(o.par/60)+' '+__L18s(__L18(791))));b.append(meta);
-    const rw=uiEl('div','fe-row');rw.append(uiEl('span','jb-rw','+'+o.xp+' XP · ₺'+o.cash.toLocaleString()),uiBtn(__L18s(__L18(787)),()=>{ov.remove();jobAccept(o)},'pri'));b.append(rw);c.append(ph,b);g.append(c)}
+    const rw=uiEl('div','fe-row');rw.append(uiEl('span','jb-rw','+'+o.xp+' XP · '+cur$(o.cash)),uiBtn(__L18s(__L18(787)),()=>{ov.remove();jobAccept(o)},'pri'));b.append(rw);c.append(ph,b);g.append(c)}
   card.append(g);const ft=uiEl('div','fe-row jb-ft');if(JOB.cur)ft.append(uiBtn(__L18s(__L18(738)),()=>{jobAbort();ov.remove();jobBoard()}));ft.append(uiBtn(__L18s(__L18(788)),()=>{JOB.board=[];ov.remove();jobBoard()}),uiBtn(__L18s(__L18(163)),()=>ov.remove()));card.append(ft);
   ov.onclick=e=>{if(e.target===ov)ov.remove()};document.body.append(ov);isoFill(card)}
 function jobDone(J,stars,xp,cash,sec,up){const ov=uiEl('div','uipov');const card=uiEl('div','uipcard jbdone');ov.append(card);
   card.append(uiEl('div','fe-kick',J.tut?__L18s(__L18(786)):__L18s(__L18(777))),uiEl('h2','',J.title));const s=uiEl('div','jb-stars');for(let i=0;i<3;i++)s.append(uiEl('span',i<stars?'on':'','★'));card.append(s);
-  card.append(uiEl('p','','+'+xp+' XP · ₺'+cash.toLocaleString()+' · '+Math.floor(sec/60)+':'+String(Math.round(sec%60)).padStart(2,'0')));
+  card.append(uiEl('p','','+'+xp+' XP · '+cur$(cash)+' · '+Math.floor(sec/60)+':'+String(Math.round(sec%60)).padStart(2,'0')));
   if(up)card.append(uiEl('p','jb-up',__L18s(__L18(763))+': '+rankName(rankOf(PROF.xp))));
   const r=uiEl('div','fe-row');if(J.next)r.append(uiBtn(J.tut?__L18s(__L18(789)):__L18s(__L18(802)),()=>{ov.remove();J.next()},'pri'));else r.append(uiBtn(__L18s(__L18(762)),()=>{ov.remove();jobBoard()},'pri'));r.append(uiBtn(__L18s(__L18(163)),()=>ov.remove()));card.append(r);document.body.append(ov)}
 {const _st=start;start=function(){const r=_st.apply(this,arguments);setTimeout(jobUI,50);return r}}

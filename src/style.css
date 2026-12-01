@@ -167,3 +167,5 @@ body.mobile .jobbar{width:min(330px,38vw);padding:6px 8px 6px 10px}body.mobile .
 body.ingame.hasjob .gauges{top:calc(max(8px,env(safe-area-inset-top)) + 128px)!important}body.mobile.ingame.hasjob .gauges{top:calc(max(8px,env(safe-area-inset-top)) + 108px)!important}body.mobile.hasjob .gauges.min .g:nth-child(n+2){display:none}
 .fe-logo .w2{margin-left:.2em!important}
 body.mobile.ingame .btns{max-width:58vw}body.mobile .jobbar{width:calc(42vw - 76px);min-width:220px}
+.fe-logo span{font-size:clamp(17px,2.3vw,26px)!important;white-space:nowrap}.fe-logo{flex-wrap:nowrap}
+body.mobile .fe{grid-template-columns:218px 1fr}body.mobile .fe-logo img{width:34px!important;height:34px!important}body.mobile .fe-logo span{font-size:19px!important}
