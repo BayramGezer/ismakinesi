@@ -3278,5 +3278,90 @@
 "Graphics: smooth",
 "Grafik: flüssig",
 "Gráficos: fluido"
+],
+"Bu Apple hesabında satın alma bulunamadı.": [
+"No purchase found for this Apple Account.",
+"Für diesen Apple Account wurde kein Kauf gefunden.",
+"No se encontró ninguna compra en esta cuenta de Apple."
+],
+"Deneme modu: satın alma taklit edilsin mi?": [
+"Test mode: simulate the purchase?",
+"Testmodus: Kauf simulieren?",
+"Modo de prueba: ¿simular la compra?"
+],
+"Ekskavatörler (20 t, 70 t, 120 t)": [
+"Excavators (20 t, 70 t, 120 t)",
+"Bagger (20 t, 70 t, 120 t)",
+"Excavadoras (20 t, 70 t, 120 t)"
+],
+"Kariyer: altın madeni": [
+"Career: gold mine",
+"Karriere: Goldmine",
+"Carrera: mina de oro"
+],
+"Mağazaya bağlanılamadı.": [
+"Couldn't connect to the App Store.",
+"Keine Verbindung zum App Store.",
+"No se pudo conectar con la App Store."
+],
+"Satın al": [
+"Buy",
+"Kaufen",
+"Comprar"
+],
+"Satın alma onay bekliyor.": [
+"Purchase is awaiting approval.",
+"Kauf wartet auf Freigabe.",
+"La compra está pendiente de aprobación."
+],
+"Satın alımları geri yükle": [
+"Restore purchases",
+"Käufe wiederherstellen",
+"Restaurar compras"
+],
+"Tam sürüm": [
+"Full version",
+"Vollversion",
+"Versión completa"
+],
+"Tam sürüm açıldı, teşekkürler!": [
+"Full version unlocked. Thank you!",
+"Vollversion freigeschaltet. Danke!",
+"Versión completa desbloqueada. ¡Gracias!"
+],
+"Tam sürüm geri yüklendi.": [
+"Full version restored.",
+"Vollversion wiederhergestellt.",
+"Versión completa restaurada."
+],
+"Tam sürüm: açık": [
+"Full version: unlocked",
+"Vollversion: freigeschaltet",
+"Versión completa: desbloqueada"
+],
+"Tam sürümle açılanlar:": [
+"The full version unlocks:",
+"Die Vollversion schaltet frei:",
+"La versión completa desbloquea:"
+],
+"Yeni makineler için ana menüden yeni oyun başlat ya da kaydı yükle.": [
+"To use the new machines, start a new game or load a save from the main menu.",
+"Für die neuen Maschinen im Hauptmenü ein neues Spiel starten oder einen Spielstand laden.",
+"Para usar las nuevas máquinas, empieza una partida nueva o carga una partida desde el menú principal."
+],
+"Ücretsiz sürüm: serbest modda dozer ve greyder.": [
+"Free version: dozer and grader in free mode.",
+"Kostenlose Version: Planierraupe und Grader im freien Modus.",
+"Versión gratuita: bulldozer y motoniveladora en modo libre."
+],
+"Ücretsiz sürümde dozer ve greyder açık. Tam sürüm tek seferlik satın almadır, abonelik yoktur.": [
+"The free version includes the dozer and grader. The full version is a one-time purchase with no subscription.",
+"Die kostenlose Version enthält Planierraupe und Grader. Die Vollversion ist ein einmaliger Kauf ohne Abo.",
+"La versión gratuita incluye el bulldozer y la motoniveladora. La versión completa es una compra única, sin suscripción."
+],
+"Tam sürüm bu cihazda açık. Tüm makineler ve kariyer kullanılabilir.": [
+"The full version is unlocked on this device. All machines and career mode are available.",
+"Die Vollversion ist auf diesem Gerät freigeschaltet. Alle Maschinen und die Karriere sind verfügbar.",
+"La versión completa está desbloqueada en este dispositivo. Todas las máquinas y el modo carrera están disponibles."
 ]
 }
