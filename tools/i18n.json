@@ -3523,5 +3523,450 @@
 "Settings",
 "Einstellungen",
 "Ajustes"
+],
+"Alanı kazıklardaki kota kadar kaz, toprağı dışarı it.": [
+"Dig the area down to the stake grade and push the soil out.",
+"Den Bereich bis zur Pflockhöhe abtragen und die Erde hinausschieben.",
+"Excava la zona hasta la cota de las estacas y empuja la tierra fuera."
+],
+"Alanı proje kotuna düzle (kazıklar). Kırmızı yerleri kes, maviyi doldur.": [
+"Level the area to the design grade (stakes). Cut the red, fill the blue.",
+"Fläche auf Sollhöhe planieren (Pflöcke). Rot abtragen, Blau auffüllen.",
+"Nivela la zona a la cota de proyecto (estacas). Corta lo rojo, rellena lo azul."
+],
+"Boyuna eğimli rampayı kazık kotlarına göre şekillendir.": [
+"Shape the sloped ramp to the stake grades.",
+"Rampe mit Längsgefälle nach den Pflockhöhen formen.",
+"Da forma a la rampa inclinada según las cotas de las estacas."
+],
+"Bu makine sahada değil": [
+"This machine is not on site",
+"Diese Maschine ist nicht vor Ort",
+"Esta máquina no está en la obra"
+],
+"Bıçak açısı, kaydırma ve yol tesviyesi.": [
+"Blade angle, side shift and road grading.",
+"Scharwinkel, Seitenverschiebung und Straßenplanum.",
+"Ángulo de hoja, desplazamiento y nivelación de carretera."
+],
+"Bıçak hafifçe gömülü, yavaş ileri sür. Fazla gömersen makine durur: bıçağı biraz kaldır.": [
+"Keep the blade slightly buried and drive slowly. Too deep and the machine stalls: lift the blade a little.",
+"Schild leicht eingraben, langsam fahren. Zu tief, und die Maschine bleibt stehen: Schild etwas anheben.",
+"Hoja ligeramente enterrada, avanza despacio. Si la entierras mucho la máquina se para: súbela un poco."
+],
+"Bıçağı açıla": [
+"Angle the blade",
+"Schar anwinkeln",
+"Gira la hoja"
+],
+"Bıçağı kaldır": [
+"Raise the blade",
+"Schild anheben",
+"Sube la hoja"
+],
+"Bıçağı yere indir": [
+"Lower the blade to the ground",
+"Schild absenken",
+"Baja la hoja al suelo"
+],
+"Doğru": [
+"On grade",
+"Auf Höhe",
+"En cota"
+],
+"Düşük hızda, birkaç geçiş. Kırmızı: kes, mavi: doldur, yeşil: tamam.": [
+"Low speed, several passes. Red: cut, blue: fill, green: done.",
+"Langsam, mehrere Durchgänge. Rot: abtragen, Blau: auffüllen, Grün: fertig.",
+"Velocidad baja, varias pasadas. Rojo: cortar, azul: rellenar, verde: listo."
+],
+"Ekskavatör temelleri": [
+"Excavator basics",
+"Bagger-Grundlagen",
+"Excavadora: lo básico"
+],
+"Enine eğimli yol": [
+"Cross-sloped road",
+"Straße mit Quergefälle",
+"Carretera con bombeo"
+],
+"Gevşek malzemeyi işaretli stok sahasına yığ.": [
+"Pile loose material on the marked stockpile area.",
+"Loses Material auf der markierten Lagerfläche aufschütten.",
+"Apila el material suelto en la zona de acopio marcada."
+],
+"Günün işi": [
+"Job of the day",
+"Auftrag des Tages",
+"Trabajo del día"
+],
+"Her makine için kısa bir ders. Adımlar ekranın üstünde, ipuçları altında görünür.": [
+"A short lesson for each machine. Steps show at the top of the screen, tips below them.",
+"Eine kurze Lektion pro Maschine. Schritte oben am Bildschirm, Tipps darunter.",
+"Una lección corta por máquina. Los pasos aparecen arriba y los consejos debajo."
+],
+"ISO kumanda: kazı ve döküm.": [
+"ISO controls: digging and dumping.",
+"ISO-Steuerung: Graben und Abkippen.",
+"Mandos ISO: excavar y descargar."
+],
+"Kamyon yükleme": [
+"Truck loading",
+"Lkw beladen",
+"Carga de camión"
+],
+"Kamyona malzeme yükle ve kantar/döküm sahasına teslim ettir.": [
+"Load material into the truck and get it delivered to the weighbridge or dump.",
+"Material auf den Lkw laden und zur Waage oder Kippstelle bringen lassen.",
+"Carga material en el camión y haz que lo entregue en la báscula o el vertedero."
+],
+"Kamyonu doldur, kamyonla döküm/kantar sahasına götürüp boşalt.": [
+"Fill the truck, drive it to the dump or weighbridge and tip it.",
+"Lkw füllen, zur Kippstelle oder Waage fahren und abkippen.",
+"Llena el camión, llévalo al vertedero o la báscula y descarga."
+],
+"Kanal kazısı": [
+"Trench digging",
+"Graben ausheben",
+"Excavación de zanja"
+],
+"Kanalı kazık kotuna kadar kaz; kazı toprağını kenara dök.": [
+"Dig the trench down to the stake grade; dump the spoil to the side.",
+"Graben bis zur Pflockhöhe ausheben; Aushub seitlich abladen.",
+"Excava la zanja hasta la cota de las estacas; deja la tierra a un lado."
+],
+"Kazıklar proje kotunu gösterir. Kırmızı: kes, mavi: doldur, yeşil: tamam. G: otomatik bıçak kazıklara göre çalışır.": [
+"Stakes show the design grade. Red: cut, blue: fill, green: done. G: auto blade follows the stakes.",
+"Pflöcke zeigen die Sollhöhe. Rot: abtragen, Blau: auffüllen, Grün: fertig. G: Automatikschild folgt den Pflöcken.",
+"Las estacas marcan la cota de proyecto. Rojo: cortar, azul: rellenar, verde: listo. G: hoja automática según las estacas."
+],
+"Kazıklara göre düzle": [
+"Grade to the stakes",
+"Nach Pflöcken planieren",
+"Nivela según las estacas"
+],
+"Kolu kaldır, çerçevenin üstüne gel, kovayı boşalt (→).": [
+"Raise the arms, drive over the frame, dump the bucket (→).",
+"Hubarm anheben, über den Rahmen fahren, Schaufel auskippen (→).",
+"Sube los brazos, ponte sobre el marco y vacía el cazo (→)."
+],
+"Kovayı doldur: 0.8 m³": [
+"Fill the bucket: 0.8 m³",
+"Schaufel füllen: 0,8 m³",
+"Llena el cazo: 0,8 m³"
+],
+"Kovayı kaldır, dön, kovayı aç (→).": [
+"Lift the bucket, swing, open the bucket (→).",
+"Löffel heben, schwenken, Löffel öffnen (→).",
+"Sube el cazo, gira y ábrelo (→)."
+],
+"Kovayı yere indir, ileri dal, kovayı topla (←).": [
+"Lower the bucket, drive into the pile, curl the bucket (←).",
+"Schaufel absenken, in den Haufen fahren, Schaufel ankippen (←).",
+"Baja el cazo, entra en el montón y recógelo (←)."
+],
+"Kıdemli usta": [
+"Senior operator",
+"Oberbaumaschinist",
+"Operador sénior"
+],
+"Kırmızı: kes · mavi: doldur · yeşil: tamam. Bıçağı açılı tut, düşük hızda birkaç geçiş yap.": [
+"Red: cut · blue: fill · green: done. Keep the blade angled and make several slow passes.",
+"Rot: abtragen · Blau: auffüllen · Grün: fertig. Schar angewinkelt halten, mehrere langsame Durchgänge.",
+"Rojo: cortar · azul: rellenar · verde: listo. Mantén la hoja girada y haz varias pasadas lentas."
+],
+"Kırmızı: kes · mavi: doldur · yeşil: tamam. Kazıklar proje kotunu gösterir; G ile otomatik bıçak kazıklara göre düzler.": [
+"Red: cut · blue: fill · green: done. Stakes show the design grade; G makes the auto blade follow them.",
+"Rot: abtragen · Blau: auffüllen · Grün: fertig. Pflöcke zeigen die Sollhöhe; mit G folgt das Automatikschild ihnen.",
+"Rojo: cortar · azul: rellenar · verde: listo. Las estacas marcan la cota; con G la hoja automática las sigue."
+],
+"Kırmızı: kes · mavi: doldur · yeşil: tamam. Kazıyı kanal içinde tut, toprağı dışarı dök.": [
+"Red: cut · blue: fill · green: done. Keep digging inside the trench and dump the soil outside.",
+"Rot: abtragen · Blau: auffüllen · Grün: fertig. Im Graben bleiben, Erde außerhalb abladen.",
+"Rojo: cortar · azul: rellenar · verde: listo. Excava dentro de la zanja y vierte la tierra fuera."
+],
+"Malzemeyi sarı çerçevenin içine dök.": [
+"Dump the material inside the yellow frame.",
+"Material im gelben Rahmen abladen.",
+"Vierte el material dentro del marco amarillo."
+],
+"Mevcut işi bırak": [
+"Abandon current job",
+"Aktuellen Auftrag abbrechen",
+"Abandonar el trabajo actual"
+],
+"Motor düğmesi ya da M tuşu.": [
+"Engine button or the M key.",
+"Motor-Taste oder Taste M.",
+"Botón Motor o tecla M."
+],
+"Motor düğmesi ya da M tuşu. Marş birkaç saniye sürer.": [
+"Engine button or the M key. Cranking takes a few seconds.",
+"Motor-Taste oder Taste M. Der Start dauert ein paar Sekunden.",
+"Botón Motor o tecla M. El arranque tarda unos segundos."
+],
+"Motor, sürüş, bıçak, kesme ve kazıklara göre tesviye.": [
+"Engine, driving, blade, cutting and grading to stakes.",
+"Motor, Fahren, Schild, Abtrag und Planieren nach Pflöcken.",
+"Motor, conducción, hoja, corte y nivelación por estacas."
+],
+"Motoru çalıştır": [
+"Start the engine",
+"Motor starten",
+"Arranca el motor"
+],
+"Operatör": [
+"Operator",
+"Maschinist",
+"Operador"
+],
+"Proje müdürü": [
+"Project manager",
+"Projektleiter",
+"Director de proyecto"
+],
+"Sahadaki makinelerle yapılabilecek iş yok. Ana menüden makine ekle.": [
+"No jobs for the machines on site. Add machines from the main menu.",
+"Keine Aufträge für die Maschinen vor Ort. Füge im Hauptmenü Maschinen hinzu.",
+"No hay trabajos para las máquinas en obra. Añade máquinas desde el menú principal."
+],
+"Sarı ışık sütununu izle; mini haritada da görünür.": [
+"Follow the yellow light beam; it also shows on the minimap.",
+"Folge der gelben Lichtsäule; sie ist auch auf der Minikarte.",
+"Sigue la columna de luz amarilla; también sale en el minimapa."
+],
+"Sağ çubuk aşağı · ↓ tuşu": [
+"Right stick down · ↓ key",
+"Rechter Stick runter · Taste ↓",
+"Stick derecho abajo · tecla ↓"
+],
+"Sağ çubuk sağa/sola · ←/→ tuşları. Açılı bıçak toprağı yana sıra (windrow) yapar.": [
+"Right stick left/right · ←/→ keys. An angled blade rolls the soil into a windrow.",
+"Rechter Stick links/rechts · Tasten ←/→. Die schräge Schar legt einen Erdwall seitlich ab.",
+"Stick derecho izquierda/derecha · teclas ←/→. La hoja girada forma un cordón lateral."
+],
+"Sağ çubuk yukarı · ↑ tuşu": [
+"Right stick up · ↑ key",
+"Rechter Stick hoch · Taste ↑",
+"Stick derecho arriba · tecla ↑"
+],
+"Sağ çubuk: bom ve kova · Sol çubuk: arm ve dönüş · ↑↓ bom, ←→ kova, W/S arm, A/D dönüş": [
+"Right stick: boom and bucket · Left stick: arm and swing · ↑↓ boom, ←→ bucket, W/S arm, A/D swing",
+"Rechter Stick: Ausleger und Löffel · Linker Stick: Stiel und Drehen · ↑↓ Ausleger, ←→ Löffel, W/S Stiel, A/D Drehen",
+"Stick derecho: pluma y cazo · Stick izquierdo: brazo y giro · ↑↓ pluma, ←→ cazo, W/S brazo, A/D giro"
+],
+"Sol çubuk: gaz ve direksiyon · W/S, A/D": [
+"Left stick: throttle and steering · W/S, A/D",
+"Linker Stick: Gas und Lenkung · W/S, A/D",
+"Stick izquierdo: acelerador y dirección · W/S, A/D"
+],
+"Sol çubuk: ileri/geri ve dönüş · W/S, A/D": [
+"Left stick: forward/back and turning · W/S, A/D",
+"Linker Stick: vor/zurück und Lenken · W/S, A/D",
+"Stick izquierdo: avance/retroceso y giro · W/S, A/D"
+],
+"Sonraki ders için oyun yeniden başlar. Devam?": [
+"The game restarts for the next lesson. Continue?",
+"Für die nächste Lektion startet das Spiel neu. Weiter?",
+"El juego se reinicia para la siguiente lección. ¿Continuar?"
+],
+"Stok sahası": [
+"Stockpile",
+"Lagerplatz",
+"Acopio"
+],
+"Temel çukuru": [
+"Foundation pit",
+"Baugrube",
+"Foso de cimentación"
+],
+"Toprağı kes: 1.2 m³": [
+"Cut the soil: 1.2 m³",
+"Erde abtragen: 1,2 m³",
+"Corta la tierra: 1,2 m³"
+],
+"Toprağı yandaki çerçeveye dök": [
+"Dump the soil into the frame beside you",
+"Erde in den Rahmen daneben kippen",
+"Vierte la tierra en el marco de al lado"
+],
+"Usta operatör": [
+"Skilled operator",
+"Erfahrener Maschinist",
+"Operador experto"
+],
+"Ustabaşı": [
+"Foreman",
+"Polier",
+"Capataz"
+],
+"Yakında uygun yer bulunamadı; makineyi açık bir alana sür ve tekrar dene.": [
+"No suitable spot nearby; drive to open ground and try again.",
+"Kein geeigneter Platz in der Nähe; fahre auf freies Gelände und versuche es erneut.",
+"No hay sitio adecuado cerca; ve a terreno abierto e inténtalo de nuevo."
+],
+"Yağmur suyu aksın diye yolu %2–3 enine eğimle tesviye et.": [
+"Grade the road with a 2–3% cross slope so rainwater runs off.",
+"Straße mit 2–3 % Quergefälle planieren, damit Regenwasser abläuft.",
+"Nivela la carretera con un bombeo del 2–3 % para que escurra el agua."
+],
+"Yeni iş": [
+"New job",
+"Neuer Auftrag",
+"Nuevo trabajo"
+],
+"Yeni rütbe": [
+"New rank",
+"Neuer Rang",
+"Nuevo rango"
+],
+"Yol şeridini düz ve pürüzsüz bir yüzeye getir.": [
+"Bring the road strip to a flat, smooth surface.",
+"Fahrstreifen eben und glatt planieren.",
+"Deja el carril plano y liso."
+],
+"Yol şeridini tesviye et": [
+"Grade the road strip",
+"Fahrstreifen planieren",
+"Nivela el carril"
+],
+"Yüklenen malzemeyi döküm sahasına taşı.": [
+"Haul the loaded material to the dump.",
+"Geladenes Material zur Kippstelle fahren.",
+"Lleva el material cargado al vertedero."
+],
+"Yükleyici temelleri": [
+"Loader basics",
+"Radlader-Grundlagen",
+"Cargadora: lo básico"
+],
+"Yığına dalma, kovayı toplama ve döküm.": [
+"Driving into the pile, curling the bucket and dumping.",
+"In den Haufen fahren, Schaufel ankippen und abkippen.",
+"Entrar en el montón, recoger el cazo y descargar."
+],
+"iş": [
+"jobs",
+"Aufträge",
+"trabajos"
+],
+"Çerçevenin içini kaz: 0.8 m³": [
+"Dig inside the frame: 0.8 m³",
+"Im Rahmen graben: 0,8 m³",
+"Excava dentro del marco: 0,8 m³"
+],
+"Çerçeveye dök": [
+"Dump into the frame",
+"In den Rahmen kippen",
+"Vierte en el marco"
+],
+"Çırak": [
+"Apprentice",
+"Lehrling",
+"Aprendiz"
+],
+"İleri sür: sarı ışığa git": [
+"Drive forward to the yellow light",
+"Vorwärts zum gelben Licht fahren",
+"Avanza hasta la luz amarilla"
+],
+"İş bırakıldı": [
+"Job abandoned",
+"Auftrag abgebrochen",
+"Trabajo abandonado"
+],
+"İş bırakılsın mı?": [
+"Abandon this job?",
+"Auftrag abbrechen?",
+"¿Abandonar este trabajo?"
+],
+"İş ilanları": [
+"Job board",
+"Auftragsbörse",
+"Tablón de trabajos"
+],
+"İş tamam": [
+"Job done",
+"Auftrag erledigt",
+"Trabajo hecho"
+],
+"Şantiye şefi": [
+"Site manager",
+"Bauleiter",
+"Jefe de obra"
+],
+"Şantiyeye git": [
+"Go to the site",
+"Zur Baustelle fahren",
+"Ve a la obra"
+],
+"Platform tesviyesi": [
+"Pad grading",
+"Plattform planieren",
+"Nivelación de plataforma"
+],
+"Yol tesviyesi": [
+"Road grading",
+"Straßenplanum",
+"Nivelación de carretera"
+],
+"Rampa": [
+"Ramp",
+"Rampe",
+"Rampa"
+],
+"Nakliye": [
+"Haulage",
+"Transport",
+"Transporte"
+],
+"Dozer temelleri": [
+"Dozer basics",
+"Planierraupen-Grundlagen",
+"Bulldozer: lo básico"
+],
+"Greyder temelleri": [
+"Grader basics",
+"Grader-Grundlagen",
+"Motoniveladora: lo básico"
+],
+"Ders tamam": [
+"Lesson done",
+"Lektion erledigt",
+"Lección hecha"
+],
+"Kabul et": [
+"Accept",
+"Annehmen",
+"Aceptar"
+],
+"Yeni ilanlar": [
+"New offers",
+"Neue Angebote",
+"Nuevas ofertas"
+],
+"Sonraki ders": [
+"Next lesson",
+"Nächste Lektion",
+"Siguiente lección"
+],
+"Tekrar": [
+"Again",
+"Nochmal",
+"Repetir"
+],
+"dk": [
+"min",
+"Min.",
+"min"
+],
+"kes": [
+"cut",
+"abtragen",
+"cortar"
+],
+"doldur": [
+"fill",
+"auffüllen",
+"rellenar"
 ]
 }

@@ -109,4 +109,6 @@
 108_butonlar.js
 109_dongu.js
 200_arayuz_ana_menu_garaj.js
+201_gorev_motoru.js
+202_egitim.js
 999_kapanis.js
