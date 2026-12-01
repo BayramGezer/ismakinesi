@@ -1,0 +1,9 @@
+/* ---------- Makineleri sahaya çıkarma (kariyerde satın alınca) ---------- */
+const DEFP={};
+function machObjs(k){switch(k){case'ex2':return PARKG?[PARKG]:[];case'ex3':return PARKG3?[PARKG3]:[];case'ex':return[chassis,...cylBoom.map(c=>c.g),cylArm.g,cylBk.g,...sideL.map(c=>c.g),...hL.map(c=>c.g)];case'dz':return[dzG,...dzArms.map(c=>c.g),...dzLift.map(c=>c.g),dzTiltC.g,...dzRipC.map(c=>c.g),...dzRipL.map(c=>c.g)];
+  case'sh':return[shG,...Object.values(SHCYL).flat().map(c=>c.g)];case'gd':return[gdG,...gdBar.map(c=>c.g),...gdLift.map(c=>c.g)];case'tr':case'mt':{const c=TRUCKS.find(t=>t.id===k);return[c.truck,...c.hoists.map(h=>h.g)]}default:return VEH[k]?[VEH[k].g]:[]}}
+function capDef(){DEFP.ex={x:ex.x,z:ex.z,yaw:ex.yaw};DEFP.dz={x:DZ.x,z:DZ.z,yaw:DZ.yaw};DEFP.sh={x:SH.x,z:SH.z,yaw:SH.yaw};DEFP.gd={x:GD.x,z:GD.z,yaw:GD.yaw};for(const c of TRUCKS)DEFP[c.id]={x:c.TRK.x,z:c.TRK.z,yaw:c.TRK.yaw};for(const k of VORD)DEFP[k]={x:VEH[k].x,z:VEH[k].z,yaw:VEH[k].yaw}}
+function activate(k,pos){if(k==='ex3'){exInitPark3();if(!PARKG3){ACT.ex3=true;EXP3.x=(pos||DEFP.ex3).x;EXP3.z=(pos||DEFP.ex3).z;inSlot('ex3',parkBuild)}}if(k==='ex2')exInitPark();if(k==='ex2'&&EXP&&!PARKG){ACT.ex2=true;EXP.x=(pos||DEFP.ex2).x;EXP.z=(pos||DEFP.ex2).z;parkBuild()}const was=ACT[k];if(was&&!pos)return;ACT[k]=true;if(!was)for(const o of machObjs(k))o.visible=true;const p=pos||DEFP[k],o=MOBJ()[k];o.x=p.x;o.z=p.z;o.yaw=p.yaw;
+  if(k==='ex')pose();else if(k==='ex2')parkUpd();else if(k==='ex3')inSlot('ex3',parkUpd);else if(k==='dz')dzPose();else if(k==='sh')shPose();else if(k==='gd')gdPose();else if(VEH[k])vPose(VEH[k]);else{const c=TRUCKS.find(t=>t.id===k);useTruck(c);c.truck.position.set(p.x,0,p.z);trkPose();TACT=TRUCKS.filter(t=>ACT[t.id])}hudM=''}
+function hideVeh(){for(const k of VORD)if(!ACT[k]){VEH[k].g.visible=false;VEH[k].x=VEH[k].z=9000;vPose(VEH[k])}}
+
