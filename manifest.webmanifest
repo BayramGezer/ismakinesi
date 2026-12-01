@@ -1,6 +1,6 @@
 {
- "name": "İş Makinesi Simülatörü",
- "short_name": "İş Makinesi",
+ "name": "Heavy Ground",
+ "short_name": "Heavy Ground",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
