@@ -51,7 +51,7 @@ const FE=uiEl('div','fe');FE.id='fe';document.body.append(FE);
 const FE_SIDE=uiEl('div','fe-side'),FE_MAIN=uiEl('div','fe-main');FE.append(FE_SIDE,FE_MAIN);
 {const lg=document.querySelector('#help .hglogo');if(lg){const c=lg.cloneNode(true);c.classList.add('fe-logo');FE_SIDE.append(c)}}
 const FE_NAV=uiEl('nav','fe-nav');FE_SIDE.append(FE_NAV);
-const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.45';FE_SIDE.append(FE_VER);
+const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.46';FE_SIDE.append(FE_VER);
 function feNav(){FE_NAV.innerHTML='';const it=[['play','Oyna','maps'],['garage','Garaj','garage'],['save','Kayıtlar','saves'],['gear','Ayarlar','settings'],['pad','Kontroller','controls']];
   if(typeof TUT!=='undefined')it.splice(1,0,['cap','Eğitim','tutorial']);
   for(const[ic,t,s]of it){const b=uiIB(ic,t,()=>feGo(s),'fe-nb'+(UI.scr===s?' on':''));FE_NAV.append(b)}
@@ -125,3 +125,9 @@ if(MOBILE){const KRE=/\s*\((?:[A-Z]|F\d{1,2}|Enter|Space|Shift[^)]*|[0-9\-\]\\]|
   const Rl=$('labR');if(MACH==='wl'&&Rl)Rl.textContent=__L18s('Kol ↕ · kova ↔');if(MACH==='pv'&&Rl)Rl.textContent=__L18s('Tabla ↕');
   if(typeof tutHL==='function')tutHL()}}
 {const _eb=engBtn;engBtn=function(){_eb.apply(this,arguments);const b=$('tEng');if(b){const on=curM().eng===2;b.classList.toggle('on',on);b.textContent=(on?'■ ':'▶ ')+__L18s('Motor')}}}
+// v0.46: yalnız büyük (70 t) ya da maden (120 t) ekskavatörü seçilip 20 t seçilmezse: sürülen ekskavatör yuvası büyük makineyle açılır
+// (önceden MACH 'ex2' kalıyordu → kamera boşa bakıyor, siyah ekran; büyük ekskavatöre de geçilemiyordu)
+{const _am=applyMachines;applyMachines=function(){const cE=$('mEx'),c2=$('mEx2'),c3=$('mEx3');const big=cE&&!cE.checked&&!mLocked('ex')&&((c2&&c2.checked)||(c3&&c3.checked));
+  if(!big)return _am.apply(this,arguments);cE.checked=true;let r;try{r=_am.apply(this,arguments)}finally{cE.checked=false}
+  const want=c2&&c2.checked?'ex2':'ex3';try{if(ACT[want]&&inSlot(want,exSwap)){ACT[want]=false;if(want==='ex2'){if(EXP){EXP.x=EXP.z=9000;parkUpd()}}else{if(EXP3){EXP3.x=EXP3.z=9000;inSlot('ex3',parkUpd)}}}}catch(e){console.error(e)}
+  MACH='ex';cam.tx=undefined;hudM='';exNames&&exNames();return r}}
