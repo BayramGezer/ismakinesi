@@ -1,0 +1,3267 @@
+{
+"İş makinesi · altın madeni": [
+"Heavy machinery · gold mine",
+"Baumaschinen · Goldmine",
+"Maquinaria pesada · mina de oro"
+],
+"Kova": [
+"Bucket",
+"Löffel",
+"Cazo"
+],
+"Kamyon": [
+"Truck",
+"Lkw",
+"Camión"
+],
+"Motor": [
+"Engine",
+"Motor",
+"Motor"
+],
+"1050 rpm": [
+"1050 rpm",
+"1050 U/min",
+"1050 rpm"
+],
+"Motor yükü": [
+"Engine load",
+"Motorlast",
+"Carga del motor"
+],
+"Kazma kuvveti": [
+"Digging force",
+"Grabkraft",
+"Fuerza de excavación"
+],
+"0 kN": [
+"0 kN",
+"0 kN",
+"0 kN"
+],
+"Teslim edilen": [
+"Delivered",
+"Geliefert",
+"Entregado"
+],
+"Otomatik rölanti": [
+"Auto idle",
+"Auto-Leerlauf",
+"Ralentí automático"
+],
+"Hidrolik basınç · tahliye 343 bar": [
+"Hydraulic pressure · relief 343 bar",
+"Hydraulikdruck · Begrenzung 343 bar",
+"Presión hidráulica · alivio 343 bar"
+],
+"Bom": [
+"Boom",
+"Ausleger",
+"Pluma"
+],
+"0 bar": [
+"0 bar",
+"0 bar",
+"0 bar"
+],
+"Arm": [
+"Arm",
+"Stiel",
+"Brazo"
+],
+"Dönüş": [
+"Swing",
+"Schwenken",
+"Giro"
+],
+"Sol kol": [
+"Left stick",
+"Linker Hebel",
+"Palanca izquierda"
+],
+"Sağ kol": [
+"Right stick",
+"Rechter Hebel",
+"Palanca derecha"
+],
+"Telefonun kamerasıyla okut": [
+"Scan with your phone camera",
+"Mit der Handykamera scannen",
+"Escanea con la cámara del móvil"
+],
+"Oyun telefonda açılır, her zaman en son sürüm.": [
+"The game opens on your phone, always the latest version.",
+"Das Spiel öffnet sich auf dem Handy, immer die neueste Version.",
+"El juego se abre en el móvil, siempre la última versión."
+],
+"Tam ekran için: Safari/Chrome → \"Ana Ekrana Ekle\". Telefonu yan çevir.": [
+"For full screen: Safari/Chrome → \"Add to Home Screen\". Turn your phone sideways.",
+"Für Vollbild: Safari/Chrome → „Zum Home-Bildschirm“. Handy quer halten.",
+"Pantalla completa: Safari/Chrome → \"Añadir a pantalla de inicio\". Gira el móvil."
+],
+"(Kapatmak için tıkla)": [
+"(Tap to close)",
+"(Zum Schließen tippen)",
+"(Toca para cerrar)"
+],
+"Telefonu yan çevir": [
+"Turn your phone sideways",
+"Handy quer halten",
+"Gira el móvil"
+],
+"Makine: Ekskavatör (1-6)": [
+"Machine: Excavator (1-6)",
+"Maschine: Bagger (1-6)",
+"Máquina: Excavadora (1-6)"
+],
+"Motor: çalıştır (M)": [
+"Engine: start (M)",
+"Motor: starten (M)",
+"Motor: arrancar (M)"
+],
+"Ataşman: Kova (T)": [
+"Attachment: Bucket (T)",
+"Anbaugerät: Löffel (T)",
+"Accesorio: Cazo (T)"
+],
+"Kasayı boşalt": [
+"Dump the body",
+"Mulde kippen",
+"Vaciar la caja"
+],
+"💥 Patlat (X)": [
+"💥 Blast (X)",
+"💥 Sprengen (X)",
+"💥 Volar (X)"
+],
+"🥘 Tava (P)": [
+"🥘 Pan (P)",
+"🥘 Waschpfanne (P)",
+"🥘 Batea (P)"
+],
+"💰 Altın sat": [
+"💰 Sell gold",
+"💰 Gold verkaufen",
+"💰 Vender oro"
+],
+"🏪 Mağaza (B)": [
+"🏪 Shop (B)",
+"🏪 Shop (B)",
+"🏪 Tienda (B)"
+],
+"📋 Görevler (J)": [
+"📋 Tasks (J)",
+"📋 Aufgaben (J)",
+"📋 Tareas (J)"
+],
+"🏭 Tesis (L)": [
+"🏭 Plant (L)",
+"🏭 Anlage (L)",
+"🏭 Planta (L)"
+],
+"🔬 Sondaj (K)": [
+"🔬 Drilling (K)",
+"🔬 Bohrungen (K)",
+"🔬 Sondeos (K)"
+],
+"💾 Kaydet / Yükle (F6)": [
+"💾 Save / Load (F6)",
+"💾 Speichern / Laden (F6)",
+"💾 Guardar / Cargar (F6)"
+],
+"📐 Teknik çizim modu (F7)": [
+"📐 Blueprint mode (F7)",
+"📐 Blaupausen-Modus (F7)",
+"📐 Modo plano técnico (F7)"
+],
+"Araziyi sıfırla": [
+"Reset terrain",
+"Gelände zurücksetzen",
+"Restablecer terreno"
+],
+"🔬 Fizik paneli (F9)": [
+"🔬 Physics panel (F9)",
+"🔬 Physik-Panel (F9)",
+"🔬 Panel de física (F9)"
+],
+"⤴ Makineyi doğrult": [
+"⤴ Right the machine",
+"⤴ Maschine aufrichten",
+"⤴ Enderezar la máquina"
+],
+"🎥 Serbest kamera → Kabin (V)": [
+"🎥 Free camera → Cab (V)",
+"🎥 Freie Kamera → Kabine (V)",
+"🎥 Cámara libre → Cabina (V)"
+],
+"🌙 Gece (N)": [
+"🌙 Night (N)",
+"🌙 Nacht (N)",
+"🌙 Noche (N)"
+],
+"🌧 Yağmur (Y)": [
+"🌧 Rain (Y)",
+"🌧 Regen (Y)",
+"🌧 Lluvia (Y)"
+],
+"🚶 Makineden in (Enter)": [
+"🚶 Get out (Enter)",
+"🚶 Aussteigen (Enter)",
+"🚶 Bajar (Enter)"
+],
+"Ses: açık": [
+"Sound: on",
+"Ton: an",
+"Sonido: activado"
+],
+"Kontroller": [
+"Controls",
+"Steuerung",
+"Controles"
+],
+"📱 Telefonda aç": [
+"📱 Open on phone",
+"📱 Auf dem Handy öffnen",
+"📱 Abrir en el móvil"
+],
+"İş Makinesi Simülatörü": [
+"Heavy Machinery Simulator",
+"Baumaschinen-Simulator",
+"Simulador de maquinaria pesada"
+],
+"Oyun modu": [
+"Game mode",
+"Spielmodus",
+"Modo de juego"
+],
+"⛏ Kariyer: Altın madeni": [
+"⛏ Career: Gold mine",
+"⛏ Karriere: Goldmine",
+"⛏ Carrera: mina de oro"
+],
+"▶ Devam et": [
+"▶ Continue",
+"▶ Weiterspielen",
+"▶ Continuar"
+],
+"📂 Kayıtlı oyunlar": [
+"📂 Saved games",
+"📂 Spielstände",
+"📂 Partidas guardadas"
+],
+"▶ Eski kariyer kaydı": [
+"▶ Old career save",
+"▶ Alter Karriere-Spielstand",
+"▶ Partida de carrera antigua"
+],
+"Kariyer: nehir kıyısında tava ile altın ara, sat, makine ve tesis al. Sonra doğudaki kaya platoda sondajla cevheri bul, patlat, kır, liçle, külçe dök. Oyun her dakika otomatik kaydedilir; Ayarlar → Kaydet / Yükle'den 3 ayrı kayıt yeri ve dosyaya aktarma var.": [
+"Career: pan for gold on the riverbank, sell it, buy machines and plants. Then find ore in the rocky plateau to the east by drilling, blast, crush, leach and pour bars. The game saves automatically every minute; Settings → Save / Load has 3 save slots and export to file.",
+"Karriere: Am Flussufer Gold waschen, verkaufen, Maschinen und Anlagen kaufen. Dann auf dem Felsplateau im Osten das Erz erbohren, sprengen, brechen, laugen und Barren gießen. Das Spiel speichert jede Minute automatisch; unter Einstellungen → Speichern / Laden gibt es 3 Speicherplätze und Export in eine Datei.",
+"Carrera: busca oro con batea en la orilla del río, véndelo, compra máquinas y plantas. Luego encuentra mineral en la meseta rocosa del este con sondeos, vuela, tritura, lixivia y funde lingotes. La partida se guarda sola cada minuto; en Ajustes → Guardar / Cargar hay 3 ranuras y exportación a archivo."
+],
+"Serbest mod: sahaya çıkacak makineler": [
+"Sandbox: machines on site",
+"Freies Spiel: Maschinen auf der Baustelle",
+"Modo libre: máquinas en la obra"
+],
+"Ekskavatör (20 t)": [
+"Excavator (20 t)",
+"Bagger (20 t)",
+"Excavadora (20 t)"
+],
+"Büyük ekskavatör (70 t)": [
+"Large excavator (70 t)",
+"Großbagger (70 t)",
+"Excavadora grande (70 t)"
+],
+"Maden ekskavatörü (120 t)": [
+"Mining excavator (120 t)",
+"Minenbagger (120 t)",
+"Excavadora minera (120 t)"
+],
+"Dozer (49 t)": [
+"Dozer (49 t)",
+"Planierraupe (49 t)",
+"Topadora (49 t)"
+],
+"Kaya kamyonu (belden kırma, 6x6)": [
+"Articulated hauler (6x6)",
+"Knickgelenkter Dumper (6x6)",
+"Dúmper articulado (6x6)"
+],
+"Shovel (540 t)": [
+"Face shovel (540 t)",
+"Hochlöffelbagger (540 t)",
+"Pala frontal (540 t)"
+],
+"Maden kamyonu (230 t yük)": [
+"Haul truck (230 t payload)",
+"Muldenkipper (230 t Nutzlast)",
+"Camión minero (230 t de carga)"
+],
+"Greyder (17 t)": [
+"Grader (17 t)",
+"Grader (17 t)",
+"Motoniveladora (17 t)"
+],
+"Sondaj makinesi": [
+"Drill rig",
+"Bohrgerät",
+"Perforadora"
+],
+"Şarj aracı": [
+"Explosives charger",
+"Sprengstoff-Ladefahrzeug",
+"Cargador de explosivos"
+],
+"Asfalt finişeri": [
+"Asphalt paver",
+"Asphaltfertiger",
+"Extendedora de asfalto"
+],
+"Silindir": [
+"Roller",
+"Walze",
+"Compactador"
+],
+"Pikap": [
+"Pickup",
+"Pickup",
+"Camioneta"
+],
+"Harvester (ağaç kesme)": [
+"Harvester (tree felling)",
+"Harvester (Holzernte)",
+"Cosechadora forestal (tala)"
+],
+"Ön yükleyici (belden kırma)": [
+"Wheel loader (articulated)",
+"Radlader (knickgelenkt)",
+"Cargadora de ruedas (articulada)"
+],
+"Lowbed (makine taşıma)": [
+"Lowboy (machine transport)",
+"Tieflader (Maschinentransport)",
+"Cama baja (transporte de máquinas)"
+],
+"Motorlar kapalı başlar:": [
+"Engines start switched off:",
+"Motoren starten ausgeschaltet:",
+"Los motores empiezan apagados:"
+],
+"ya da \"Motor\" düğmesiyle çalıştır.": [
+"or start with the \"Engine\" button.",
+"oder mit der Taste „Motor“ starten.",
+"o arranca con el botón \"Motor\"."
+],
+"Serbest modda başla": [
+"Start sandbox",
+"Freies Spiel starten",
+"Empezar modo libre"
+],
+"Dokunmatik: ekranın altındaki iki çubukla kullanırsın. Ekskavatörde \"Çalışma/Yürüyüş\" düğmesi sol çubuğu kol ile paletler arasında değiştirir. Boş yere tek parmakla kamera döner, iki parmakla yakınlaşır. \"Motor ▶\" ile motoru çalıştır, \"Kabin\" ile kabine geç. Telefonu yan çevir.": [
+"Touch: you use the two sticks at the bottom of the screen. On the excavator, the \"Work/Travel\" button switches the left stick between the arm and the tracks. Drag an empty area with one finger to orbit the camera, pinch with two to zoom. Start the engine with \"Engine ▶\", switch to the cab with \"Cab\". Turn your phone sideways.",
+"Touch: Du steuerst mit den zwei Hebeln unten am Bildschirm. Beim Bagger schaltet „Arbeit/Fahren“ den linken Hebel zwischen Stiel und Ketten um. Mit einem Finger auf freier Fläche drehst du die Kamera, mit zwei zoomst du. Motor mit „Motor ▶“ starten, mit „Kabine“ in die Kabine wechseln. Handy quer halten.",
+"Táctil: usas las dos palancas de la parte inferior. En la excavadora, el botón \"Trabajo/Traslado\" cambia la palanca izquierda entre el brazo y las orugas. Arrastra en una zona vacía con un dedo para girar la cámara y pellizca con dos para hacer zoom. Arranca el motor con \"Motor ▶\" y pasa a la cabina con \"Cabina\". Gira el móvil."
+],
+"ISO kumanda düzeni: sol kol arm ve dönüş, sağ kol bom ve kova. Gamepad takılıysa çubuklar aynı düzende çalışır. Ses için kulaklık önerilir.": [
+"ISO control pattern: left stick arm and swing, right stick boom and bucket. With a gamepad connected, the sticks work the same way. Headphones recommended for sound.",
+"ISO-Steuerschema: linker Hebel Stiel und Schwenken, rechter Hebel Ausleger und Löffel. Ein Gamepad funktioniert genauso. Kopfhörer empfohlen.",
+"Patrón ISO: palanca izquierda brazo y giro, derecha pluma y cazo. Con un mando conectado funciona igual. Se recomiendan auriculares."
+],
+"Arm dışarı": [
+"Arm out",
+"Stiel aus",
+"Brazo fuera"
+],
+"Arm içeri": [
+"Arm in",
+"Stiel ein",
+"Brazo dentro"
+],
+"Sola dön": [
+"Swing left",
+"Links schwenken",
+"Girar a la izquierda"
+],
+"Sağa dön": [
+"Swing right",
+"Rechts schwenken",
+"Girar a la derecha"
+],
+"Bom indir": [
+"Boom down",
+"Ausleger senken",
+"Bajar pluma"
+],
+"Bom kaldır": [
+"Boom up",
+"Ausleger heben",
+"Subir pluma"
+],
+"Kova kapat (kaz)": [
+"Bucket curl (dig)",
+"Löffel einkippen (graben)",
+"Cerrar cazo (excavar)"
+],
+"Kova aç (boşalt)": [
+"Bucket open (dump)",
+"Löffel auskippen (entleeren)",
+"Abrir cazo (descargar)"
+],
+"Paletler": [
+"Tracks",
+"Ketten",
+"Orugas"
+],
+"Sol palet ileri / geri": [
+"Left track forward / back",
+"Linke Kette vor / zurück",
+"Oruga izquierda adelante / atrás"
+],
+"Sağ palet ileri / geri": [
+"Right track forward / back",
+"Rechte Kette vor / zurück",
+"Oruga derecha adelante / atrás"
+],
+"Kova / kırıcı değiştir": [
+"Switch bucket / breaker",
+"Löffel / Hammer wechseln",
+"Cambiar cazo / martillo"
+],
+"Space": [
+"Space",
+"Leertaste",
+"Espacio"
+],
+"Kırıcıyla vur": [
+"Strike with breaker",
+"Mit Hammer schlagen",
+"Golpear con martillo"
+],
+"Dozer (2)": [
+"Dozer (2)",
+"Planierraupe (2)",
+"Topadora (2)"
+],
+"İleri / geri": [
+"Forward / back",
+"Vor / zurück",
+"Adelante / atrás"
+],
+"Sola / sağa": [
+"Left / right",
+"Links / rechts",
+"Izquierda / derecha"
+],
+"Bıçak indir / kaldır": [
+"Blade down / up",
+"Schild senken / heben",
+"Bajar / subir hoja"
+],
+"Bıçak tilt": [
+"Blade tilt",
+"Schild kippen",
+"Inclinación de hoja"
+],
+"Ripper indir / kaldır": [
+"Ripper down / up",
+"Aufreißer senken / heben",
+"Bajar / subir ripper"
+],
+"Otomatik bıçak (kesme kotunu tutar)": [
+"Auto blade (holds cut grade)",
+"Auto-Schild (hält Schnitthöhe)",
+"Hoja automática (mantiene la cota)"
+],
+"Kamyon (3) · Maden kamyonu (5)": [
+"Hauler (3) · Haul truck (5)",
+"Dumper (3) · Muldenkipper (5)",
+"Dúmper (3) · Camión minero (5)"
+],
+"Gaz": [
+"Throttle",
+"Gas",
+"Acelerador"
+],
+"Fren / geri": [
+"Brake / reverse",
+"Bremse / rückwärts",
+"Freno / marcha atrás"
+],
+"Direksiyon": [
+"Steering",
+"Lenkung",
+"Dirección"
+],
+"Damper kaldır / indir": [
+"Raise / lower body",
+"Mulde heben / senken",
+"Subir / bajar caja"
+],
+"Shovel (4)": [
+"Face shovel (4)",
+"Hochlöffelbagger (4)",
+"Pala frontal (4)"
+],
+"Arm ileri (crowd) / geri": [
+"Arm crowd / retract",
+"Stiel vorschieben / zurück",
+"Brazo empujar / retraer"
+],
+"Bom kaldır / indir": [
+"Boom up / down",
+"Ausleger heben / senken",
+"Subir / bajar pluma"
+],
+"Kovayı topla / devir": [
+"Bucket rack back / tip",
+"Löffel einkippen / kippen",
+"Recoger / volcar cazo"
+],
+"Alttan boşalt (basılı tut)": [
+"Bottom dump (hold)",
+"Bodenklappe öffnen (halten)",
+"Descarga inferior (mantener)"
+],
+"Greyder (6)": [
+"Grader (6)",
+"Grader (6)",
+"Motoniveladora (6)"
+],
+"Bıçak açısı (daire)": [
+"Blade angle (circle)",
+"Schildwinkel (Drehkranz)",
+"Ángulo de hoja (círculo)"
+],
+"Bıçağı sola / sağa kaydır": [
+"Shift blade left / right",
+"Schild links / rechts verschieben",
+"Desplazar hoja izq. / der."
+],
+"Bıçak yan eğimi": [
+"Blade side slope",
+"Schild-Querneigung",
+"Inclinación lateral de hoja"
+],
+"Sondaj (7)": [
+"Drill (7)",
+"Bohrgerät (7)",
+"Perforadora (7)"
+],
+"Sür": [
+"Drive",
+"Fahren",
+"Conducir"
+],
+"Direği kaldır / yatır": [
+"Raise / lower mast",
+"Mast aufrichten / ablegen",
+"Subir / bajar mástil"
+],
+"Del (basılı tut)": [
+"Drill (hold)",
+"Bohren (halten)",
+"Perforar (mantener)"
+],
+"Patlatma deliği / arama sondajı": [
+"Blast hole / exploration hole",
+"Sprengloch / Erkundungsbohrung",
+"Barreno de voladura / sondeo de exploración"
+],
+"Sondaj sonuçları": [
+"Drilling results",
+"Bohrergebnisse",
+"Resultados de sondeos"
+],
+"Şarj (8) · Finişer (9) · Silindir (0) · Pikap (-)": [
+"Charger (8) · Paver (9) · Roller (0) · Pickup (-)",
+"Ladefahrzeug (8) · Fertiger (9) · Walze (0) · Pickup (-)",
+"Cargador (8) · Extendedora (9) · Compactador (0) · Camioneta (-)"
+],
+"Şarj: yakındaki deliği doldur": [
+"Charge: fill the nearby hole",
+"Laden: nahes Loch befüllen",
+"Cargar: llenar el barreno cercano"
+],
+"Finişer tablası indir / kaldır": [
+"Paver screed down / up",
+"Fertigerbohle senken / heben",
+"Bajar / subir regla de la extendedora"
+],
+"Tava (suyun kenarında)": [
+"Pan (at the water's edge)",
+"Goldwaschen (am Ufer)",
+"Batea (a la orilla del agua)"
+],
+"Dolu delikleri ateşle (💥 düğmesi)": [
+"Fire charged holes (💥 button)",
+"Geladene Löcher zünden (💥 Taste)",
+"Detonar barrenos cargados (botón 💥)"
+],
+"Lowbed (])": [
+"Lowboy (])",
+"Tieflader (])",
+"Cama baja (])"
+],
+"rampayı indir (dururken),": [
+"lower ramp (when stopped),",
+"Rampe senken (im Stand),",
+"bajar rampa (detenido),"
+],
+"kaldır": [
+"raise",
+"heben",
+"subir"
+],
+"Taşınacak makineyle rampadan güverteye çık, park et": [
+"Drive the machine up the ramp onto the deck and park",
+"Mit der Maschine über die Rampe aufs Deck fahren und parken",
+"Sube la máquina por la rampa a la plataforma y aparca"
+],
+"Lowbed'e geç (]), rampayı kaldır, sür: güvertedeki makineler birlikte gider": [
+"Switch to the lowboy (]), raise the ramp, drive: machines on the deck go along",
+"Zum Tieflader wechseln (]), Rampe heben, fahren: Maschinen auf dem Deck fahren mit",
+"Cambia a la cama baja (]), sube la rampa y conduce: las máquinas de la plataforma van con ella"
+],
+"Ön yükleyici (\\\\)": [
+"Wheel loader (\\\\)",
+"Radlader (\\\\)",
+"Cargadora (\\\\)"
+],
+"Sür (belden kırma)": [
+"Drive (articulated)",
+"Fahren (knickgelenkt)",
+"Conducir (articulada)"
+],
+"Kol kaldır/indir": [
+"Lift arms up/down",
+"Hubarm heben/senken",
+"Subir/bajar brazos"
+],
+"Kova topla / boşalt": [
+"Bucket rack back / dump",
+"Schaufel ankippen / auskippen",
+"Recoger / descargar cazo"
+],
+"Yığına sürerek doldur; kovayı yere bastırırsan ön taraf kalkar": [
+"Drive into the pile to fill; pressing the bucket into the ground lifts the front",
+"In den Haufen fahren zum Füllen; Schaufel auf den Boden drücken hebt die Front an",
+"Entra en la pila para llenar; si presionas el cazo contra el suelo se levanta el frente"
+],
+"Genel": [
+"General",
+"Allgemein",
+"General"
+],
+"Gece / gündüz": [
+"Night / day",
+"Nacht / Tag",
+"Noche / día"
+],
+"Yağmur: ıslak kil kayar, çukurda su birikir": [
+"Rain: wet clay slides, water collects in pits",
+"Regen: nasser Ton rutscht, Gruben laufen voll",
+"Lluvia: la arcilla mojada resbala, el agua se acumula en los hoyos"
+],
+"Enter": [
+"Enter",
+"Enter",
+"Intro"
+],
+"Makineden in / bin": [
+"Get out / in",
+"Aussteigen / einsteigen",
+"Bajar / subir"
+],
+"Farlar ·": [
+"Lights ·",
+"Licht ·",
+"Luces ·"
+],
+"döner tepe lambası": [
+"rotating beacon",
+"Rundumleuchte",
+"baliza giratoria"
+],
+"ekskavatördeyken tekrar bastıkça 20 t → 70 t → 120 t maden ekskavatörü arasında geçer · kovayı yere bastırınca (bom aşağı) makinenin önü/yanı kalkar": [
+"pressing it again in the excavator cycles 20 t → 70 t → 120 t mining excavator · pressing the bucket into the ground (boom down) lifts the front/side of the machine",
+"im Bagger wechselt erneutes Drücken 20 t → 70 t → 120 t Minenbagger · Löffel auf den Boden drücken (Ausleger runter) hebt die Front/Seite an",
+"en la excavadora, volver a pulsar alterna 20 t → 70 t → 120 t minera · presionar el cazo contra el suelo (pluma abajo) levanta el frente/lado"
+],
+"Alt çubuk: 🚜 Makine, ⚙ Araç (ışıklar, motor, kamera), 💼 İş, ☰ Ayarlar": [
+"Bottom bar: 🚜 Machine, ⚙ Vehicle (lights, engine, camera), 💼 Work, ☰ Settings",
+"Untere Leiste: 🚜 Maschine, ⚙ Fahrzeug (Licht, Motor, Kamera), 💼 Arbeit, ☰ Einstellungen",
+"Barra inferior: 🚜 Máquina, ⚙ Vehículo (luces, motor, cámara), 💼 Trabajo, ☰ Ajustes"
+],
+"Yaya": [
+"On foot",
+"Zu Fuß",
+"A pie"
+],
+"Yürü,": [
+"Walk,",
+"Gehen,",
+"Caminar,"
+],
+"Shift": [
+"Shift",
+"Umschalt",
+"Mayús"
+],
+"koş,": [
+"run,",
+"rennen,",
+"correr,"
+],
+"zıpla": [
+"jump",
+"springen",
+"saltar"
+],
+"Kazık çak ·": [
+"Place stake ·",
+"Pflock setzen ·",
+"Clavar estaca ·"
+],
+"kot ∓0.25 m ·": [
+"grade ∓0.25 m ·",
+"Höhe ∓0.25 m ·",
+"cota ∓0.25 m ·"
+],
+"sök": [
+"remove",
+"entfernen",
+"quitar"
+],
+"Dozerde otomatik bıçak (G) kazık kotuna göre düzler": [
+"On the dozer, auto blade (G) grades to the stake level",
+"Auf der Planierraupe planiert das Auto-Schild (G) auf Pflockhöhe",
+"En la topadora, la hoja automática (G) nivela a la cota de las estacas"
+],
+"Makineyi kancala → öbür makineye/kayaya götür → H (kayaya önce ankraj delinir)": [
+"Hook a machine → carry the chain to another machine/rock → H (rocks get an anchor drilled first)",
+"Maschine einhaken → Kette zu anderer Maschine/Fels bringen → H (in Fels wird zuerst ein Anker gebohrt)",
+"Engancha una máquina → lleva la cadena a otra máquina/roca → H (en la roca primero se perfora un anclaje)"
+],
+"Harvester (=)": [
+"Harvester (=)",
+"Harvester (=)",
+"Cosechadora (=)"
+],
+"Vinç menzilindeki ağacı kes ve tomrukla": [
+"Fell a tree within crane reach and cut it into logs",
+"Baum in Kranreichweite fällen und einschneiden",
+"Tala un árbol al alcance de la grúa y córtalo en troncos"
+],
+"Kalan kütüğü ekskavatör kovası ya da dozerle sök": [
+"Pull the remaining stump with an excavator bucket or dozer",
+"Restlichen Stumpf mit Baggerlöffel oder Planierraupe roden",
+"Arranca el tocón con el cazo de la excavadora o la topadora"
+],
+"Makine seç": [
+"Choose machine",
+"Maschine wählen",
+"Elegir máquina"
+],
+"Mağaza ·": [
+"Shop ·",
+"Shop ·",
+"Tienda ·"
+],
+"Görevler ·": [
+"Tasks ·",
+"Aufgaben ·",
+"Tareas ·"
+],
+"Tesis": [
+"Plant",
+"Anlage",
+"Planta"
+],
+"Motoru çalıştır / durdur": [
+"Start / stop engine",
+"Motor starten / stoppen",
+"Arrancar / parar motor"
+],
+"Kamera değiştir": [
+"Change camera",
+"Kamera wechseln",
+"Cambiar cámara"
+],
+"Fare sürükle: kamera, tekerlek: zoom": [
+"Mouse drag: camera, wheel: zoom",
+"Maus ziehen: Kamera, Rad: Zoom",
+"Arrastrar ratón: cámara, rueda: zoom"
+],
+"Kariyer: nehir kıyısında pikapla dur, P ile tava çalkala; altını sat, yıkama tesisi kur, ekskavatörle çakılı bunkere dök. Doğudaki gri kaya platoda sondaj makinesiyle arama sondajı yap (T), sonuçlara bak (K). Cevherin üstüne patlatma deliği del, şarj aracıyla doldur (Space), makineleri 30 m uzaklaştır ve X ile ateşle. Cevheri güneydeki tesis bunkerine dök. Tekerlekli araçlar toprak yolda yavaş: finişerle asfalt dök, silindirle sıkıştır. Nehirden kanal açarsan su akar; derin çukura yeraltı suyu sızar, pompa ile boşalt.": [
+"Career: stop the pickup on the riverbank and pan with P; sell the gold, build a wash plant, dump gravel into the hopper with the excavator. On the grey rocky plateau to the east, drill exploration holes with the drill rig (T) and check the results (K). Drill blast holes over the ore, fill them with the charger (Space), move machines 30 m away and fire with X. Dump the ore into the plant hopper to the south. Wheeled vehicles are slow on dirt roads: lay asphalt with the paver and compact with the roller. Dig a channel from the river and water flows; groundwater seeps into deep pits, pump them out.",
+"Karriere: Mit dem Pickup am Flussufer halten und mit P Gold waschen; Gold verkaufen, Waschanlage bauen, mit dem Bagger Kies in den Bunker kippen. Auf dem grauen Felsplateau im Osten mit dem Bohrgerät Erkundungsbohrungen machen (T) und Ergebnisse ansehen (K). Über dem Erz Sprenglöcher bohren, mit dem Ladefahrzeug befüllen (Leertaste), Maschinen 30 m entfernen und mit X zünden. Erz in den Bunker der Anlage im Süden kippen. Radfahrzeuge sind auf Erdwegen langsam: mit dem Fertiger Asphalt einbauen, mit der Walze verdichten. Gräbst du einen Kanal vom Fluss, fließt Wasser; in tiefe Gruben sickert Grundwasser, pumpe sie leer.",
+"Carrera: detén la camioneta en la orilla del río y usa la batea con P; vende el oro, construye una planta de lavado y vierte grava en la tolva con la excavadora. En la meseta rocosa gris del este, haz sondeos de exploración con la perforadora (T) y mira los resultados (K). Perfora barrenos sobre el mineral, cárgalos con el cargador (Espacio), aleja las máquinas 30 m y detona con X. Vierte el mineral en la tolva de la planta al sur. Los vehículos de ruedas van lentos en caminos de tierra: extiende asfalto con la extendedora y compáctalo con el rodillo. Si abres un canal desde el río, el agua fluye; en los hoyos profundos se filtra agua subterránea: bombéala."
+],
+"Tava çalkalanıyor…": [
+"Panning…",
+"Goldwaschen…",
+"Lavando con batea…"
+],
+"Bu tarayıcıda WebGL açılamadı.": [
+"WebGL could not be started in this browser.",
+"WebGL konnte in diesem Browser nicht gestartet werden.",
+"No se pudo iniciar WebGL en este navegador."
+],
+"💥 PATLAT": [
+"💥 BLAST",
+"💥 SPRENGEN",
+"💥 VOLAR"
+],
+"Mini harita": [
+"Mini map",
+"Minikarte",
+"Minimapa"
+],
+"Kapat": [
+"Close",
+"Schließen",
+"Cerrar"
+],
+"Ekskavatör Prototip": [
+"Heavy Machinery Simulator",
+"Baumaschinen-Simulator",
+"Simulador de maquinaria pesada"
+],
+" (nehir kıyısı, x ": [
+" (riverbank, x ",
+" (Flussufer, x ",
+" (orilla del río, x "
+],
+" <button data-sv=\"old\">▶ Eski kariyer kaydı (v0.31 öncesi)</button>": [
+" <button data-sv=\"old\">▶ Old career save (before v0.31)</button>",
+" <button data-sv=\"old\">▶ Alter Karriere-Spielstand (vor v0.31)</button>",
+" <button data-sv=\"old\">▶ Partida de carrera antigua (antes de v0.31)</button>"
+],
+" <small>ödül ": [
+" <small>reward ",
+" <small>Belohnung ",
+" <small>recompensa "
+],
+" altın satıldı: +": [
+" gold sold: +",
+" Gold verkauft: +",
+" de oro vendido: +"
+],
+" arama sondajı. Renk: gri &lt;0.2 · yeşil &lt;0.6 · sarı &lt;1.5 · turuncu &lt;3 · kırmızı ≥3 g/t</p>": [
+" exploration holes. Colour: grey &lt;0.2 · green &lt;0.6 · yellow &lt;1.5 · orange &lt;3 · red ≥3 g/t</p>",
+" Erkundungsbohrungen. Farbe: grau &lt;0.2 · grün &lt;0.6 · gelb &lt;1.5 · orange &lt;3 · rot ≥3 g/t</p>",
+" sondeos de exploración. Color: gris &lt;0.2 · verde &lt;0.6 · amarillo &lt;1.5 · naranja &lt;3 · rojo ≥3 g/t</p>"
+],
+" ayrıldı · başka dorsenin önüne geri geri yanaş ve O": [
+" detached · reverse up to another trailer and press O",
+" abgekuppelt · rückwärts an einen anderen Auflieger setzen und O",
+" desenganchado · retrocede hasta otro remolque y pulsa O"
+],
+" boş": [
+" empty",
+" leer",
+" vacío"
+],
+" boş delik) · şarj aracıyla doldur": [
+" empty holes) · fill them with the charger",
+" leere Löcher) · mit dem Ladefahrzeug befüllen",
+" barrenos vacíos) · cárgalos con el cargador"
+],
+" boş delik: şarj aracını (8) deliğin yanına getir, Space basılı tut": [
+" empty holes: bring the charger (8) next to the hole and hold Space",
+" leere Löcher: Ladefahrzeug (8) neben das Loch fahren, Leertaste halten",
+" barrenos vacíos: lleva el cargador (8) junto al barreno y mantén Espacio"
+],
+" cm · kesme açısı ": [
+" cm · cutting angle ",
+" cm · Schnittwinkel ",
+" cm · ángulo de corte "
+],
+" cm · taşıma gücü ": [
+" cm · bearing capacity ",
+" cm · Tragfähigkeit ",
+" cm · capacidad portante "
+],
+" delik patlatıldı: kaya gevşedi, yükleyebilirsin": [
+" holes blasted: rock loosened, ready to load",
+" Löcher gesprengt: Fels gelockert, kann geladen werden",
+" barrenos volados: roca suelta, lista para cargar"
+],
+" g altın! ": [
+" g of gold! ",
+" g Gold! ",
+" g de oro! "
+],
+" kancalandı: zinciri öbür makineye ya da kayaya götür, H": [
+" hooked: carry the chain to another machine or a rock, H",
+" eingehakt: Kette zu anderer Maschine oder Fels bringen, H",
+" enganchado: lleva la cadena a otra máquina o roca, H"
+],
+" km/sa · bıçak ": [
+" km/h · blade ",
+" km/h · Schild ",
+" km/h · hoja "
+],
+" m · açı ": [
+" m · angle ",
+" m · Winkel ",
+" m · ángulo "
+],
+" m) · çeken makineye bin ve yavaşça sür": [
+" m) · get into the towing machine and drive slowly",
+" m) · in die Zugmaschine steigen und langsam fahren",
+" m) · sube a la máquina tractora y conduce despacio"
+],
+" m): dorsenin önüne düz, geri geri yanaş": [
+" m): reverse straight up to the front of the trailer",
+" m): gerade rückwärts vor den Auflieger setzen",
+" m): retrocede en línea recta hasta el frente del remolque"
+],
+" ms · en kötü ": [
+" ms · worst ",
+" ms · schlechtester ",
+" ms · peor "
+],
+" m³ gönderildi (kasa boşaltıldı)": [
+" m³ sent (body emptied)",
+" m³ geliefert (Mulde geleert)",
+" m³ enviados (caja vaciada)"
+],
+" m³ · üretilen ": [
+" m³ · produced ",
+" m³ · produziert ",
+" m³ · producido "
+],
+" patlatma alanına çok yakın: 30 m uzaklaş": [
+" too close to the blast area: move 30 m away",
+" zu nah am Sprengbereich: 30 m Abstand halten",
+" demasiado cerca de la voladura: aléjate 30 m"
+],
+" patlatma deliği (": [
+" blast holes (",
+" Sprenglöcher (",
+" barrenos ("
+],
+" sahaya geldi": [
+" arrived on site",
+" ist auf der Baustelle angekommen",
+" llegó a la obra"
+],
+" silinsin mi? Geri alınamaz.": [
+" — delete? This cannot be undone.",
+" löschen? Das kann nicht rückgängig gemacht werden.",
+" — ¿borrar? No se puede deshacer."
+],
+" t (dokun: yeniden ölç)": [
+" t (tap: measure again)",
+" t (tippen: neu messen)",
+" t (toca: medir de nuevo)"
+],
+" t · bom basıncı ": [
+" t · boom pressure ",
+" t · Auslegerdruck ",
+" t · presión de pluma "
+],
+" t · yük ": [
+" t · load ",
+" t · Last ",
+" t · carga "
+],
+" t · yığında çözülecek ": [
+" t · to dissolve in heap ",
+" t · in der Halde zu lösen ",
+" t · por disolver en la pila "
+],
+" takıldı": [
+" attached",
+" angebaut",
+" acoplado"
+],
+" tomruk tutuldu": [
+" log held",
+" Stamm gegriffen",
+" tronco agarrado"
+],
+" yüklendi": [
+" loaded",
+" geladen",
+" cargado"
+],
+" yüklensin mi? Kaydedilmemiş ilerleme kaybolur.": [
+" — load? Unsaved progress will be lost.",
+" laden? Ungespeicherter Fortschritt geht verloren.",
+" — ¿cargar? Se perderá el progreso no guardado."
+],
+" · PATİNAJ": [
+" · SLIPPING",
+" · SCHLUPF",
+" · PATINANDO"
+],
+" · X ile ateşle": [
+" · fire with X",
+" · mit X zünden",
+" · detona con X"
+],
+" · aglomeratör ": [
+" · agglomerator ",
+" · Agglomerator ",
+" · aglomerador "
+],
+" · boş delik ": [
+" · empty hole ",
+" · leeres Loch ",
+" · barreno vacío "
+],
+" · döküm alanı: turuncu direkler": [
+" · dump area: orange posts",
+" · Kippstelle: orange Pfosten",
+" · zona de descarga: postes naranjas"
+],
+" · döküm alanındasın": [
+" · you are in the dump area",
+" · du bist an der Kippstelle",
+" · estás en la zona de descarga"
+],
+" · ikincil kırıcı ": [
+" · secondary crusher ",
+" · Nachbrecher ",
+" · trituradora secundaria "
+],
+" · kaldırma kap. ": [
+" · lift cap. ",
+" · Hubkraft ",
+" · cap. de elevación "
+],
+" · konveyör 2 ": [
+" · conveyor 2 ",
+" · Förderband 2 ",
+" · cinta 2 "
+],
+" · kütük kaldı: ekskavatör ya da dozerle sök": [
+" · stump left: pull it with an excavator or dozer",
+" · Stumpf übrig: mit Bagger oder Planierraupe roden",
+" · queda el tocón: arráncalo con excavadora o topadora"
+],
+" · liçten üretilen ": [
+" · produced by leaching ",
+" · aus Laugung ",
+" · producido por lixiviación "
+],
+" · makinenin arkasından izler, sürükleyince geçici döner": [
+" · follows behind the machine, drag to look around",
+" · folgt hinter der Maschine, ziehen zum Umsehen",
+" · sigue detrás de la máquina, arrastra para mirar"
+],
+" · motoru çalıştır: M": [
+" · start engine: M",
+" · Motor starten: M",
+" · arrancar motor: M"
+],
+" · motoru çalıştır: M ya da \"Motor\" düğmesi": [
+" · start engine: M or the \"Engine\" button",
+" · Motor starten: M oder Taste „Motor“",
+" · arrancar motor: M o el botón \"Motor\""
+],
+" · satılan ": [
+" · sold ",
+" · verkauft ",
+" · vendido "
+],
+" · sürükleyerek etrafa bak, çift tıkla öne dön": [
+" · drag to look around, double-tap to face forward",
+" · ziehen zum Umsehen, doppelt tippen für Blick nach vorn",
+" · arrastra para mirar, doble toque para mirar al frente"
+],
+" · sürükleyerek etrafında dön": [
+" · drag to orbit",
+" · ziehen zum Umkreisen",
+" · arrastra para orbitar"
+],
+" · tepeden bakış": [
+" · top view",
+" · Draufsicht",
+" · vista superior"
+],
+" · ÖNE YATIK ": [
+" · TIPPING FORWARD ",
+" · KIPPT NACH VORN ",
+" · VOLCANDO HACIA DELANTE "
+],
+" · çözeltide ": [
+" · in solution ",
+" · in Lösung ",
+" · en solución "
+],
+" · ödül ": [
+" · reward ",
+" · Belohnung ",
+" · recompensa "
+],
+" · ön kalktı": [
+" · front lifted",
+" · Front angehoben",
+" · frente levantado"
+],
+" · önce: ": [
+" · before: ",
+" · vorher: ",
+" · antes: "
+],
+" üzerine yazılsın mı?": [
+" — overwrite?",
+" überschreiben?",
+" — ¿sobrescribir?"
+],
+"\">Analiz iste (150 $)</button>": [
+"\">Request analysis (150 $)</button>",
+"\">Analyse anfordern (150 $)</button>",
+"\">Pedir análisis (150 $)</button>"
+],
+"\">📂 Yükle</button><button data-sv=\"exp\" data-s=\"": [
+"\">📂 Load</button><button data-sv=\"exp\" data-s=\"",
+"\">📂 Laden</button><button data-sv=\"exp\" data-s=\"",
+"\">📂 Cargar</button><button data-sv=\"exp\" data-s=\""
+],
+"\"Altın sat\" düğmesiyle altını paraya çevir.": [
+"Turn gold into money with the \"Sell gold\" button.",
+"Mit „Gold verkaufen“ das Gold zu Geld machen.",
+"Convierte el oro en dinero con el botón \"Vender oro\"."
+],
+"(bu nokta tükeniyor)": [
+"(this spot is running out)",
+"(diese Stelle ist bald erschöpft)",
+"(este punto se está agotando)"
+],
+"1 kg altın üret": [
+"Produce 1 kg of gold",
+"1 kg Gold produzieren",
+"Produce 1 kg de oro"
+],
+"120 t maden ekskavatörü, ~6 m³ kova: kamyon yükler, kovayla kendini kaldırır": [
+"120 t mining excavator, ~6 m³ bucket: loads trucks, lifts itself with the bucket",
+"120-t-Minenbagger, ~6 m³ Löffel: belädt Lkw, hebt sich mit dem Löffel an",
+"Excavadora minera de 120 t, cazo de ~6 m³: carga camiones, se levanta con el cazo"
+],
+"20 t paletli ekskavatör": [
+"20 t tracked excavator",
+"20-t-Kettenbagger",
+"Excavadora de orugas de 20 t"
+],
+"230 t yük, rijit şasi": [
+"230 t payload, rigid frame",
+"230 t Nutzlast, starrer Rahmen",
+"230 t de carga, chasis rígido"
+],
+"3 kütüğü kökünden sök": [
+"Pull 3 stumps out by the roots",
+"3 Stümpfe samt Wurzeln roden",
+"Arranca 3 tocones de raíz"
+],
+"3B kütüphane yüklenemedi.": [
+"The 3D library could not be loaded.",
+"Die 3D-Bibliothek konnte nicht geladen werden.",
+"No se pudo cargar la biblioteca 3D."
+],
+"49 t paletli dozer, ripper": [
+"49 t tracked dozer, ripper",
+"49-t-Planierraupe, Aufreißer",
+"Topadora de orugas de 49 t, ripper"
+],
+"6x6 arazi damperi, ~12 m³": [
+"6x6 articulated dump truck, ~12 m³",
+"6x6-Knickdumper, ~12 m³",
+"Dúmper articulado 6x6, ~12 m³"
+],
+"70 t sınıfı, ~3.5 m³ kova: 20 t ekskavatörün 1.5 katı": [
+"70 t class, ~3.5 m³ bucket: 1.5 times the 20 t excavator",
+"70-t-Klasse, ~3.5 m³ Löffel: 1,5-mal so groß wie der 20-t-Bagger",
+"Clase 70 t, cazo de ~3.5 m³: 1,5 veces la excavadora de 20 t"
+],
+": W gaz, S fren/geri, A/D direksiyon, R/F damper. Turuncu direkli döküm sahasına dök": [
+": W throttle, S brake/reverse, A/D steer, R/F body. Dump at the site with orange posts",
+": W Gas, S Bremse/rückwärts, A/D lenken, R/F Mulde. An der Kippstelle mit orangen Pfosten abkippen",
+": W acelerar, S freno/atrás, A/D dirección, R/F caja. Descarga en la zona de postes naranjas"
+],
+": marş": [
+": cranking",
+": Anlasser",
+": arranque"
+],
+": motor durduruluyor": [
+": engine stopping",
+": Motor wird abgestellt",
+": parando motor"
+],
+": tepe lambası ": [
+": beacon ",
+": Rundumleuchte ",
+": baliza "
+],
+"</b> · altın <b>": [
+"</b> · gold <b>",
+"</b> · Gold <b>",
+"</b> · oro <b>"
+],
+"</b> · altın fiyatı ": [
+"</b> · gold price ",
+"</b> · Goldpreis ",
+"</b> · precio del oro "
+],
+"</div><small>en yüksek ": [
+"</div><small>highest ",
+"</div><small>höchster ",
+"</div><small>máximo "
+],
+"<br><small>yığın ": [
+"<br><small>heap ",
+"<br><small>Halde ",
+"<br><small>pila "
+],
+"<button data-sv=\"expnow\">📤 Şu anki oyunu dosyaya aktar</button> ": [
+"<button data-sv=\"expnow\">📤 Export current game to file</button> ",
+"<button data-sv=\"expnow\">📤 Aktuelles Spiel in Datei exportieren</button> ",
+"<button data-sv=\"expnow\">📤 Exportar partida actual a archivo</button> "
+],
+"<button data-sv=\"imp\">📥 Dosyadan yükle</button>": [
+"<button data-sv=\"imp\">📥 Load from file</button>",
+"<button data-sv=\"imp\">📥 Aus Datei laden</button>",
+"<button data-sv=\"imp\">📥 Cargar desde archivo</button>"
+],
+"<div class=\"row\"><div>Bunker / kırıcı ": [
+"<div class=\"row\"><div>Hopper / crusher ",
+"<div class=\"row\"><div>Bunker / Brecher ",
+"<div class=\"row\"><div>Tolva / trituradora "
+],
+"<div class=\"row\"><div>Hat: konveyör 1 ": [
+"<div class=\"row\"><div>Line: conveyor 1 ",
+"<div class=\"row\"><div>Linie: Förderband 1 ",
+"<div class=\"row\"><div>Línea: cinta 1 "
+],
+"<div class=\"row\"><div>Liç sahası ": [
+"<div class=\"row\"><div>Leach pad ",
+"<div class=\"row\"><div>Laugungshalde ",
+"<div class=\"row\"><div>Pila de lixiviación "
+],
+"<div class=\"row\"><div>Yıkama tesisi ": [
+"<div class=\"row\"><div>Wash plant ",
+"<div class=\"row\"><div>Waschanlage ",
+"<div class=\"row\"><div>Planta de lavado "
+],
+"<h2>Görevler</h2><p class=\"mut\">Hikâye: kasabanın kuzeyindeki nehirde altın parlıyor. Tava ile başla, kazandıkça makine ve tesis al. Doğudaki kaya platonun altında asıl cevher var: sondajla bul, patlat, kır, liçle ve külçe dök.</p>": [
+"<h2>Tasks</h2><p class=\"mut\">Story: gold glitters in the river north of town. Start with a pan and buy machines and plants as you earn. The real ore lies under the rocky plateau to the east: find it by drilling, blast, crush, leach and pour bars.</p>",
+"<h2>Aufgaben</h2><p class=\"mut\">Geschichte: Im Fluss nördlich der Stadt glitzert Gold. Beginne mit der Waschpfanne und kaufe Maschinen und Anlagen, sobald du verdienst. Das eigentliche Erz liegt unter dem Felsplateau im Osten: erbohren, sprengen, brechen, laugen und Barren gießen.</p>",
+"<h2>Tareas</h2><p class=\"mut\">Historia: brilla oro en el río al norte del pueblo. Empieza con la batea y compra máquinas y plantas a medida que ganes. El mineral de verdad está bajo la meseta rocosa del este: encuéntralo con sondeos, vuela, tritura, lixivia y funde lingotes.</p>"
+],
+"<h2>Kaydet / Yükle</h2><p class=\"mut\">Kayıtlar bu tarayıcıda tutulur. Otomatik kayıt her dakika ve uygulamadan çıkınca yapılır. Telefon ile bilgisayar arasında taşımak ya da yedeklemek için dosyaya aktar.</p><div class=\"svl\">": [
+"<h2>Save / Load</h2><p class=\"mut\">Saves are kept on this device. The game autosaves every minute and when you leave the app. Export to a file to move between devices or keep a backup.</p><div class=\"svl\">",
+"<h2>Speichern / Laden</h2><p class=\"mut\">Spielstände bleiben auf diesem Gerät. Automatisches Speichern jede Minute und beim Verlassen der App. Für Gerätewechsel oder Sicherung in eine Datei exportieren.</p><div class=\"svl\">",
+"<h2>Guardar / Cargar</h2><p class=\"mut\">Las partidas se guardan en este dispositivo. Se guarda sola cada minuto y al salir de la app. Exporta a un archivo para pasarla a otro dispositivo o hacer copia.</p><div class=\"svl\">"
+],
+"<h2>Mağaza</h2><p class=\"mut\">Bakiye: <b>": [
+"<h2>Shop</h2><p class=\"mut\">Balance: <b>",
+"<h2>Shop</h2><p class=\"mut\">Guthaben: <b>",
+"<h2>Tienda</h2><p class=\"mut\">Saldo: <b>"
+],
+"<h2>Sondaj sonuçları</h2><p class=\"mut\">": [
+"<h2>Drilling results</h2><p class=\"mut\">",
+"<h2>Bohrergebnisse</h2><p class=\"mut\">",
+"<h2>Resultados de sondeos</h2><p class=\"mut\">"
+],
+"<i>boş</i>": [
+"<i>empty</i>",
+"<i>leer</i>",
+"<i>vacío</i>"
+],
+"<p class=\"mut\">Kaydedilenler: arazi (kazı, yığınlar, gevşek/sağlam katman, oyuklar), tüm makinelerin yeri, eklemleri, kova ve kamyon yükü, ataşman, dorse ve tomruklar, ağaçlar, binalar, tesis, sondajlar, para, gece/yağmur. Uçuşan topaklar kaydedilmez (kova içindeki yük hacim olarak korunur).</p>": [
+"<p class=\"mut\">Saved: terrain (digs, piles, loose/solid layers, cavities), every machine's position, joints, bucket and truck loads, attachments, trailers and logs, trees, buildings, plant, drill holes, money, night/rain. Flying clods are not saved (the load inside the bucket is kept as volume).</p>",
+"<p class=\"mut\">Gespeichert: Gelände (Aushub, Haufen, lose/feste Schichten, Hohlräume), Position und Gelenke aller Maschinen, Löffel- und Lkw-Ladung, Anbaugeräte, Auflieger und Stämme, Bäume, Gebäude, Anlage, Bohrungen, Geld, Nacht/Regen. Fliegende Brocken werden nicht gespeichert (die Ladung im Löffel bleibt als Volumen erhalten).</p>",
+"<p class=\"mut\">Se guarda: terreno (excavaciones, pilas, capas sueltas/firmes, cavidades), posición y articulaciones de todas las máquinas, carga del cazo y del camión, accesorios, remolques y troncos, árboles, edificios, planta, sondeos, dinero, noche/lluvia. Los terrones en el aire no se guardan (la carga del cazo se conserva como volumen).</p>"
+],
+"<p class=\"mut\">Sarf: arama sondajı analizi 150 $, patlatma deliği şarjı 40 $, asfalt ~4.7 $/m², yakıt çalışırken.</p>": [
+"<p class=\"mut\">Consumables: exploration analysis 150 $, blast hole charge 40 $, asphalt ~4.7 $/m², fuel while running.</p>",
+"<p class=\"mut\">Verbrauch: Analyse einer Erkundungsbohrung 150 $, Sprengladung 40 $, Asphalt ~4.7 $/m², Kraftstoff im Betrieb.</p>",
+"<p class=\"mut\">Consumibles: análisis de sondeo 150 $, carga de barreno 40 $, asfalto ~4.7 $/m², combustible en marcha.</p>"
+],
+"<p class=\"mut\">Toplam üretim ": [
+"<p class=\"mut\">Total production ",
+"<p class=\"mut\">Gesamtproduktion ",
+"<p class=\"mut\">Producción total "
+],
+"<p>Henüz arama sondajı yok. Sondaj makinesinde T ile \"Arama sondajı\" seç.</p>": [
+"<p>No exploration holes yet. Choose \"Exploration hole\" with T on the drill rig.</p>",
+"<p>Noch keine Erkundungsbohrungen. Am Bohrgerät mit T „Erkundungsbohrung“ wählen.</p>",
+"<p>Aún no hay sondeos. En la perforadora elige \"Sondeo de exploración\" con T.</p>"
+],
+"<small>analiz bekleniyor…</small>": [
+"<small>awaiting analysis…</small>",
+"<small>Analyse läuft…</small>",
+"<small>esperando análisis…</small>"
+],
+"ADR tesisi (karbon kolonları + döküm)": [
+"ADR plant (carbon columns + smelting)",
+"ADR-Anlage (Kohlesäulen + Schmelze)",
+"Planta ADR (columnas de carbón + fundición)"
+],
+"Aglomeratör": [
+"Agglomerator",
+"Agglomerator",
+"Aglomerador"
+],
+"Aktarılacak kayıt yok": [
+"No save to export",
+"Kein Spielstand zum Exportieren",
+"No hay partida para exportar"
+],
+"Alt kapak açık: boşaltıyor": [
+"Bottom door open: dumping",
+"Bodenklappe offen: entleert",
+"Compuerta abierta: descargando"
+],
+"Altın ": [
+"Gold ",
+"Gold ",
+"Oro "
+],
+"Altındaki: ": [
+"Underneath: ",
+"Darunter: ",
+"Debajo: "
+],
+"Altını sat": [
+"Sell gold",
+"Gold verkaufen",
+"Vender oro"
+],
+"Ana menüye dönülsün mü? Oyun otomatik kayda yazılacak.": [
+"Return to the main menu? The game will be autosaved.",
+"Zum Hauptmenü zurück? Das Spiel wird automatisch gespeichert.",
+"¿Volver al menú principal? La partida se guardará automáticamente."
+],
+"Analiz için 150 $ gerekiyor; sondaj sonuçlarından tekrar iste": [
+"Analysis costs 150 $; request it again from the drilling results",
+"Die Analyse kostet 150 $; erneut über die Bohrergebnisse anfordern",
+"El análisis cuesta 150 $; pídelo de nuevo desde los resultados de sondeos"
+],
+"Analiz sonucu: en yüksek ": [
+"Analysis result: highest ",
+"Analyseergebnis: höchster Wert ",
+"Resultado del análisis: máximo "
+],
+"Ankraj takıldı, zincir elinde: bir makinenin yanına git, H ile bağla": [
+"Anchor set, chain in hand: go to a machine and attach with H",
+"Anker gesetzt, Kette in der Hand: zu einer Maschine gehen, mit H befestigen",
+"Anclaje colocado, cadena en mano: ve a una máquina y engancha con H"
+],
+"Arama sondajı": [
+"Exploration hole",
+"Erkundungsbohrung",
+"Sondeo de exploración"
+],
+"Arama sondajı + patlatma deliği": [
+"Exploration + blast holes",
+"Erkundungs- + Sprengbohrungen",
+"Sondeos de exploración + barrenos"
+],
+"Arama sondajı: 30 m, karot analizi": [
+"Exploration hole: 30 m, core analysis",
+"Erkundungsbohrung: 30 m, Kernanalyse",
+"Sondeo de exploración: 30 m, análisis de testigo"
+],
+"Arm · dönüş": [
+"Arm · swing",
+"Stiel · Schwenken",
+"Brazo · giro"
+],
+"Asfalt için para kalmadı": [
+"No money left for asphalt",
+"Kein Geld mehr für Asphalt",
+"No queda dinero para asfalto"
+],
+"Asfaltı ve dolguyu sıkıştırır": [
+"Compacts asphalt and fill",
+"Verdichtet Asphalt und Schüttung",
+"Compacta asfalto y relleno"
+],
+"Ataşman: ": [
+"Attachment: ",
+"Anbaugerät: ",
+"Accesorio: "
+],
+"Ağacın yanında dur, Space: kes ve tomrukla · kesilen ağaç ": [
+"Stop next to a tree, Space: fell and buck · trees felled ",
+"Neben einem Baum halten, Leertaste: fällen und einschneiden · gefällt ",
+"Detente junto a un árbol, Espacio: talar y trocear · talados "
+],
+"Ağaç budanıp tomruklandı": [
+"Tree delimbed and bucked into logs",
+"Baum entastet und eingeschnitten",
+"Árbol desramado y troceado"
+],
+"Ağaç keser, tomruklar (vinç 10 m)": [
+"Fells trees and cuts logs (crane 10 m)",
+"Fällt Bäume und schneidet Stämme (Kran 10 m)",
+"Tala árboles y corta troncos (grúa 10 m)"
+],
+"Ağaç kesildi ve tomruklandı": [
+"Tree felled and cut into logs",
+"Baum gefällt und eingeschnitten",
+"Árbol talado y troceado"
+],
+"Bataklık kurudu! Zemin artık sağlamlaşacak": [
+"The swamp has dried! The ground will firm up now",
+"Der Sumpf ist trocken! Der Boden wird jetzt fester",
+"¡El pantano se ha secado! El suelo se irá endureciendo"
+],
+"Bataklığı kurut": [
+"Drain the swamp",
+"Den Sumpf trockenlegen",
+"Drena el pantano"
+],
+"Belden kırma ön yükleyici, 4.2 m³ kova": [
+"Articulated wheel loader, 4.2 m³ bucket",
+"Knickgelenkter Radlader, 4.2 m³ Schaufel",
+"Cargadora articulada, cazo de 4.2 m³"
+],
+"Beşinci teker dorse pimine uzak (": [
+"Fifth wheel too far from the kingpin (",
+"Sattelkupplung zu weit vom Königszapfen (",
+"Quinta rueda lejos del perno rey ("
+],
+"Binmek için bir makinenin yanına git": [
+"Walk up to a machine to get in",
+"Zu einer Maschine gehen, um einzusteigen",
+"Acércate a una máquina para subir"
+],
+"Birincil kırıcı + bunker": [
+"Primary crusher + hopper",
+"Vorbrecher + Bunker",
+"Trituradora primaria + tolva"
+],
+"Birincil kırıcıdan ikincil kırıcıya.": [
+"From the primary to the secondary crusher.",
+"Vom Vorbrecher zum Nachbrecher.",
+"De la trituradora primaria a la secundaria."
+],
+"Birincil kırıcıyı kur": [
+"Build the primary crusher",
+"Vorbrecher bauen",
+"Construye la trituradora primaria"
+],
+"Boşalt": [
+"Dump",
+"Kippen",
+"Descargar"
+],
+"Bu cihazda teknik çizim modu desteklenmiyor": [
+"Blueprint mode is not supported on this device",
+"Der Blaupausen-Modus wird auf diesem Gerät nicht unterstützt",
+"El modo plano técnico no es compatible con este dispositivo"
+],
+"Bu delik tamam: makineyi kaydır": [
+"This hole is done: move the machine",
+"Dieses Loch ist fertig: Maschine versetzen",
+"Este barreno está listo: mueve la máquina"
+],
+"Bu görünümde dosya indirilemiyor; oyunu tarayıcıda (site) aç": [
+"Files can't be downloaded in this view; open the game in the browser (website)",
+"In dieser Ansicht sind keine Downloads möglich; Spiel im Browser (Website) öffnen",
+"No se pueden descargar archivos en esta vista; abre el juego en el navegador (web)"
+],
+"Bu makinede tepe lambası yok": [
+"This machine has no beacon",
+"Diese Maschine hat keine Rundumleuchte",
+"Esta máquina no tiene baliza"
+],
+"Bu tarayıcı sıkıştırılmış kaydı açamıyor": [
+"This browser can't open compressed saves",
+"Dieser Browser kann komprimierte Spielstände nicht öffnen",
+"Este navegador no puede abrir partidas comprimidas"
+],
+"Bulunduğun yerdeki çukurdan suyu çeker.": [
+"Pumps water out of the pit where it is placed.",
+"Pumpt Wasser aus der Grube am Aufstellort.",
+"Bombea el agua del hoyo donde se coloca."
+],
+"Burada zaten kazık var": [
+"There is already a stake here",
+"Hier steht schon ein Pflock",
+"Ya hay una estaca aquí"
+],
+"Bıçak · tilt": [
+"Blade · tilt",
+"Schild · Neigung",
+"Hoja · inclinación"
+],
+"Bıçak önü yük": [
+"Load in front of blade",
+"Last vor dem Schild",
+"Carga delante de la hoja"
+],
+"Bıçak ↕ · açı ↔": [
+"Blade ↕ · angle ↔",
+"Schild ↕ · Winkel ↔",
+"Hoja ↕ · ángulo ↔"
+],
+"CEVHER ALIM": [
+"ORE RECEIVING",
+"ERZANNAHME",
+"RECEPCIÓN DE MINERAL"
+],
+"Cevher alım: ": [
+"Ore receiving: ",
+"Erzannahme: ",
+"Recepción de mineral: "
+],
+"Cevher sat: 40 t": [
+"Sell ore: 40 t",
+"Erz verkaufen: 40 t",
+"Vende mineral: 40 t"
+],
+"Cevheri bul (≥ 1 g/t)": [
+"Find ore (≥ 1 g/t)",
+"Erz finden (≥ 1 g/t)",
+"Encuentra mineral (≥ 1 g/t)"
+],
+"Cevheri ince boyuta kırar.": [
+"Crushes ore to a fine size.",
+"Bricht das Erz auf feine Körnung.",
+"Tritura el mineral a tamaño fino."
+],
+"Cevheri sürekli besle.": [
+"Keep the ore feed going.",
+"Erz ständig nachfüllen.",
+"Mantén la alimentación de mineral."
+],
+"Daha uzaktaki zengin çakılı taşımak ve cevher için 6x6 kamyon.": [
+"6x6 truck for hauling richer gravel from further away, and ore.",
+"6x6-Lkw für reicheren Kies von weiter weg und für Erz.",
+"Camión 6x6 para llevar grava más rica desde lejos, y mineral."
+],
+"Dalgıç pompa": [
+"Submersible pump",
+"Tauchpumpe",
+"Bomba sumergible"
+],
+"Delik dolduruldu · dolu delik: ": [
+"Hole charged · charged holes: ",
+"Loch geladen · geladene Löcher: ",
+"Barreno cargado · barrenos cargados: "
+],
+"Delik sınırı doldu": [
+"Hole limit reached",
+"Lochgrenze erreicht",
+"Límite de barrenos alcanzado"
+],
+"Delik tipi: ": [
+"Hole type: ",
+"Lochtyp: ",
+"Tipo de barreno: "
+],
+"Delikler boş: şarj aracını (8) her deliğin yanına getir ve Space basılı tut, sonra Patlat": [
+"Holes are empty: bring the charger (8) next to each hole and hold Space, then Blast",
+"Löcher sind leer: Ladefahrzeug (8) neben jedes Loch fahren, Leertaste halten, dann Sprengen",
+"Los barrenos están vacíos: lleva el cargador (8) junto a cada uno y mantén Espacio, luego Volar"
+],
+"Deliğin yanında dur, Space basılı tut · X ile ateşle": [
+"Stop next to the hole and hold Space · fire with X",
+"Neben dem Loch halten, Leertaste halten · mit X zünden",
+"Detente junto al barreno y mantén Espacio · detona con X"
+],
+"Delme sürüyor…": [
+"Drilling…",
+"Bohren…",
+"Perforando…"
+],
+"Delme yarıda kaldı": [
+"Drilling interrupted",
+"Bohrung abgebrochen",
+"Perforación interrumpida"
+],
+"Denge sınırında: yük ağır ya da kol çok uzak": [
+"At the tipping limit: load too heavy or arm too far out",
+"An der Kippgrenze: Last zu schwer oder Ausleger zu weit",
+"En el límite de vuelco: carga pesada o brazo muy extendido"
+],
+"Direği kaldır (R) · ": [
+"Raise the mast (R) · ",
+"Mast aufrichten (R) · ",
+"Sube el mástil (R) · "
+],
+"Dolu delik": [
+"Charged hole",
+"Geladenes Loch",
+"Barreno cargado"
+],
+"Dorse ayır/tak": [
+"Detach/attach trailer",
+"Auflieger ab-/ankuppeln",
+"Desenganchar/enganchar remolque"
+],
+"Dorse için önce dur": [
+"Stop first to hitch the trailer",
+"Zum Ankuppeln erst anhalten",
+"Detente primero para el remolque"
+],
+"Dorse takılı değil": [
+"No trailer attached",
+"Kein Auflieger angekuppelt",
+"Sin remolque enganchado"
+],
+"Dosya okunamadı: ": [
+"Could not read file: ",
+"Datei nicht lesbar: ",
+"No se pudo leer el archivo: "
+],
+"Dosyaya aktarma iptal edildi": [
+"Export cancelled",
+"Export abgebrochen",
+"Exportación cancelada"
+],
+"Dosyaya aktarılamadı": [
+"Could not export to file",
+"Export in Datei fehlgeschlagen",
+"No se pudo exportar a archivo"
+],
+"Dozer kazık kotuna göre tesviye ediyor": [
+"Dozer grading to stake level",
+"Planierraupe planiert auf Pflockhöhe",
+"Topadora nivelando a la cota de estacas"
+],
+"Dozer: W/S gaz, A/D yön, ↑↓ bıçak, ←→ tilt, R/F ripper": [
+"Dozer: W/S throttle, A/D steer, ↑↓ blade, ←→ tilt, R/F ripper",
+"Planierraupe: W/S Gas, A/D lenken, ↑↓ Schild, ←→ Neigung, R/F Aufreißer",
+"Topadora: W/S acelerar, A/D dirección, ↑↓ hoja, ←→ inclinación, R/F ripper"
+],
+"Doğudaki gri kaya platoya git. T ile \"Arama sondajı\" seç, direği R ile dik, Space ile del. Her analiz 150 $.": [
+"Go to the grey rocky plateau in the east. Choose \"Exploration hole\" with T, raise the mast with R, drill with Space. Each analysis costs 150 $.",
+"Fahre zum grauen Felsplateau im Osten. Mit T „Erkundungsbohrung“ wählen, Mast mit R aufrichten, mit Leertaste bohren. Jede Analyse kostet 150 $.",
+"Ve a la meseta rocosa gris del este. Elige \"Sondeo de exploración\" con T, sube el mástil con R y perfora con Espacio. Cada análisis cuesta 150 $."
+],
+"Döndür ↺": [
+"Rotate ↺",
+"Drehen ↺",
+"Girar ↺"
+],
+"Döndür ↻": [
+"Rotate ↻",
+"Drehen ↻",
+"Girar ↻"
+],
+"Ekskavatör": [
+"Excavator",
+"Bagger",
+"Excavadora"
+],
+"Ekskavatörle nehir kıyısındaki çakılı kaz (1-3 m derin en zengin), tesisin bunkerine dök.": [
+"Dig gravel on the riverbank with the excavator (richest 1-3 m deep) and dump it into the plant hopper.",
+"Mit dem Bagger Kies am Flussufer graben (1-3 m tief am reichsten) und in den Bunker der Anlage kippen.",
+"Excava grava en la orilla con la excavadora (lo más rico a 1-3 m) y viértela en la tolva de la planta."
+],
+"En fazla 40 kazık": [
+"At most 40 stakes",
+"Höchstens 40 Pflöcke",
+"Como máximo 40 estacas"
+],
+"Eğim ▲": [
+"Slope ▲",
+"Neigung ▲",
+"Pendiente ▲"
+],
+"Eğim ▼": [
+"Slope ▼",
+"Neigung ▼",
+"Pendiente ▼"
+],
+"F/↓ tablayı indir, yavaş sür · asfalt ": [
+"F/↓ lower screed, drive slowly · asphalt ",
+"F/↓ Bohle senken, langsam fahren · Asphalt ",
+"F/↓ baja la regla, conduce despacio · asfalto "
+],
+"Farklı noktalarda tava çalkala. Aynı nokta tükenir.": [
+"Pan at different spots. A spot runs out.",
+"An verschiedenen Stellen waschen. Eine Stelle erschöpft sich.",
+"Usa la batea en distintos puntos. Cada punto se agota."
+],
+"Finişer: F/↓ tablayı indir, yavaşça sür. Silindirle sıkıştır": [
+"Paver: F/↓ lower the screed, drive slowly. Compact with the roller",
+"Fertiger: F/↓ Bohle senken, langsam fahren. Mit der Walze verdichten",
+"Extendedora: F/↓ baja la regla, conduce despacio. Compacta con el rodillo"
+],
+"Fizik paneli: kütleyi ölçmek için panele dokun": [
+"Physics panel: tap the panel to measure mass",
+"Physik-Panel: zum Wiegen aufs Panel tippen",
+"Panel de física: toca el panel para medir la masa"
+],
+"Gaz · yön": [
+"Throttle · steering",
+"Gas · Lenkung",
+"Acelerador · dirección"
+],
+"Gece modu: farlar ve çalışma lambaları açık": [
+"Night mode: headlights and work lights on",
+"Nachtmodus: Scheinwerfer und Arbeitslicht an",
+"Modo noche: faros y luces de trabajo encendidos"
+],
+"Gerçekçi": [
+"Realistic",
+"Realistisch",
+"Realista"
+],
+"Gevşeyen cevheri kamyona yükle, tesis sahasındaki bunkere dök (güneyde, ikinci taşıma yolu). Kırıcı kurulana kadar alıcı %45 öder.": [
+"Load the loosened ore into a truck and dump it into the hopper at the plant site (south, second haul road). Until the crusher is built, the buyer pays 45%.",
+"Gelockertes Erz auf den Lkw laden und in den Bunker am Anlagengelände kippen (Süden, zweite Transportstraße). Bis der Brecher steht, zahlt der Abnehmer 45 %.",
+"Carga el mineral suelto en un camión y viértelo en la tolva de la planta (sur, segundo camino de acarreo). Hasta que haya trituradora, el comprador paga el 45%."
+],
+"Greyder: W/S gaz, A/D direksiyon, ↑↓ bıçak, ←→ bıçak açısı, Q/E kaydır, R/F yan eğim": [
+"Grader: W/S throttle, A/D steer, ↑↓ blade, ←→ blade angle, Q/E shift, R/F side slope",
+"Grader: W/S Gas, A/D lenken, ↑↓ Schild, ←→ Schildwinkel, Q/E verschieben, R/F Querneigung",
+"Motoniveladora: W/S acelerar, A/D dirección, ↑↓ hoja, ←→ ángulo, Q/E desplazar, R/F inclinación lateral"
+],
+"Görev tamam: ": [
+"Task complete: ",
+"Aufgabe erledigt: ",
+"Tarea completada: "
+],
+"Gündüz modu": [
+"Day mode",
+"Tagmodus",
+"Modo día"
+],
+"Harvester: ağaca yaklaş, dur, Space ile kes. Kütükleri ekskavatör ya da dozerle sök": [
+"Harvester: approach a tree, stop, cut with Space. Pull stumps with an excavator or dozer",
+"Harvester: an Baum heranfahren, halten, mit Leertaste fällen. Stümpfe mit Bagger oder Planierraupe roden",
+"Cosechadora: acércate a un árbol, detente y corta con Espacio. Arranca los tocones con excavadora o topadora"
+],
+"Hız": [
+"Speed",
+"Geschwindigkeit",
+"Velocidad"
+],
+"Hızlı ulaşım, tava": [
+"Fast travel, panning",
+"Schnell unterwegs, Goldwaschen",
+"Transporte rápido, batea"
+],
+"KESME KUVVETİ ": [
+"CUTTING FORCE ",
+"SCHNITTKRAFT ",
+"FUERZA DE CORTE "
+],
+"KIRICI DARBESİ ": [
+"BREAKER IMPACT ",
+"HAMMERSCHLAG ",
+"IMPACTO DE MARTILLO "
+],
+"Kabin kamerası": [
+"Cab camera",
+"Kabinenkamera",
+"Cámara de cabina"
+],
+"Kalan kütüklere ekskavatör kovasıyla ya da dozer bıçağıyla yüklen. Kök topu yerinden çıkar.": [
+"Push into the remaining stumps with the excavator bucket or the dozer blade. The root ball comes out.",
+"Mit Baggerlöffel oder Planierschild gegen die Stümpfe drücken. Der Wurzelballen kommt heraus.",
+"Empuja los tocones con el cazo de la excavadora o la hoja de la topadora. El cepellón sale."
+],
+"Kamyon al": [
+"Buy a truck",
+"Lkw kaufen",
+"Compra un camión"
+],
+"Kamyon boş": [
+"Truck empty",
+"Lkw leer",
+"Camión vacío"
+],
+"Kamyonla cevher dök. Kurulmadan önce burası cevher alım noktası (%45 değer).": [
+"Dump ore with a truck. Until it is built this is an ore receiving point (45% value).",
+"Erz mit dem Lkw abkippen. Bis zum Bau ist hier eine Erzannahme (45 % Wert).",
+"Descarga mineral con camión. Hasta construirla, aquí hay un punto de recepción (45% del valor)."
+],
+"Kamyonlar toprak yolda yavaş. Asfalt finişeri al, F/↓ ile tablayı indir ve yavaşça sür. Ardından silindirle sıkıştır.": [
+"Trucks are slow on dirt roads. Buy an asphalt paver, lower the screed with F/↓ and drive slowly. Then compact with the roller.",
+"Lkw sind auf Erdwegen langsam. Kaufe einen Asphaltfertiger, senke die Bohle mit F/↓ und fahre langsam. Danach mit der Walze verdichten.",
+"Los camiones van lentos en caminos de tierra. Compra una extendedora, baja la regla con F/↓ y conduce despacio. Luego compacta con el rodillo."
+],
+"Kantar: brüt ": [
+"Scale: gross ",
+"Waage: brutto ",
+"Báscula: bruto "
+],
+"Karot numunesi laboratuvara gönderildi (6 sn)": [
+"Core sample sent to the lab (6 s)",
+"Bohrkern ans Labor geschickt (6 s)",
+"Testigo enviado al laboratorio (6 s)"
+],
+"Kaya kamyonu": [
+"Articulated hauler",
+"Knickgelenkter Dumper",
+"Dúmper articulado"
+],
+"Kaya zincirlendi": [
+"Rock chained",
+"Fels angekettet",
+"Roca encadenada"
+],
+"Kayaya ankraj deliği açılıyor…": [
+"Drilling an anchor hole into the rock…",
+"Ankerloch wird in den Fels gebohrt…",
+"Perforando un anclaje en la roca…"
+],
+"Kaydır ▶": [
+"Shift ▶",
+"Verschieben ▶",
+"Desplazar ▶"
+],
+"Kaydır ◀": [
+"Shift ◀",
+"Verschieben ◀",
+"Desplazar ◀"
+],
+"Kayıt 1": [
+"Slot 1",
+"Platz 1",
+"Ranura 1"
+],
+"Kayıt 2": [
+"Slot 2",
+"Platz 2",
+"Ranura 2"
+],
+"Kayıt 3": [
+"Slot 3",
+"Platz 3",
+"Ranura 3"
+],
+"Kayıt bulunamadı": [
+"Save not found",
+"Spielstand nicht gefunden",
+"Partida no encontrada"
+],
+"Kayıt yapılamadı: tarayıcı depolaması kapalı ya da dolu": [
+"Could not save: storage is disabled or full",
+"Speichern fehlgeschlagen: Speicher deaktiviert oder voll",
+"No se pudo guardar: almacenamiento desactivado o lleno"
+],
+"Kayıt yüklendi · ": [
+"Save loaded · ",
+"Spielstand geladen · ",
+"Partida cargada · "
+],
+"Kayıt yüklenirken hata: ": [
+"Error loading save: ",
+"Fehler beim Laden: ",
+"Error al cargar la partida: "
+],
+"Kazı: ": [
+"Dig: ",
+"Aushub: ",
+"Excavación: "
+],
+"Kazık kotu ": [
+"Stake level ",
+"Pflockhöhe ",
+"Cota de estaca "
+],
+"Kazık söküldü": [
+"Stake removed",
+"Pflock entfernt",
+"Estaca quitada"
+],
+"Kazık çakıldı · Q/E: kot ±0.25 m (Shift ile ±0.05) · Z: sök · dozerde G (otomatik bıçak) kazıklara göre düzler": [
+"Stake placed · Q/E: level ±0.25 m (±0.05 with Shift) · Z: remove · on the dozer, G (auto blade) grades to the stakes",
+"Pflock gesetzt · Q/E: Höhe ±0.25 m (mit Umschalt ±0.05) · Z: entfernen · Planierraupe G (Auto-Schild) planiert auf die Pflöcke",
+"Estaca clavada · Q/E: cota ±0.25 m (±0.05 con Mayús) · Z: quitar · en la topadora, G (hoja automática) nivela a las estacas"
+],
+"Kesme kuvveti sınırda: daha ince dilim al": [
+"Cutting force at the limit: take a thinner slice",
+"Schnittkraft am Limit: dünnere Scheibe nehmen",
+"Fuerza de corte al límite: corta una capa más fina"
+],
+"Konveyör 1": [
+"Conveyor 1",
+"Förderband 1",
+"Cinta 1"
+],
+"Konveyör 2": [
+"Conveyor 2",
+"Förderband 2",
+"Cinta 2"
+],
+"Konveyörler, ikincil kırıcı, aglomeratör ve saha konveyörü. Eksik kalan yerde stok yığını oluşur.": [
+"Conveyors, secondary crusher, agglomerator and stacking conveyor. Where something is missing, a stockpile forms.",
+"Förderbänder, Nachbrecher, Agglomerator und Haldenband. Wo etwas fehlt, entsteht eine Halde.",
+"Cintas, trituradora secundaria, aglomerador y apiladora. Donde falte algo se forma un acopio."
+],
+"Kova dökülüyor: kaldırmadan önce kepçeyi kapat (←)": [
+"Bucket spilling: curl the bucket before lifting (←)",
+"Löffel verliert Material: vor dem Heben einkippen (←)",
+"El cazo derrama: ciérralo antes de levantar (←)"
+],
+"Kova makineye dayanıyor: önce kolu aç (W) ya da kovayı aç (→)": [
+"Bucket is hitting the machine: open the arm first (W) or open the bucket (→)",
+"Löffel stößt an die Maschine: erst Stiel ausfahren (W) oder Löffel öffnen (→)",
+"El cazo choca con la máquina: abre primero el brazo (W) o el cazo (→)"
+],
+"Kova oyuğun tavanını kırdı": [
+"The bucket broke the cavity roof",
+"Der Löffel hat die Hohlraumdecke durchbrochen",
+"El cazo rompió el techo de la cavidad"
+],
+"Kova takıldı": [
+"Bucket attached",
+"Löffel angebaut",
+"Cazo acoplado"
+],
+"Kökleri koptu, ağaç devriliyor": [
+"Roots torn out, the tree is falling",
+"Wurzeln gerissen, der Baum fällt",
+"Raíces arrancadas, el árbol cae"
+],
+"Köyün batısında nehrin yanındaki bataklıktan nehre doğru ekskavatörle hendek kaz. Su akıp gidince bataklık kurur. Kamyon bataklıkta saplanırsa yaya in (Enter), H ile zincirle dozere bağla ve çek.": [
+"West of the village, dig a ditch with the excavator from the swamp next to the river towards the river. Once the water drains, the swamp dries. If a truck gets stuck in the swamp, get out (Enter), chain it to the dozer with H and pull.",
+"Westlich vom Dorf mit dem Bagger einen Graben vom Sumpf neben dem Fluss zum Fluss ziehen. Wenn das Wasser abfließt, trocknet der Sumpf. Steckt ein Lkw im Sumpf fest, aussteigen (Enter), mit H an die Planierraupe ketten und ziehen.",
+"Al oeste del pueblo, cava con la excavadora una zanja desde el pantano junto al río hacia el río. Cuando el agua se vaya, el pantano se secará. Si un camión se atasca, bájate (Intro), encadénalo a la topadora con H y tira."
+],
+"Kütle defteri: panele dokun": [
+"Mass ledger: tap the panel",
+"Massenbilanz: aufs Panel tippen",
+"Registro de masa: toca el panel"
+],
+"Kütle: ": [
+"Mass: ",
+"Masse: ",
+"Masa: "
+],
+"Kütük kökleriyle söküldü": [
+"Stump pulled out with its roots",
+"Stumpf samt Wurzeln gerodet",
+"Tocón arrancado de raíz"
+],
+"Kırma ve topaklama hattı": [
+"Crushing and agglomeration line",
+"Brech- und Agglomerationslinie",
+"Línea de trituración y aglomeración"
+],
+"Kırıcı": [
+"Breaker",
+"Hammer",
+"Martillo"
+],
+"Kırıcı takıldı: Space ile vur": [
+"Breaker attached: strike with Space",
+"Hammer angebaut: mit Leertaste schlagen",
+"Martillo acoplado: golpea con Espacio"
+],
+"Kırılmış taş": [
+"Crushed rock",
+"Gebrochener Stein",
+"Roca triturada"
+],
+"Kıskaç": [
+"Grapple",
+"Greifer",
+"Pinza"
+],
+"Kıskaç aç/kapa": [
+"Open/close grapple",
+"Greifer öffnen/schließen",
+"Abrir/cerrar pinza"
+],
+"Liç sahası (geomembran + damlama)": [
+"Leach pad (geomembrane + drip)",
+"Laugungshalde (Folie + Tropfbewässerung)",
+"Pila de lixiviación (geomembrana + goteo)"
+],
+"Liç sahası ve ADR": [
+"Leach pad and ADR",
+"Laugungshalde und ADR",
+"Pila de lixiviación y ADR"
+],
+"Liçten 100 g altın": [
+"100 g of gold from leaching",
+"100 g Gold aus Laugung",
+"100 g de oro por lixiviación"
+],
+"MAKİNE KALKIYOR": [
+"MACHINE LIFTING",
+"MASCHINE HEBT AB",
+"MÁQUINA LEVANTÁNDOSE"
+],
+"Maden kamyonu": [
+"Haul truck",
+"Muldenkipper",
+"Camión minero"
+],
+"Makine devrildi! ☰ Ayarlar → \"Makineyi doğrult\"": [
+"Machine tipped over! ☰ Settings → \"Right the machine\"",
+"Maschine umgekippt! ☰ Einstellungen → „Maschine aufrichten“",
+"¡Máquina volcada! ☰ Ajustes → \"Enderezar la máquina\""
+],
+"Makine doğrultuldu": [
+"Machine righted",
+"Maschine aufgerichtet",
+"Máquina enderezada"
+],
+"Marş basılıyor…": [
+"Cranking…",
+"Anlasser läuft…",
+"Arrancando…"
+],
+"Mağaza → Tesis → Yıkama tesisi. En yakın nehir noktasına kurulur.": [
+"Shop → Plant → Wash plant. It is placed at the nearest river point.",
+"Shop → Anlage → Waschanlage. Sie wird am nächsten Flusspunkt aufgebaut.",
+"Tienda → Planta → Planta de lavado. Se instala en el punto del río más cercano."
+],
+"Mağaza → Tesis. Artık bunkere dökülen cevher işlenir.": [
+"Shop → Plant. Ore dumped into the hopper is now processed.",
+"Shop → Anlage. In den Bunker gekipptes Erz wird jetzt verarbeitet.",
+"Tienda → Planta. Ahora se procesa el mineral vertido en la tolva."
+],
+"Mağazadan harvester al, batıdaki ormana git. Ağacın yanında dur, Space: keser ve tomruklar (+$60/ağaç).": [
+"Buy a harvester from the shop and go to the forest in the west. Stop next to a tree, Space: fells and cuts logs (+$60/tree).",
+"Kaufe im Shop einen Harvester und fahre in den Wald im Westen. Neben einem Baum halten, Leertaste: fällt und schneidet ein (+$60/Baum).",
+"Compra una cosechadora en la tienda y ve al bosque del oeste. Detente junto a un árbol, Espacio: tala y trocea (+$60/árbol)."
+],
+"Motor kapalı · M ile çalıştır": [
+"Engine off · start with M",
+"Motor aus · mit M starten",
+"Motor apagado · arranca con M"
+],
+"Nehir kuzeyde · zemin: ": [
+"River to the north · ground: ",
+"Fluss im Norden · Boden: ",
+"Río al norte · suelo: "
+],
+"Nehir kıyısına kurulur. Kepçeyle çakıl dök, altını ayırır.": [
+"Built on the riverbank. Dump gravel with the bucket, it separates the gold.",
+"Wird am Flussufer gebaut. Kies mit dem Löffel einfüllen, sie trennt das Gold ab.",
+"Se construye en la orilla. Vierte grava con el cazo y separa el oro."
+],
+"Nehirde tava çalkala": [
+"Pan in the river",
+"Im Fluss Gold waschen",
+"Usa la batea en el río"
+],
+"O: dorse ayır / tak · tomruk dorsesine ekskavatör kıskacıyla yükle": [
+"O: detach / attach trailer · load the log trailer with the excavator grapple",
+"O: Auflieger ab-/ankuppeln · Holzauflieger mit dem Baggergreifer beladen",
+"O: desenganchar / enganchar remolque · carga el remolque de troncos con la pinza de la excavadora"
+],
+"Orman: harvester ile 5 ağaç kes": [
+"Forest: fell 5 trees with the harvester",
+"Wald: 5 Bäume mit dem Harvester fällen",
+"Bosque: tala 5 árboles con la cosechadora"
+],
+"Otomatik bıçak açık: kesme kotu sabit tutulur": [
+"Auto blade on: cut grade held constant",
+"Auto-Schild an: Schnitthöhe wird gehalten",
+"Hoja automática activada: cota de corte constante"
+],
+"Otomatik bıçak kapalı": [
+"Auto blade off",
+"Auto-Schild aus",
+"Hoja automática desactivada"
+],
+"Otomatik bıçak: ": [
+"Auto blade: ",
+"Auto-Schild: ",
+"Hoja automática: "
+],
+"Otomatik kayıt": [
+"Autosave",
+"Automatisch gespeichert",
+"Autoguardado"
+],
+"Paletler: ileri / dön": [
+"Tracks: forward / turn",
+"Ketten: vor / drehen",
+"Orugas: avanzar / girar"
+],
+"Patlatma deliklerini doldurur": [
+"Charges blast holes",
+"Lädt Sprenglöcher",
+"Carga los barrenos"
+],
+"Patlatma deliği": [
+"Blast hole",
+"Sprengloch",
+"Barreno"
+],
+"Patlatma deliği hazır (": [
+"Blast hole ready (",
+"Sprengloch fertig (",
+"Barreno listo ("
+],
+"Patlatma deliği: 6 m": [
+"Blast hole: 6 m",
+"Sprengloch: 6 m",
+"Barreno: 6 m"
+],
+"Patlatma! Siren çalıyor, 4 sn": [
+"Blast! Siren sounding, 4 s",
+"Sprengung! Sirene läuft, 4 s",
+"¡Voladura! Suena la sirena, 4 s"
+],
+"Patlatmaya hazır: makineleri 30 m uzaklaştır → 💥 Patlat (X)": [
+"Ready to blast: move machines 30 m away → 💥 Blast (X)",
+"Sprengbereit: Maschinen 30 m entfernen → 💥 Sprengen (X)",
+"Listo para volar: aleja las máquinas 30 m → 💥 Volar (X)"
+],
+"Pikabı nehir kıyısına sür (kuzeyde, haritada mavi), suyun kenarında dur ve Tava (P). Nehrin kıvrımlarında altın daha bol.": [
+"Drive the pickup to the riverbank (north, blue on the map), stop at the water's edge and Pan (P). The river bends hold more gold.",
+"Fahre mit dem Pickup ans Flussufer (Norden, blau auf der Karte), halte am Wasser und wasche Gold (P). In den Flussbiegungen gibt es mehr Gold.",
+"Lleva la camioneta a la orilla del río (norte, azul en el mapa), detente junto al agua y usa la Batea (P). En las curvas del río hay más oro."
+],
+"Pikap: nehir kenarında dur, P ile tava çalkala": [
+"Pickup: stop at the riverbank, pan with P",
+"Pickup: am Flussufer halten, mit P Gold waschen",
+"Camioneta: detente en la orilla, batea con P"
+],
+"Pompa kuruldu (yakında su yok; çukur dolunca çeker)": [
+"Pump placed (no water nearby; it pumps once the pit fills)",
+"Pumpe aufgestellt (kein Wasser in der Nähe; pumpt, sobald die Grube vollläuft)",
+"Bomba colocada (no hay agua cerca; bombeará cuando se llene el hoyo)"
+],
+"Rampalar aşağıda: önce kaldır (↑)": [
+"Ramps are down: raise them first (↑)",
+"Rampen sind unten: erst heben (↑)",
+"Las rampas están abajo: súbelas primero (↑)"
+],
+"Rampayı oynatmak için dur": [
+"Stop to move the ramp",
+"Zum Bewegen der Rampe anhalten",
+"Detente para mover la rampa"
+],
+"Saha konveyörü + stacker": [
+"Stacking conveyor + stacker",
+"Haldenband + Absetzer",
+"Cinta apiladora + apilador"
+],
+"Satacak altın yok": [
+"No gold to sell",
+"Kein Gold zum Verkaufen",
+"No hay oro para vender"
+],
+"Serbest kamera": [
+"Free camera",
+"Freie Kamera",
+"Cámara libre"
+],
+"Shovel: W/S arm, ↑↓ bom, ←→ kova, A/D dönüş, R alttan boşalt": [
+"Face shovel: W/S arm, ↑↓ boom, ←→ bucket, A/D swing, R bottom dump",
+"Hochlöffel: W/S Stiel, ↑↓ Ausleger, ←→ Löffel, A/D schwenken, R Bodenklappe",
+"Pala frontal: W/S brazo, ↑↓ pluma, ←→ cazo, A/D giro, R descarga inferior"
+],
+"Silindir: taze asfaltın üstünden geç": [
+"Roller: drive over fresh asphalt",
+"Walze: über frischen Asphalt fahren",
+"Compactador: pasa sobre el asfalto fresco"
+],
+"Sondaj makinesi al, 3 arama sondajı": [
+"Buy a drill rig, drill 3 exploration holes",
+"Bohrgerät kaufen, 3 Erkundungsbohrungen",
+"Compra una perforadora, haz 3 sondeos"
+],
+"Sondaj sonuçlarına bak. Turuncu/kırmızı direkler zengin. Cevher platonun altında, 2-15 m derinde.": [
+"Check the drilling results. Orange/red posts are rich. The ore lies under the plateau, 2-15 m deep.",
+"Bohrergebnisse ansehen. Orange/rote Pfosten sind reich. Das Erz liegt unter dem Plateau, 2-15 m tief.",
+"Mira los resultados de los sondeos. Los postes naranja/rojos son ricos. El mineral está bajo la meseta, a 2-15 m."
+],
+"Sondaj: R ile direği kaldır, T ile delik tipi, Space ile del": [
+"Drill: raise the mast with R, hole type with T, drill with Space",
+"Bohrgerät: Mast mit R aufrichten, Lochtyp mit T, bohren mit Leertaste",
+"Perforadora: sube el mástil con R, tipo de barreno con T, perfora con Espacio"
+],
+"Sondaj: R/F direk, Space del, T delik tipi (patlatma/arama), K sonuçlar": [
+"Drill: R/F mast, Space drill, T hole type (blast/exploration), K results",
+"Bohrgerät: R/F Mast, Leertaste bohren, T Lochtyp (Spreng/Erkundung), K Ergebnisse",
+"Perforadora: R/F mástil, Espacio perforar, T tipo (voladura/exploración), K resultados"
+],
+"Suyun kenarındasın: Tava (P)": [
+"You are at the water's edge: Pan (P)",
+"Du bist am Wasser: Goldwaschen (P)",
+"Estás junto al agua: Batea (P)"
+],
+"Sıkıştırma": [
+"Compaction",
+"Verdichtung",
+"Compactación"
+],
+"TAHLİYE · SIKIŞMA": [
+"RELIEF · JAMMED",
+"DRUCKBEGRENZUNG · BLOCKIERT",
+"ALIVIO · ATASCADO"
+],
+"Tabla ↓ indir · ↑ kaldır": [
+"Screed ↓ lower · ↑ raise",
+"Bohle ↓ senken · ↑ heben",
+"Regla ↓ bajar · ↑ subir"
+],
+"Tahliye valfi açtı: daha ince talaş al": [
+"Relief valve opened: take a thinner cut",
+"Druckbegrenzungsventil offen: dünner schneiden",
+"Se abrió la válvula de alivio: corta más fino"
+],
+"Takip kamerası": [
+"Chase camera",
+"Verfolgerkamera",
+"Cámara de seguimiento"
+],
+"Tava için pikabı nehir kıyısına götür": [
+"Take the pickup to the riverbank to pan",
+"Für das Goldwaschen mit dem Pickup ans Flussufer fahren",
+"Lleva la camioneta a la orilla para usar la batea"
+],
+"Tava için suyun kenarında dur (nehre 8 m)": [
+"Stop at the water's edge to pan (8 m from the river)",
+"Zum Goldwaschen am Wasser halten (8 m vom Fluss)",
+"Detente junto al agua para la batea (a 8 m del río)"
+],
+"Tavada altın yok. Nehir boyunca başka yer dene": [
+"No gold in the pan. Try another spot along the river",
+"Kein Gold in der Pfanne. Andere Stelle am Fluss versuchen",
+"No hay oro en la batea. Prueba otro punto del río"
+],
+"Taze asfaltın üstünden geç: sıkışınca kamyonlar tam hızda gider": [
+"Drive over fresh asphalt: once compacted, trucks go full speed",
+"Über frischen Asphalt fahren: verdichtet fahren Lkw mit voller Geschwindigkeit",
+"Pasa sobre el asfalto fresco: compactado, los camiones van a toda velocidad"
+],
+"Tomruk dorsesi": [
+"Log trailer",
+"Holzauflieger",
+"Remolque de troncos"
+],
+"Tomruk dorsesinde rampa yok": [
+"The log trailer has no ramp",
+"Der Holzauflieger hat keine Rampe",
+"El remolque de troncos no tiene rampa"
+],
+"Tomruk kıskacı takıldı: Space çeneleri aç/kapa, R/F döndür, ←→ eğ": [
+"Log grapple attached: Space opens/closes the jaws, R/F rotate, ←→ tilt",
+"Holzgreifer angebaut: Leertaste Backen auf/zu, R/F drehen, ←→ neigen",
+"Pinza de troncos acoplada: Espacio abre/cierra, R/F gira, ←→ inclina"
+],
+"Topaklanmış cevheri liç sahasına yığar.": [
+"Stacks agglomerated ore on the leach pad.",
+"Schüttet agglomeriertes Erz auf die Laugungshalde.",
+"Apila mineral aglomerado en la pila de lixiviación."
+],
+"Toplam üretim 1 kg. Maden patronu oldun!": [
+"Total production 1 kg. You're a mining boss!",
+"Gesamtproduktion 1 kg. Du bist ein Minenboss!",
+"Producción total 1 kg. ¡Eres un jefe minero!"
+],
+"Toprak yolu asfaltlar": [
+"Paves dirt roads",
+"Asphaltiert Erdwege",
+"Asfalta caminos de tierra"
+],
+"Vinç": [
+"Crane",
+"Kran",
+"Grúa"
+],
+"Vinç menzilinde (10 m) ağaç yok: ağaca yaklaş, dur ve Space": [
+"No tree within crane reach (10 m): approach a tree, stop and press Space",
+"Kein Baum in Kranreichweite (10 m): an Baum heranfahren, halten, Leertaste",
+"No hay árbol al alcance de la grúa (10 m): acércate, detente y pulsa Espacio"
+],
+"Yakında doldurulacak delik yok (6 m)": [
+"No hole to charge nearby (6 m)",
+"Kein ladbares Loch in der Nähe (6 m)",
+"No hay barreno cerca para cargar (6 m)"
+],
+"Yakında kancalanacak makine ya da kaya yok": [
+"No machine or rock nearby to hook",
+"Keine Maschine oder Fels zum Einhaken in der Nähe",
+"No hay máquina ni roca cerca para enganchar"
+],
+"Yakında kazık yok (G ile çak)": [
+"No stake nearby (place one with G)",
+"Kein Pflock in der Nähe (mit G setzen)",
+"No hay estaca cerca (clava una con G)"
+],
+"Yaya: WASD yürü, Shift koş, Space zıpla · Enter: makineye bin · G kazık · H zincir/kanca": [
+"On foot: WASD walk, Shift run, Space jump · Enter: get in · G stake · H chain/hook",
+"Zu Fuß: WASD gehen, Umschalt rennen, Leertaste springen · Enter: einsteigen · G Pflock · H Kette/Haken",
+"A pie: WASD caminar, Mayús correr, Espacio saltar · Intro: subir · G estaca · H cadena/gancho"
+],
+"Yağmur başladı: kil kayganlaşır, çukurlarda su birikir": [
+"Rain started: clay gets slippery, water collects in pits",
+"Regen beginnt: Ton wird rutschig, Gruben laufen voll",
+"Empieza a llover: la arcilla resbala, el agua se acumula en los hoyos"
+],
+"Yağmur dindi: zemin yavaş yavaş kurur": [
+"Rain stopped: the ground slowly dries",
+"Regen vorbei: der Boden trocknet langsam",
+"Dejó de llover: el suelo se seca poco a poco"
+],
+"Yetersiz para: ": [
+"Not enough money: ",
+"Nicht genug Geld: ",
+"Dinero insuficiente: "
+],
+"Yol ve şev tesviyesi": [
+"Road and slope grading",
+"Straßen- und Böschungsplanie",
+"Nivelación de caminos y taludes"
+],
+"Yolu asfaltla: 150 m²": [
+"Pave the road: 150 m²",
+"Straße asphaltieren: 150 m²",
+"Asfalta el camino: 150 m²"
+],
+"Yük": [
+"Load",
+"Last",
+"Carga"
+],
+"Yükleme için oturum depolaması gerekli": [
+"Loading needs session storage",
+"Zum Laden wird Sitzungsspeicher benötigt",
+"Para cargar se necesita almacenamiento de sesión"
+],
+"Yürü": [
+"Walk",
+"Gehen",
+"Caminar"
+],
+"Yürüyüş": [
+"Travel",
+"Fahren",
+"Traslado"
+],
+"Yıkama tesisi (trommel)": [
+"Wash plant (trommel)",
+"Waschanlage (Trommel)",
+"Planta de lavado (trómel)"
+],
+"Yıkama tesisi kur": [
+"Build a wash plant",
+"Waschanlage bauen",
+"Construye una planta de lavado"
+],
+"Yığındaki altın çözülür, ADR külçeye çevirir.": [
+"Gold in the heap dissolves, ADR turns it into bars.",
+"Gold in der Halde löst sich, ADR macht Barren daraus.",
+"El oro de la pila se disuelve y la ADR lo convierte en lingotes."
+],
+"Yığından altını çözer.": [
+"Dissolves gold from the heap.",
+"Löst Gold aus der Halde.",
+"Disuelve el oro de la pila."
+],
+"ZEMİN GÖÇÜYOR": [
+"GROUND YIELDING",
+"BODEN GIBT NACH",
+"EL SUELO CEDE"
+],
+"Zemin: basınç ": [
+"Ground: pressure ",
+"Boden: Druck ",
+"Suelo: presión "
+],
+"Zincir bağlandı (": [
+"Chain attached (",
+"Kette befestigt (",
+"Cadena enganchada ("
+],
+"Zincir bırakıldı": [
+"Chain dropped",
+"Kette abgelegt",
+"Cadena soltada"
+],
+"Zincir için önce makineden in (Enter)": [
+"Get out of the machine first for the chain (Enter)",
+"Für die Kette erst aussteigen (Enter)",
+"Para la cadena, bájate primero (Intro)"
+],
+"Zincir yetmiyor (en fazla 12 m)": [
+"Chain too short (12 m max)",
+"Kette zu kurz (max. 12 m)",
+"Cadena demasiado corta (máx. 12 m)"
+],
+"Zincir çözüldü": [
+"Chain released",
+"Kette gelöst",
+"Cadena suelta"
+],
+"Zıpla": [
+"Jump",
+"Springen",
+"Saltar"
+],
+"asfalt/beton kırma": [
+"break asphalt/concrete",
+"Asphalt/Beton brechen",
+"romper asfalto/hormigón"
+],
+"açık": [
+"on",
+"an",
+"activado"
+],
+"aşağıda": [
+"down",
+"unten",
+"abajo"
+],
+"bataklık": [
+"swamp",
+"Sumpf",
+"pantano"
+],
+"bina molozu": [
+"building rubble",
+"Bauschutt",
+"escombros"
+],
+"boş": [
+"empty",
+"leer",
+"vacío"
+],
+"bunkere dök": [
+"dump into hopper",
+"in den Bunker kippen",
+"verter en la tolva"
+],
+"cevher alım noktası: %45 değer": [
+"ore receiving point: 45% value",
+"Erzannahme: 45 % Wert",
+"punto de recepción: 45% del valor"
+],
+"düşüyor": [
+"falling",
+"fällt",
+"cayendo"
+],
+"gevşek ": [
+"loose ",
+"lose ",
+"suelto "
+],
+"gevşek toprak": [
+"loose soil",
+"lose Erde",
+"tierra suelta"
+],
+"gevşek çakıl": [
+"loose gravel",
+"loser Kies",
+"grava suelta"
+],
+"geçersiz dosya": [
+"invalid file",
+"ungültige Datei",
+"archivo no válido"
+],
+"harita dışı": [
+"off map",
+"außerhalb der Karte",
+"fuera del mapa"
+],
+"hazır": [
+"ready",
+"bereit",
+"listo"
+],
+"kalkık": [
+"raised",
+"angehoben",
+"levantado"
+],
+"kapalı": [
+"off",
+"aus",
+"desactivado"
+],
+"kazı": [
+"dig",
+"Aushub",
+"excavación"
+],
+"kil (sağlam)": [
+"clay (firm)",
+"Ton (fest)",
+"arcilla (firme)"
+],
+"kök çukuru/sondaj": [
+"root pit/drill hole",
+"Wurzelgrube/Bohrloch",
+"hoyo de raíz/sondeo"
+],
+"kırıcı": [
+"breaker",
+"Hammer",
+"martillo"
+],
+"lowbed güvertesi": [
+"lowboy deck",
+"Tiefladerdeck",
+"plataforma de cama baja"
+],
+"mevcut zemin": [
+"existing ground",
+"bestehender Boden",
+"terreno existente"
+],
+"patlayıcı": [
+"explosive",
+"Sprengstoff",
+"explosivo"
+],
+"sağlam ": [
+"solid ",
+"fest ",
+"firme "
+],
+"serbest mod": [
+"sandbox",
+"freies Spiel",
+"modo libre"
+],
+"taze asfalt": [
+"fresh asphalt",
+"frischer Asphalt",
+"asfalto fresco"
+],
+"tesis girişi": [
+"plant entrance",
+"Anlageneingang",
+"entrada de la planta"
+],
+"tomruk dorsesi · ": [
+"log trailer · ",
+"Holzauflieger · ",
+"remolque de troncos · "
+],
+"toplanıyor": [
+"retracting",
+"wird eingezogen",
+"recogiendo"
+],
+"toprak yol": [
+"dirt road",
+"Erdweg",
+"camino de tierra"
+],
+"uzanıyor": [
+"extending",
+"fährt aus",
+"extendiendo"
+],
+"yok (yalnız çekici)": [
+"none (tractor only)",
+"keiner (nur Zugmaschine)",
+"ninguno (solo tractora)"
+],
+"yukarıda": [
+"up",
+"oben",
+"arriba"
+],
+"° · kaydırma ": [
+"° · shift ",
+"° · Verschiebung ",
+"° · desplazamiento "
+],
+"Çakıl": [
+"Gravel",
+"Kies",
+"Grava"
+],
+"Çakıl yıka: 15 g altın": [
+"Wash gravel: 15 g of gold",
+"Kies waschen: 15 g Gold",
+"Lava grava: 15 g de oro"
+],
+"Çalışma": [
+"Work",
+"Arbeit",
+"Trabajo"
+],
+"Çalışma devri": [
+"Working rpm",
+"Arbeitsdrehzahl",
+"Régimen de trabajo"
+],
+"Çalışma devri · 2 x 1450 kW": [
+"Working rpm · 2 x 1450 kW",
+"Arbeitsdrehzahl · 2 x 1450 kW",
+"Régimen de trabajo · 2 x 1450 kW"
+],
+"Çekici + rampalı alçak römork: makineleri taşır": [
+"Tractor + low trailer with ramps: carries machines",
+"Zugmaschine + Tieflader mit Rampen: transportiert Maschinen",
+"Tractora + cama baja con rampas: transporta máquinas"
+],
+"Çimento ile topaklar, liç için hazırlar.": [
+"Agglomerates with cement, prepares for leaching.",
+"Agglomeriert mit Zement, bereitet die Laugung vor.",
+"Aglomera con cemento y lo prepara para lixiviar."
+],
+"Çok sert": [
+"Very hard",
+"Sehr hart",
+"Muy duro"
+],
+"Çok yumuşak": [
+"Very soft",
+"Sehr weich",
+"Muy blando"
+],
+"Çözeltideki altını külçeye çevirir.": [
+"Turns the gold in solution into bars.",
+"Macht aus dem gelösten Gold Barren.",
+"Convierte el oro en solución en lingotes."
+],
+"Ön yükleyici": [
+"Wheel loader",
+"Radlader",
+"Cargadora"
+],
+"Ön yükleyici: kovayı yere indir, yığına sür (dolar), ↑ ile kaldır, kamyonun yanında ← ile boşalt. Kovayı bastırınca ön taraf kalkar": [
+"Wheel loader: lower the bucket to the ground, drive into the pile (it fills), lift with ↑, dump with ← next to the truck. Pressing the bucket down lifts the front",
+"Radlader: Schaufel absenken, in den Haufen fahren (füllt sich), mit ↑ heben, neben dem Lkw mit ← auskippen. Schaufel nach unten drücken hebt die Front",
+"Cargadora: baja el cazo al suelo, entra en la pila (se llena), sube con ↑ y descarga con ← junto al camión. Presionar el cazo levanta el frente"
+],
+"Önce ilk ekskavatörü de sahaya çıkar": [
+"Deploy the first excavator to the site first",
+"Zuerst den ersten Bagger auf die Baustelle bringen",
+"Saca primero la primera excavadora a la obra"
+],
+"Önce sondaj makinesiyle (7) patlatma deliği del: R direği kaldır, T ile \"Patlatma deliği\", Space ile del": [
+"First drill a blast hole with the drill rig (7): R raises the mast, T for \"Blast hole\", drill with Space",
+"Bohre zuerst mit dem Bohrgerät (7) ein Sprengloch: R Mast aufrichten, T für „Sprengloch“, mit Leertaste bohren",
+"Primero perfora un barreno con la perforadora (7): R sube el mástil, T para \"Barreno\", perfora con Espacio"
+],
+"Üstten kamera": [
+"Top camera",
+"Draufsicht-Kamera",
+"Cámara cenital"
+],
+"çakıl yol": [
+"gravel road",
+"Schotterweg",
+"camino de grava"
+],
+"çamur": [
+"mud",
+"Schlamm",
+"barro"
+],
+"çamurlu yol": [
+"muddy road",
+"schlammiger Weg",
+"camino embarrado"
+],
+"İNDİ: asfaltlıyor": [
+"DOWN: paving",
+"UNTEN: asphaltiert",
+"ABAJO: asfaltando"
+],
+"İTME KUVVETİ ": [
+"PUSH FORCE ",
+"SCHUBKRAFT ",
+"FUERZA DE EMPUJE "
+],
+"İkincil (konik) kırıcı": [
+"Secondary (cone) crusher",
+"Nachbrecher (Kegelbrecher)",
+"Trituradora secundaria (de cono)"
+],
+"İkincil kırıcıdan aglomeratöre.": [
+"From the secondary crusher to the agglomerator.",
+"Vom Nachbrecher zum Agglomerator.",
+"De la trituradora secundaria al aglomerador."
+],
+"İlk 2 gram altın": [
+"First 2 grams of gold",
+"Die ersten 2 Gramm Gold",
+"Primeros 2 gramos de oro"
+],
+"İlk patlatma": [
+"First blast",
+"Erste Sprengung",
+"Primera voladura"
+],
+"İtme direnci": [
+"Push resistance",
+"Schubwiderstand",
+"Resistencia al empuje"
+],
+"ıslak asfalt": [
+"wet asphalt",
+"nasser Asphalt",
+"asfalto mojado"
+],
+"ıslak kil (kaygan)": [
+"wet clay (slippery)",
+"nasser Ton (rutschig)",
+"arcilla mojada (resbaladiza)"
+],
+"ıslak kum": [
+"wet sand",
+"nasser Sand",
+"arena mojada"
+],
+"ıslak çayır": [
+"wet grass",
+"nasse Wiese",
+"hierba mojada"
+],
+"ŞANTİYE": [
+"SITE",
+"BAUSTELLE",
+"OBRA"
+],
+"Şarj aracı al. Cevherin üstüne patlatma delikleri del (T: Patlatma deliği), şarj aracıyla Space ile doldur, makineleri uzaklaştır, X ile patlat.": [
+"Buy an explosives charger. Drill blast holes over the ore (T: Blast hole), fill them with Space using the charger, move the machines away and blast with X.",
+"Kaufe ein Sprengstoff-Ladefahrzeug. Bohre Sprenglöcher über dem Erz (T: Sprengloch), befülle sie mit dem Ladefahrzeug per Leertaste, bringe die Maschinen weg und sprenge mit X.",
+"Compra un cargador de explosivos. Perfora barrenos sobre el mineral (T: Barreno), cárgalos con Espacio usando el cargador, aleja las máquinas y vuela con X."
+],
+"Şarj aracı: patlatma deliğinin yanında dur, Space basılı tut. X ile ateşle": [
+"Charger: stop next to a blast hole and hold Space. Fire with X",
+"Ladefahrzeug: neben einem Sprengloch halten und Leertaste halten. Mit X zünden",
+"Cargador: detente junto a un barreno y mantén Espacio. Detona con X"
+],
+"↑↓ kol · ←→ (Q/E) kova devir · yığına sür, kovayı kaldır, kamyona boşalt": [
+"↑↓ arms · ←→ (Q/E) bucket tip · drive into the pile, lift the bucket, dump into the truck",
+"↑↓ Hubarm · ←→ (Q/E) Schaufel kippen · in den Haufen fahren, Schaufel heben, in den Lkw kippen",
+"↑↓ brazos · ←→ (Q/E) volcar cazo · entra en la pila, sube el cazo y descarga en el camión"
+],
+"↓ rampayı indir · makineyle rampadan güverteye çık · lowbed'e bin, ↑ rampayı kaldır, götür": [
+"↓ lower ramp · drive up the ramp onto the deck · get into the lowboy, ↑ raise ramp, haul",
+"↓ Rampe senken · über die Rampe aufs Deck fahren · in den Tieflader steigen, ↑ Rampe heben, losfahren",
+"↓ baja la rampa · sube la máquina por la rampa · sube a la cama baja, ↑ sube la rampa y llévala"
+],
+"■ Motoru durdur": [
+"■ Stop engine",
+"■ Motor stoppen",
+"■ Parar motor"
+],
+"▶ Devam et: ": [
+"▶ Continue: ",
+"▶ Weiterspielen: ",
+"▶ Continuar: "
+],
+"▶ Motoru çalıştır": [
+"▶ Start engine",
+"▶ Motor starten",
+"▶ Arrancar motor"
+],
+"☀️ Gündüz": [
+"☀️ Day",
+"☀️ Tag",
+"☀️ Día"
+],
+"☀️ Gündüz (N)": [
+"☀️ Day (N)",
+"☀️ Tag (N)",
+"☀️ Día (N)"
+],
+"☀️ Yağmuru durdur": [
+"☀️ Stop rain",
+"☀️ Regen beenden",
+"☀️ Parar lluvia"
+],
+"☀️ Yağmuru durdur (Y)": [
+"☀️ Stop rain (Y)",
+"☀️ Regen beenden (Y)",
+"☀️ Parar lluvia (Y)"
+],
+"⚙ Araç ▾": [
+"⚙ Vehicle ▾",
+"⚙ Fahrzeug ▾",
+"⚙ Vehículo ▾"
+],
+"⛏ Kazı zorluğu: ": [
+"⛏ Digging difficulty: ",
+"⛏ Grabschwierigkeit: ",
+"⛏ Dificultad de excavación: "
+],
+"🌧 Yağmur": [
+"🌧 Rain",
+"🌧 Regen",
+"🌧 Lluvia"
+],
+"🏗 Serbest mod": [
+"🏗 Sandbox",
+"🏗 Freies Spiel",
+"🏗 Modo libre"
+],
+"🏠 Ana menü (mod seç)": [
+"🏠 Main menu (choose mode)",
+"🏠 Hauptmenü (Modus wählen)",
+"🏠 Menú principal (elegir modo)"
+],
+"💼 İş ▾": [
+"💼 Work ▾",
+"💼 Arbeit ▾",
+"💼 Trabajo ▾"
+],
+"📍 Kazık": [
+"📍 Stake",
+"📍 Pflock",
+"📍 Estaca"
+],
+"📐 Teknik çizim: AÇIK (F7)": [
+"📐 Blueprint: ON (F7)",
+"📐 Blaupause: AN (F7)",
+"📐 Plano técnico: ACTIVADO (F7)"
+],
+"🚜 Makineye bin (Enter)": [
+"🚜 Get in (Enter)",
+"🚜 Einsteigen (Enter)",
+"🚜 Subir (Intro)"
+],
+"🚨 Tepe lambası: ": [
+"🚨 Beacon: ",
+"🚨 Rundumleuchte: ",
+"🚨 Baliza: "
+],
+"🥘 Tava çalkala (P)": [
+"🥘 Pan (P)",
+"🥘 Goldwaschen (P)",
+"🥘 Batea (P)"
+],
+"Vur": [
+"Strike",
+"Schlagen",
+"Golpear"
+],
+"Harvester": [
+"Harvester",
+"Harvester",
+"Cosechadora"
+],
+"Lowbed": [
+"Lowboy",
+"Tieflader",
+"Cama baja"
+],
+"Delik": [
+"Hole",
+"Loch",
+"Barreno"
+],
+"Tabla": [
+"Screed",
+"Bohle",
+"Regla"
+],
+"Zemin": [
+"Ground",
+"Boden",
+"Suelo"
+],
+"Del": [
+"Drill",
+"Bohren",
+"Perforar"
+],
+"Doldur": [
+"Charge",
+"Laden",
+"Cargar"
+],
+"Kes": [
+"Cut",
+"Fällen",
+"Cortar"
+],
+"Kolay": [
+"Easy",
+"Leicht",
+"Fácil"
+],
+"Sert": [
+"Hard",
+"Schwer",
+"Difícil"
+],
+"Toprak": [
+"Soil",
+"Erde",
+"Tierra"
+],
+"Kil": [
+"Clay",
+"Ton",
+"Arcilla"
+],
+"Kum": [
+"Sand",
+"Sand",
+"Arena"
+],
+"Cevher": [
+"Ore",
+"Erz",
+"Mineral"
+],
+"Dorse": [
+"Trailer",
+"Auflieger",
+"Remolque"
+],
+"Dosyadan": [
+"From file",
+"Aus Datei",
+"Desde archivo"
+],
+"Dozer": [
+"Dozer",
+"Planierraupe",
+"Topadora"
+],
+"Shovel 540 t": [
+"Face shovel 540 t",
+"Hochlöffelbagger 540 t",
+"Pala frontal 540 t"
+],
+"Greyder": [
+"Grader",
+"Grader",
+"Motoniveladora"
+],
+"Kasa": [
+"Body",
+"Mulde",
+"Caja"
+],
+"Bom · kova": [
+"Boom · bucket",
+"Ausleger · Löffel",
+"Pluma · cazo"
+],
+"Gaz · direksiyon": [
+"Throttle · steering",
+"Gas · Lenkung",
+"Acelerador · dirección"
+],
+"Ripper ▼": [
+"Ripper ▼",
+"Aufreißer ▼",
+"Ripper ▼"
+],
+"Ripper ▲": [
+"Ripper ▲",
+"Aufreißer ▲",
+"Ripper ▲"
+],
+"Gaz / fren · direksiyon": [
+"Throttle / brake · steering",
+"Gas / Bremse · Lenkung",
+"Acelerador / freno · dirección"
+],
+"Damper ▲▼": [
+"Body ▲▼",
+"Mulde ▲▼",
+"Caja ▲▼"
+],
+"KANTAR": [
+"SCALE",
+"WAAGE",
+"BÁSCULA"
+],
+" gerekiyor": [
+" needed",
+" nötig",
+" necesario"
+],
+" · CEVHER!": [
+" · ORE!",
+" · ERZ!",
+" · ¡MINERAL!"
+],
+"Tavada ": [
+"In the pan: ",
+"In der Pfanne: ",
+"En la batea: "
+],
+"540 t, 29 m³ kova": [
+"540 t, 29 m³ bucket",
+"540 t, 29 m³ Löffel",
+"540 t, cazo de 29 m³"
+],
+"/g</p><h3>Makineler</h3>": [
+"/g</p><h3>Machines</h3>",
+"/g</p><h3>Maschinen</h3>",
+"/g</p><h3>Máquinas</h3>"
+],
+"<h3>Tesis</h3>": [
+"<h3>Plant</h3>",
+"<h3>Anlage</h3>",
+"<h3>Planta</h3>"
+],
+" kuruldu": [
+" built",
+" gebaut",
+" construida"
+],
+" dolu) · ": [
+" charged) · ",
+" geladen) · ",
+" cargados) · "
+],
+"<h2>Tesis</h2>": [
+"<h2>Plant</h2>",
+"<h2>Anlage</h2>",
+"<h2>Planta</h2>"
+],
+"<br><small>bunkerde ": [
+"<br><small>in hopper ",
+"<br><small>im Bunker ",
+"<br><small>en tolva "
+],
+"bekleyen ": [
+"waiting ",
+"wartend ",
+"en espera "
+],
+" · toplam ": [
+" · total ",
+" · gesamt ",
+" · total "
+],
+"<br><small>bantta ": [
+"<br><small>on belt ",
+"<br><small>auf dem Band ",
+"<br><small>en cinta "
+],
+" · asfalt ": [
+" · asphalt ",
+" · Asphalt ",
+" · asfalto "
+],
+" m² · patlatma ": [
+" m² · blasting ",
+" m² · Sprengung ",
+" m² · voladura "
+],
+"💥 PATLAT (": [
+"💥 BLAST (",
+"💥 SPRENGEN (",
+"💥 VOLAR ("
+],
+"💥 Patlat (": [
+"💥 Blast (",
+"💥 Sprengen (",
+"💥 Volar ("
+],
+" dolu)": [
+" charged)",
+" geladen)",
+" cargados)"
+],
+"💥 Patlatma": [
+"💥 Blasting",
+"💥 Sprengen",
+"💥 Voladura"
+],
+"arama 30 m": [
+"exploration 30 m",
+"Erkundung 30 m",
+"exploración 30 m"
+],
+"patlatma 6 m": [
+"blast 6 m",
+"Spreng 6 m",
+"voladura 6 m"
+],
+" dolu · ": [
+" charged · ",
+" geladen · ",
+" cargados · "
+],
+" m² · zemin: ": [
+" m² · ground: ",
+" m² · Boden: ",
+" m² · suelo: "
+],
+" · rampa ": [
+" · ramp ",
+" · Rampe ",
+" · rampa "
+],
+"Direk ↕": [
+"Mast ↕",
+"Mast ↕",
+"Mástil ↕"
+],
+"Kol ↕ · kova ↔": [
+"Arms ↕ · bucket ↔",
+"Hubarm ↕ · Schaufel ↔",
+"Brazos ↕ · cazo ↔"
+],
+"Rampa ↕": [
+"Ramp ↕",
+"Rampe ↕",
+"Rampa ↕"
+],
+"▲ Kot": [
+"▲ Level",
+"▲ Höhe",
+"▲ Cota"
+],
+"▼ Kot": [
+"▼ Level",
+"▼ Höhe",
+"▼ Cota"
+],
+"⛓ Zincir": [
+"⛓ Chain",
+"⛓ Kette",
+"⛓ Cadena"
+],
+": farlar ": [
+": lights ",
+": Licht ",
+": luces "
+],
+"💡 Farlar: ": [
+"💡 Lights: ",
+"💡 Licht: ",
+"💡 Luces: "
+],
+"🌙 Gece": [
+"🌙 Night",
+"🌙 Nacht",
+"🌙 Noche"
+],
+"🚜 Makine ▾": [
+"🚜 Machine ▾",
+"🚜 Maschine ▾",
+"🚜 Máquina ▾"
+],
+"☰ Ayarlar ▾": [
+"☰ Settings ▾",
+"☰ Einstellungen ▾",
+"☰ Ajustes ▾"
+],
+"Kare ": [
+"Frame ",
+"Frame ",
+"Fotograma "
+],
+" fps) · fizik ": [
+" fps) · physics ",
+" fps) · Physik ",
+" fps) · física "
+],
+" kN · derinlik ": [
+" kN · depth ",
+" kN · Tiefe ",
+" kN · profundidad "
+],
+"Kova: ": [
+"Bucket: ",
+"Löffel: ",
+"Cazo: "
+],
+"Denge: ": [
+"Stability: ",
+"Stabilität: ",
+"Estabilidad: "
+],
+" kPa · batma ": [
+" kPa · sinkage ",
+" kPa · Einsinken ",
+" kPa · hundimiento "
+],
+" kPa · nem ": [
+" kPa · moisture ",
+" kPa · Feuchte ",
+" kPa · humedad "
+],
+" bin t · fark ": [
+" thousand t · diff ",
+" Tsd. t · Differenz ",
+" mil t · diferencia "
+],
+" tomruk": [
+" logs",
+" Stämme",
+" troncos"
+],
+" · kova ~": [
+" · bucket ~",
+" · Löffel ~",
+" · cazo ~"
+],
+" kaydedildi": [
+" saved",
+" gespeichert",
+" guardada"
+],
+"⛏ Kariyer · ": [
+"⛏ Career · ",
+"⛏ Karriere · ",
+"⛏ Carrera · "
+],
+"\">📤 Dosyaya</button><button data-sv=\"del\" data-s=\"": [
+"\">📤 To file</button><button data-sv=\"del\" data-s=\"",
+"\">📤 In Datei</button><button data-sv=\"del\" data-s=\"",
+"\">📤 A archivo</button><button data-sv=\"del\" data-s=\""
+],
+"Motor: durdur (M)": [
+"Engine: stop (M)",
+"Motor: stoppen (M)",
+"Motor: parar (M)"
+],
+"Zemin: ": [
+"Ground: ",
+"Boden: ",
+"Suelo: "
+],
+" · kasa ": [
+" · body ",
+" · Mulde ",
+" · caja "
+],
+" m · ripper ": [
+" m · ripper ",
+" m · Aufreißer ",
+" m · ripper "
+],
+" tomruk · ": [
+" logs · ",
+" Stämme · ",
+" troncos · "
+],
+" sefer": [
+" trips",
+" Fahrten",
+" viajes"
+],
+"Ses: ": [
+"Sound: ",
+"Ton: ",
+"Sonido: "
+],
+"<span class=\"own\">Sahada</span>": [
+"<span class=\"own\">On site</span>",
+"<span class=\"own\">Vor Ort</span>",
+"<span class=\"own\">En obra</span>"
+],
+"<span class=\"own\">Kuruldu</span>": [
+"<span class=\"own\">Built</span>",
+"<span class=\"own\">Gebaut</span>",
+"<span class=\"own\">Construida</span>"
+],
+"\">💾 Kaydet</button>": [
+"\">💾 Save</button>",
+"\">💾 Speichern</button>",
+"\">💾 Guardar</button>"
+],
+"kariyer": [
+"career",
+"Karriere",
+"carrera"
+]
+}

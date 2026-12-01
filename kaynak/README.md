@@ -5,7 +5,7 @@ index.html tek dosya; bu klasör onu üreten yamaları içerir.
 ## Derleme
 ```
 cp kaynak/v015b.html index.html
-for f in p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36; do python3 kaynak/parts/$f.py; done
+for f in p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36 p37 p38; do python3 kaynak/parts/$f.py; done; node kaynak/parts/i18n.js index.html kaynak/parts/i18n.json  # dil katmanı (acorn gerekir; ACORN_DIR)
 ```
 Yamalar `/home/claude/ekskavator/index.html` ve `/home/claude/ekskavator/parts/` yollarını kullanır; başka yerde derlerken yolları düzelt.
 Her yama `rep(a,b,cnt)` ile tam metin değiştirir ve eşleşme sayısını doğrular.
@@ -27,3 +27,8 @@ Sözdizimi: en uzun `<script>` bloğunu çıkar, `node --check` ile denetle.
 - `.github/workflows/ios.yml`: GitHub'ın Mac makinesinde derler. Elle çalıştırıp "upload" işaretlenirse App Store Connect'e yükler (TestFlight).
   Gerekli gizli değişkenler (Settings → Secrets → Actions): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (.p8 dosyasının içeriği), `APPLE_TEAM_ID`.
 - `privacy.html`: gizlilik politikası (App Store'da istenen adres).
+
+## Dil (v0.34)
+- `kaynak/parts/i18n.json`: Türkçe metin → [İngilizce, Almanca, İspanyolca]. Derlemenin son adımı `i18n.js` JS metin sabitlerini `__L18(n)` çağrısına çevirir, HTML metinleri açılışta çevrilir. Dil: ana menüde / Ayarlar'da; `localStorage ism_lang`, yoksa cihaz dili, yoksa İngilizce.
+- Yeni arayüz metni eklenince `i18n.js`'nin yazdığı aday listesine bak, sözlüğe ekle.
+- Sesler `snd/` (ekskavatör ve dozer motoru döngü, patlatma). Bayram'ın yüklediği kayıtlar.
