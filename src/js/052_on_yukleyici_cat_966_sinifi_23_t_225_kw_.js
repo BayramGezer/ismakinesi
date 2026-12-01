@@ -41,7 +41,7 @@ function wlPen(v){let m=1e9;for(const p of WLF){_p1.copy(p).applyMatrix4(v.g.use
   for(const p of WLE){_p1.copy(p).applyMatrix4(v.g.userData.wl.bk.matrixWorld);const k=T.near(_p1.x,_p1.z);if(k>=0&&itop(k)>-1e8)m=Math.min(m,_p1.y-itop(k)+0.1)}return m}
 function wlTool(v,u,dt){const w=v.g.userData.wl,rf=Math.max(0.35,v.rpm/v.maxR),la0=v.la,bt0=v.bt,on=v.eng===2;
   if(!v.pe){v.pe=WLE.map(()=>new V3());v.peOK=false}
-  v.la=Math.max(-0.62,Math.min(0.92,v.la+(on?u.ax:0)*0.36*dt*rf));v.bt=Math.max(-0.9,Math.min(0.8,v.bt+(on?u.tl:0)*0.95*dt*rf));
+  v.la=Math.max(-0.62,Math.min(0.68,v.la+(on?u.ax:0)*0.36*dt*rf));v.bt=Math.max(-0.9,Math.min(0.8,v.bt+(on?u.tl:0)*0.95*dt*rf));
   
   vPose(v);wlPose(v);let pen=wlPen(v);
   // kova zemine bastırıyorsa önce makinenin ön tarafı kalkar (arka aks etrafında), kalkamazsa hareket durur
@@ -65,7 +65,7 @@ function wlTool(v,u,dt){const w=v.g.userData.wl,rf=Math.max(0.35,v.rpm/v.maxR),l
   // boşaltma: kova öne yatınca yük kenardan akar (topaklar kamyon kasasına ya da yere düşer)
   const tip=-v.bt;if(v.load>0.01&&tip>0.15){const out=Math.min(v.load,(tip-0.1)*2.4*dt*(0.4+v.load/WL_CAP));v.load-=out;v.acc=(v.acc||0)+out;
     while(v.acc>=0.11){v.acc-=0.11;const q=(Math.random()*WLE.length)|0;_p1.copy(WLE[q]).applyMatrix4(w.bk.matrixWorld);_p1.y-=0.15;const r=rVol(0.11);
-      if(addChunk(_p1.x+fx*0.25,_p1.y,_p1.z+fz*0.25,v.mf,fx*0.6+Math.cos(v.yaw)*v.v,-0.4,fz*0.6-Math.sin(v.yaw)*v.v,r,0)<0){const c=bedLocalAny(_p1.x,_p1.y-1,_p1.z);if(c){useTruck(c);Bed.deposit(_bx,_bz,0.11,v.mf)}else T.deposit(_p1.x,_p1.z,0.11,v.mf)}}
+      if(addChunk(_p1.x+fx*0.25,_p1.y,_p1.z+fz*0.25,v.mf,fx*1.3+Math.cos(v.yaw)*v.v,-0.2,fz*1.3-Math.sin(v.yaw)*v.v,r,0)<0){const c=bedLocalAny(_p1.x,_p1.y-1,_p1.z);if(c){useTruck(c);Bed.deposit(_bx,_bz,0.11,v.mf)}else T.deposit(_p1.x,_p1.z,0.11,v.mf)}}
     if(Math.random()<0.3)dust(_p1.x,_p1.y-0.5,_p1.z,0.5)}
   wlDraw(v)}
 

@@ -65,3 +65,14 @@ function wlCapture(v,dt,bt0,bud){const w=v.g.userData.wl,M_=w.bk.matrixWorld,roo
   const gain=v.load-L0;if(gain>0&&dt>0){const rate=gain/dt,R0=0.8;v.fres+=Math.min(rate,R0)*60e3;if(rate>R0&&v.v>0.15)v.v=Math.max(0.15,v.v-v.v*Math.min(0.9,dt*5*(rate/R0-1)))}wlHeapDraw(v)}}
 {const _wd=wlDraw;wlDraw=function(v){const w=v.g.userData.wl;if(!v.wlNew)wlBucketBuild(v);const L=v.load;v.load=0;_wd.call(this,v);v.load=L;wlHeapDraw(v)}}
 setTimeout(()=>{try{if(VEH.wl&&!VEH.wl.wlNew){wlBucketBuild(VEH.wl);wlPose(VEH.wl);wlDraw(VEH.wl)}}catch(e){console.error(e)}},0);
+// v0.47: yükleyicinin çarpışma noktaları gerçek gövdeye göre: gövde ön lastiklere kadar (eski kontrol ön lastiğin 1.4 m önünü de gövde sayıyordu,
+// yükleyici kamyona yanaşamıyor, kova kasanın üstüne erişemiyordu). Kova ayrıca kontrol edilir: kamyonun kasa kenarından (kasa yüksekliği + 0.9 m)
+// alçaktaysa kamyona, 2.5 m'den alçaktaysa diğer makinelere çarpar; yüksekteyken kasanın üstüne uzanabilir.
+function wlBucketH(v){const w=v.g.userData.wl;_p1.set(0.35,-0.52,0).applyMatrix4(w.bk.matrixWorld);return _p1.y-T.sample(_p1.x,_p1.z)}
+function wlObs(px,pz,r,v,trucks,others){if(others){if(ACT.ex&&Math.hypot(px-ex.x,pz-ex.z)<2.5*EXSC+r||(ACT.ex2&&EXP&&Math.hypot(px-EXP.x,pz-EXP.z)<2.5*EXP.s+r)||(ACT.ex3&&EXP3&&Math.hypot(px-EXP3.x,pz-EXP3.z)<2.5*EXP3.s+r))return true;
+    if(ACT.dz&&Math.hypot(px-DZ.x,pz-DZ.z)<3.0+r)return true;if(shBlock(px,pz,r)||gdBlock0(px,pz,r)||vehBlock(px,pz,r,v))return true}
+  for(const c of trucks)if(trkBlockC(c,px,pz,r))return true;return false}
+{const _vh=vehHit;vehHit=function(v,nx,nz,ny){if(v.id!=='wl')return _vh.apply(this,arguments);const c=Math.cos(ny),s=Math.sin(ny);
+  for(const a of[-3.5,-2.1,-0.7,0.7]){if(wlObs(nx+c*a,nz-s*a,v.W,v,TACT,true))return true}
+  for(const b of[-0.75,0.75]){const a=1.95;if(wlObs(nx+c*a+s*b,nz-s*a+c*b,0.68,v,TACT,true))return true}   // ön lastikler (ön yüz ~2.6 m)
+  const hb=wlBucketH(v),low=TACT.filter(t=>hb<t.cfg.bh+0.9);for(const a of[3.7,4.6]){const px=nx+c*a,pz=nz-s*a;if(wlObs(px,pz,1.45,v,low,hb<2.5))return true}return false}}

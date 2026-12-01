@@ -188,7 +188,7 @@ body.mobile .fe{grid-template-columns:218px 1fr}body.mobile .fe-logo img{width:3
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
-<div class="top"><h1>Heavy Ground</h1><span class="tag">prototip v0.46</span></div>
+<div class="top"><h1>Heavy Ground</h1><span class="tag">prototip v0.47</span></div>
 <aside class="panel gauges">
   <div class="g"><label><span id="lB">Kova</span> <b id="tB">0.00 m³</b></label><div class="bar"><i id="gB"></i></div></div>
   <div class="g"><label>Kamyon <b id="tT">0.0 m³ · 0.0 t</b></label><div class="bar"><i id="gT" class="grn"></i></div></div>
@@ -2700,7 +2700,7 @@ function wlPen(v){let m=1e9;for(const p of WLF){_p1.copy(p).applyMatrix4(v.g.use
   for(const p of WLE){_p1.copy(p).applyMatrix4(v.g.userData.wl.bk.matrixWorld);const k=T.near(_p1.x,_p1.z);if(k>=0&&itop(k)>-1e8)m=Math.min(m,_p1.y-itop(k)+0.1)}return m}
 function wlTool(v,u,dt){const w=v.g.userData.wl,rf=Math.max(0.35,v.rpm/v.maxR),la0=v.la,bt0=v.bt,on=v.eng===2;
   if(!v.pe){v.pe=WLE.map(()=>new V3());v.peOK=false}
-  v.la=Math.max(-0.62,Math.min(0.92,v.la+(on?u.ax:0)*0.36*dt*rf));v.bt=Math.max(-0.9,Math.min(0.8,v.bt+(on?u.tl:0)*0.95*dt*rf));
+  v.la=Math.max(-0.62,Math.min(0.68,v.la+(on?u.ax:0)*0.36*dt*rf));v.bt=Math.max(-0.9,Math.min(0.8,v.bt+(on?u.tl:0)*0.95*dt*rf));
   
   vPose(v);wlPose(v);let pen=wlPen(v);
   // kova zemine bastırıyorsa önce makinenin ön tarafı kalkar (arka aks etrafında), kalkamazsa hareket durur
@@ -2724,7 +2724,7 @@ function wlTool(v,u,dt){const w=v.g.userData.wl,rf=Math.max(0.35,v.rpm/v.maxR),l
   // boşaltma: kova öne yatınca yük kenardan akar (topaklar kamyon kasasına ya da yere düşer)
   const tip=-v.bt;if(v.load>0.01&&tip>0.15){const out=Math.min(v.load,(tip-0.1)*2.4*dt*(0.4+v.load/WL_CAP));v.load-=out;v.acc=(v.acc||0)+out;
     while(v.acc>=0.11){v.acc-=0.11;const q=(Math.random()*WLE.length)|0;_p1.copy(WLE[q]).applyMatrix4(w.bk.matrixWorld);_p1.y-=0.15;const r=rVol(0.11);
-      if(addChunk(_p1.x+fx*0.25,_p1.y,_p1.z+fz*0.25,v.mf,fx*0.6+Math.cos(v.yaw)*v.v,-0.4,fz*0.6-Math.sin(v.yaw)*v.v,r,0)<0){const c=bedLocalAny(_p1.x,_p1.y-1,_p1.z);if(c){useTruck(c);Bed.deposit(_bx,_bz,0.11,v.mf)}else T.deposit(_p1.x,_p1.z,0.11,v.mf)}}
+      if(addChunk(_p1.x+fx*0.25,_p1.y,_p1.z+fz*0.25,v.mf,fx*1.3+Math.cos(v.yaw)*v.v,-0.2,fz*1.3-Math.sin(v.yaw)*v.v,r,0)<0){const c=bedLocalAny(_p1.x,_p1.y-1,_p1.z);if(c){useTruck(c);Bed.deposit(_bx,_bz,0.11,v.mf)}else T.deposit(_p1.x,_p1.z,0.11,v.mf)}}
     if(Math.random()<0.3)dust(_p1.x,_p1.y-0.5,_p1.z,0.5)}
   wlDraw(v)}
 
@@ -4841,7 +4841,7 @@ const FE=uiEl('div','fe');FE.id='fe';document.body.append(FE);
 const FE_SIDE=uiEl('div','fe-side'),FE_MAIN=uiEl('div','fe-main');FE.append(FE_SIDE,FE_MAIN);
 {const lg=document.querySelector('#help .hglogo');if(lg){const c=lg.cloneNode(true);c.classList.add('fe-logo');FE_SIDE.append(c)}}
 const FE_NAV=uiEl('nav','fe-nav');FE_SIDE.append(FE_NAV);
-const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.46';FE_SIDE.append(FE_VER);
+const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.47';FE_SIDE.append(FE_VER);
 function feNav(){FE_NAV.innerHTML='';const it=[['play',__L18(698),'maps'],['garage',__L18(699),'garage'],['save',__L18(686),'saves'],['gear',__L18(704),'settings'],['pad',__L18(42),'controls']];
   if(typeof TUT!=='undefined')it.splice(1,0,['cap',__L18(679),'tutorial']);
   for(const[ic,t,s]of it){const b=uiIB(ic,t,()=>feGo(s),'fe-nb'+(UI.scr===s?' on':''));FE_NAV.append(b)}
@@ -5258,6 +5258,17 @@ function wlCapture(v,dt,bt0,bud){const w=v.g.userData.wl,M_=w.bk.matrixWorld,roo
   const gain=v.load-L0;if(gain>0&&dt>0){const rate=gain/dt,R0=0.8;v.fres+=Math.min(rate,R0)*60e3;if(rate>R0&&v.v>0.15)v.v=Math.max(0.15,v.v-v.v*Math.min(0.9,dt*5*(rate/R0-1)))}wlHeapDraw(v)}}
 {const _wd=wlDraw;wlDraw=function(v){const w=v.g.userData.wl;if(!v.wlNew)wlBucketBuild(v);const L=v.load;v.load=0;_wd.call(this,v);v.load=L;wlHeapDraw(v)}}
 setTimeout(()=>{try{if(VEH.wl&&!VEH.wl.wlNew){wlBucketBuild(VEH.wl);wlPose(VEH.wl);wlDraw(VEH.wl)}}catch(e){console.error(e)}},0);
+// v0.47: yükleyicinin çarpışma noktaları gerçek gövdeye göre: gövde ön lastiklere kadar (eski kontrol ön lastiğin 1.4 m önünü de gövde sayıyordu,
+// yükleyici kamyona yanaşamıyor, kova kasanın üstüne erişemiyordu). Kova ayrıca kontrol edilir: kamyonun kasa kenarından (kasa yüksekliği + 0.9 m)
+// alçaktaysa kamyona, 2.5 m'den alçaktaysa diğer makinelere çarpar; yüksekteyken kasanın üstüne uzanabilir.
+function wlBucketH(v){const w=v.g.userData.wl;_p1.set(0.35,-0.52,0).applyMatrix4(w.bk.matrixWorld);return _p1.y-T.sample(_p1.x,_p1.z)}
+function wlObs(px,pz,r,v,trucks,others){if(others){if(ACT.ex&&Math.hypot(px-ex.x,pz-ex.z)<2.5*EXSC+r||(ACT.ex2&&EXP&&Math.hypot(px-EXP.x,pz-EXP.z)<2.5*EXP.s+r)||(ACT.ex3&&EXP3&&Math.hypot(px-EXP3.x,pz-EXP3.z)<2.5*EXP3.s+r))return true;
+    if(ACT.dz&&Math.hypot(px-DZ.x,pz-DZ.z)<3.0+r)return true;if(shBlock(px,pz,r)||gdBlock0(px,pz,r)||vehBlock(px,pz,r,v))return true}
+  for(const c of trucks)if(trkBlockC(c,px,pz,r))return true;return false}
+{const _vh=vehHit;vehHit=function(v,nx,nz,ny){if(v.id!=='wl')return _vh.apply(this,arguments);const c=Math.cos(ny),s=Math.sin(ny);
+  for(const a of[-3.5,-2.1,-0.7,0.7]){if(wlObs(nx+c*a,nz-s*a,v.W,v,TACT,true))return true}
+  for(const b of[-0.75,0.75]){const a=1.95;if(wlObs(nx+c*a+s*b,nz-s*a+c*b,0.68,v,TACT,true))return true}   // ön lastikler (ön yüz ~2.6 m)
+  const hb=wlBucketH(v),low=TACT.filter(t=>hb<t.cfg.bh+0.9);for(const a of[3.7,4.6]){const px=nx+c*a,pz=nz-s*a;if(wlObs(px,pz,1.45,v,low,hb<2.5))return true}return false}}
 }
 </script>
 <button id="bBlastF" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom));z-index:85;background:#c62828;color:#fff;font:800 18px 'Barlow Condensed',sans-serif;padding:10px 22px;border:3px solid #ffd21a;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.45)">💥 PATLAT</button>
