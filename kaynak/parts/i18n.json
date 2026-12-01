@@ -169,11 +169,6 @@
 "💾 Speichern / Laden (F6)",
 "💾 Guardar / Cargar (F6)"
 ],
-"📐 Teknik çizim modu (F7)": [
-"📐 Blueprint mode (F7)",
-"📐 Blaupausen-Modus (F7)",
-"📐 Modo plano técnico (F7)"
-],
 "Araziyi sıfırla": [
 "Reset terrain",
 "Gelände zurücksetzen",
@@ -1453,11 +1448,6 @@
 "Dump",
 "Kippen",
 "Descargar"
-],
-"Bu cihazda teknik çizim modu desteklenmiyor": [
-"Blueprint mode is not supported on this device",
-"Der Blaupausen-Modus wird auf diesem Gerät nicht unterstützt",
-"El modo plano técnico no es compatible con este dispositivo"
 ],
 "Bu delik tamam: makineyi kaydır": [
 "This hole is done: move the machine",
@@ -2809,11 +2799,6 @@
 "📍 Pflock",
 "📍 Estaca"
 ],
-"📐 Teknik çizim: AÇIK (F7)": [
-"📐 Blueprint: ON (F7)",
-"📐 Blaupause: AN (F7)",
-"📐 Plano técnico: ACTIVADO (F7)"
-],
 "🚜 Makineye bin (Enter)": [
 "🚜 Get in (Enter)",
 "🚜 Einsteigen (Enter)",
@@ -3263,5 +3248,20 @@
 "career",
 "Karriere",
 "carrera"
+],
+"📐 Mühendis görünümü (F7)": [
+"📐 Engineer view (F7)",
+"📐 Ingenieursansicht (F7)",
+"📐 Vista de ingeniero (F7)"
+],
+"📐 Mühendis görünümü: AÇIK (F7)": [
+"📐 Engineer view: ON (F7)",
+"📐 Ingenieursansicht: AN (F7)",
+"📐 Vista de ingeniero: ACTIVADA (F7)"
+],
+"Bu cihazda mühendis görünümü desteklenmiyor": [
+"Engineer view is not supported on this device",
+"Die Ingenieursansicht wird auf diesem Gerät nicht unterstützt",
+"La vista de ingeniero no es compatible con este dispositivo"
 ]
 }
