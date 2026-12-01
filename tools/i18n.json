@@ -3968,5 +3968,105 @@
 "fill",
 "auffüllen",
 "rellenar"
+],
+"Baştan": [
+"Restart",
+"Neu beginnen",
+"Desde el principio"
+],
+"Finişer tablasını indir (F), yolun ortasından yavaşça ilerle.": [
+"Lower the paver screed (F) and move slowly down the middle of the road.",
+"Bohle des Fertigers absenken (F) und langsam in Straßenmitte fahren.",
+"Baja la regla de la extendedora (F) y avanza despacio por el centro."
+],
+"Güzergâh temizliği": [
+"Route clearing",
+"Trassenräumung",
+"Desbroce del trazado"
+],
+"Kazıklar yol kotunu gösterir. Tepeyi kes, çukura it. G: otomatik bıçak kazıklara göre çalışır.": [
+"Stakes show the road grade. Cut the high ground, push it into the low spots. G: auto blade follows the stakes.",
+"Pflöcke zeigen die Straßenhöhe. Kuppen abtragen, in Senken schieben. G: Automatikschild folgt den Pflöcken.",
+"Las estacas marcan la cota de la carretera. Corta lo alto y empújalo a lo bajo. G: hoja automática según las estacas."
+],
+"Kesimdeki ağaçları dozerle devir. Bıçağı biraz kaldır, ağaca yavaşça bas.": [
+"Push over the trees in this section with the dozer. Raise the blade a little and press into the tree slowly.",
+"Bäume im Abschnitt mit der Planierraupe umdrücken. Schild etwas anheben, langsam gegen den Baum fahren.",
+"Derriba los árboles del tramo con el bulldozer. Sube un poco la hoja y empuja el árbol despacio."
+],
+"Ortası yüksek, kenarlara %2.5 eğimli yüzey. Bıçağı açılı tut, düşük hızda geçişler yap.": [
+"Crowned surface, 2.5% fall to each edge. Keep the blade angled and make slow passes.",
+"Dachprofil mit 2,5 % Gefälle zu den Rändern. Schar angewinkelt, langsame Durchgänge.",
+"Superficie con bombeo, 2,5 % hacia cada borde. Hoja girada y pasadas lentas."
+],
+"Sarı ışık sütununu izle.": [
+"Follow the yellow light beam.",
+"Folge der gelben Lichtsäule.",
+"Sigue la columna de luz amarilla."
+],
+"Silindirle serilen asfaltın üstünden tüm genişlikte geç.": [
+"Roll over the laid asphalt across the full width.",
+"Den eingebauten Asphalt auf ganzer Breite walzen.",
+"Pasa el rodillo por todo el ancho del asfalto extendido."
+],
+"Sonraki iş": [
+"Next job",
+"Nächster Auftrag",
+"Siguiente trabajo"
+],
+"Tepelerden geçen yeni yolu kesim kesim yap: temizlik, yarma-dolgu, tesviye, asfalt, sıkıştırma.": [
+"Build the new road through the hills section by section: clearing, cut and fill, grading, asphalt, rolling.",
+"Baue die neue Straße durch die Hügel Abschnitt für Abschnitt: Räumen, Abtrag und Auftrag, Planum, Asphalt, Walzen.",
+"Construye la nueva carretera entre colinas tramo a tramo: desbroce, desmonte y terraplén, nivelación, asfalto, compactación."
+],
+"Yol tamamlandı! Tüm kesimler bitti.": [
+"Road complete! Every section is done.",
+"Straße fertig! Alle Abschnitte erledigt.",
+"¡Carretera terminada! Todos los tramos listos."
+],
+"Yol şantiyesi": [
+"Road site",
+"Straßenbaustelle",
+"Obra de carretera"
+],
+"Yol şantiyesi baştan başlasın mı?": [
+"Restart the road site from the beginning?",
+"Straßenbaustelle von vorn beginnen?",
+"¿Empezar la obra de carretera desde el principio?"
+],
+"ağaç kaldı": [
+"trees left",
+"Bäume übrig",
+"árboles restantes"
+],
+"İnce tesviye ve bombe": [
+"Fine grading and crown",
+"Feinplanum und Dachprofil",
+"Nivelación fina y bombeo"
+],
+"Yarma ve dolgu": [
+"Cut and fill",
+"Abtrag und Auftrag",
+"Desmonte y terraplén"
+],
+"Asfalt serimi": [
+"Asphalt laying",
+"Asphalteinbau",
+"Extendido de asfalto"
+],
+"kesim": [
+"section",
+"Abschnitt",
+"tramo"
+],
+"Kesime git": [
+"Go to section",
+"Zum Abschnitt fahren",
+"Ve al tramo"
+],
+"dozer + greyder": [
+"dozer + grader",
+"Raupe + Grader",
+"bulldozer + motoniveladora"
 ]
 }

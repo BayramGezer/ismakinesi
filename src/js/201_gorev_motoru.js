@@ -55,7 +55,8 @@ function visUpd(){const V=JOB.vis;if(!V)return;
   for(const s of V.stakes)if(STAKES.includes(s)){stkLabel(s);stkDraw(s)}}
 
 /* ---- adım ölçümü ---- */
-function stepEval(st){const J=JOB.cur;
+const STEPK={};// ek adım türleri: STEPK[tür]=st=>({p,done,info})
+function stepEval(st){const J=JOB.cur;if(STEPK[st.k])return STEPK[st.k](st);
   if(st.k==='goto'){const o=MOBJ()[MACH];const d=Math.hypot(o.x-st.x,o.z-st.z);return{p:(st.mach&&!st.mach.includes(MACH))?0:Math.max(0,Math.min(1,1-(d-st.r)/Math.max(1,st.d0-st.r))),done:d<=st.r&&(!st.mach||st.mach.includes(MACH)),info:d.toFixed(0)+' m'}}
   if(st.k==='cond'){const ok=!!st.fn();return{p:ok?1:0,done:ok,info:''}}
   if(st.k==='grade'){const Z=st.Z;let ok=0,cut=0,fill=0,err=0;const n=Z.cells.length;
@@ -72,7 +73,7 @@ function jobNext(){const J=JOB.cur;if(!J)return;visClear();J.si++;if(J.si>=J.ste
   if(st.k==='goto'){const o=MOBJ()[MACH];st.d0=Math.max(st.r+1,Math.hypot(o.x-st.x,o.z-st.z));visBeam(st.x,st.z,st.r)}
   if(st.k==='grade'){// doğal zemin zaten hedefteyse iş kalmaz: hedefi biraz aşağı al (kazı + itme işi doğsun)
     const t0=st.tgt,Z=st.Z;let off=0;const fr=o=>{let n=0;for(let q=0;q<Z.cells.length;q++)if(Math.abs(Z.h0[q]-t0(Z.la[q],Z.lb[q])-o)<=st.tol)n++;return n/Math.max(1,Z.cells.length)};
-    while(fr(off)>0.3&&off>-1.2)off-=0.06;if(off)st.tgt=(a,b)=>t0(a,b)+off;visZone(st.Z,st.tgt)}if(st.k==='cut'||st.k==='fill'){visZone(st.Z,null)}
+    while(!st.fix&&fr(off)>0.3&&off>-1.2)off-=0.06;if(off)st.tgt=(a,b)=>t0(a,b)+off;visZone(st.Z,st.tgt)}else if(st.Z){visZone(st.Z,null)}
   if(st.k==='vol')st.v0=st.get();
   if(st.say)toast(st.say);jobUI()}
 function jobAbort(quiet){if(!JOB.cur)return;visClear();JOB.cur=null;if(!quiet)toast(__L18s('İş bırakıldı'));jobUI()}
@@ -139,7 +140,7 @@ function jobDone(J,stars,xp,cash,sec,up){const ov=uiEl('div','uipov');const card
   card.append(uiEl('div','fe-kick',J.tut?__L18s('Ders tamam'):__L18s('İş tamam')),uiEl('h2','',J.title));const s=uiEl('div','jb-stars');for(let i=0;i<3;i++)s.append(uiEl('span',i<stars?'on':'','★'));card.append(s);
   card.append(uiEl('p','','+'+xp+' XP · ₺'+cash.toLocaleString()+' · '+Math.floor(sec/60)+':'+String(Math.round(sec%60)).padStart(2,'0')));
   if(up)card.append(uiEl('p','jb-up',__L18s('Yeni rütbe')+': '+rankName(rankOf(PROF.xp))));
-  const r=uiEl('div','fe-row');if(J.next)r.append(uiBtn(__L18s('Sonraki ders'),()=>{ov.remove();J.next()},'pri'));else r.append(uiBtn(__L18s('Yeni iş'),()=>{ov.remove();jobBoard()},'pri'));r.append(uiBtn(__L18s('Kapat'),()=>ov.remove()));card.append(r);document.body.append(ov)}
+  const r=uiEl('div','fe-row');if(J.next)r.append(uiBtn(J.tut?__L18s('Sonraki ders'):__L18s('Sonraki iş'),()=>{ov.remove();J.next()},'pri'));else r.append(uiBtn(__L18s('Yeni iş'),()=>{ov.remove();jobBoard()},'pri'));r.append(uiBtn(__L18s('Kapat'),()=>ov.remove()));card.append(r);document.body.append(ov)}
 {const _st=start;start=function(){const r=_st.apply(this,arguments);setTimeout(jobUI,50);return r}}
 {const b=document.createElement('button');b.id='bJobs';b.textContent='İş ilanları';b.onclick=()=>{menuClose();jobBoard()};if(MENU.is)MENU.is.m.append(b)}
 addEventListener('keydown',e=>{if(!started||e.repeat)return;if(e.code==='KeyO'){if(document.querySelector('.jbcard'))document.querySelector('.jbcard').parentElement.remove();else jobBoard()}});
