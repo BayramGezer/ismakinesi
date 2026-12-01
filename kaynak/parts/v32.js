@@ -90,9 +90,13 @@ function bpContacts(){const L=[];const M=MACH;
   else if(M==='dz'&&DZ.fpush>8e3){_bpb.setFromObject(bladeG);_bpb.getCenter(_bpv);L.push([_bpv.x,_bpb.min.y+0.05,_bpv.z,'İTME KUVVETİ '+Math.round(DZ.fpush/1000)+' kN',Math.min(1,0.35+DZ.fpush/400e3)])}
   else if(M==='sh'&&SH.fcut>2e4){_bpb.setFromObject(shBk);_bpb.getCenter(_bpv);L.push([_bpv.x,_bpb.min.y+0.1,_bpv.z,'KESME KUVVETİ '+Math.round(SH.fcut/1000)+' kN',Math.min(1,0.35+SH.fcut/SH_FMAX)])}
   return L}
-function bpRender(dt){if(!BP.on||!BP.rt)return false;BP.t+=dt||0.016;
+// kabin görünümü: içeriden bakarken aktif makinenin anahat kabukları (ters yüzlü) görüşü kapatmasın
+const CABV={g:null,list:[]};
+function cabVis(){const g=cam.mode===1&&!WALK.on&&started?(MGRP()[MACH]||null):null;if(g===CABV.g)return;
+  for(const o of CABV.list)o.visible=true;CABV.list=[];CABV.g=g;if(g)g.traverse(o=>{if(o.isOutline&&o.visible){o.visible=false;CABV.list.push(o)}})}
+function bpRender(dt){cabVis();if(!BP.on||!BP.rt)return false;BP.mat.side=CABV.g?THREE.FrontSide:THREE.DoubleSide;BP.t+=dt||0.016;
   // gizlenecekler: gökyüzü, anahat kabukları, sprite'lar, çizgiler, görünmez saydamlar
-  BP.hidT-=dt||0.016;if(BP.hidT<=0){BP.hidT=1;BP.hid=[];scene.traverse(o=>{if(o.isMesh&&o!==sky&&!o.isInstancedMesh){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();o.userData.bpT=o.material===soilMat||g.boundingSphere.radius>100?1:0}if(o===sky||o.isOutline||(o.material===tuftMat)||o.isSprite||o.isPoints||o.isLine||(o.isMesh&&o.material&&o.material.transparent&&o.material.opacity<0.05))BP.hid.push(o)})}
+  BP.hidT-=dt||0.016;if(BP.hidT<=0){BP.hidT=1;BP.hid=[];scene.traverse(o=>{if(o.isMesh&&o!==sky&&!o.isInstancedMesh){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();o.userData.bpT=o.material===soilMat||g.boundingSphere.radius>100?1:0}if(o===sky||o.isOutline||o.material===GLASS||(o.material===tuftMat)||o.isSprite||o.isPoints||o.isLine||(o.isMesh&&o.material&&o.material.transparent&&(o.material.opacity<0.05||(o.material.opacity<0.6&&!o.userData.bpT))))BP.hid.push(o)})}
   const vis=BP.hid.map(o=>o.visible);for(const o of BP.hid)o.visible=false;
   const au=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
   const cc=renderer.getClearColor(new THREE.Color()),ca=renderer.getClearAlpha();

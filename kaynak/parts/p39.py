@@ -36,5 +36,14 @@ rep("box(0.3,0.3,2.4,DARK,g,3.6,0.85,0);cyl(0.07,1.2,DARK,g,2.05,2.4,1.0,null,8)
     "box(6.2,0.18,0.12,DARK,g,-0.1,0.66,0.42);box(6.2,0.18,0.12,DARK,g,-0.1,0.66,-0.42);cyl(0.28,0.9,STEEL,g,1.05,0.95,-1.0,'x',14);box(0.5,0.45,0.6,DARK,g,1.05,0.95,0.95);"
     "{const bm=new THREE.Group();bm.position.set(-3.1,2.1,0.75);g.add(bm);box(0.25,0.25,0.25,DARK,bm,0,0,0);const a=box(2.4,0.16,0.16,M('#d8402c'),bm,-0.9,0.45,0);a.rotation.z=-0.4;cyl(0.03,2.3,M('#111'),bm,-0.95,0.32,0.12,'x',6).rotation.z=-0.4}"
     "for(const s of[-1,1])box(1.2,0.08,0.7,DARK,g,-1.9,1.05,s*1.08);")
+# ---- v0.36b: kova baştan (görsellere göre), ön çene açılır ----
+a=s.index("  // kova: yan plakalar, üst plaka");b=s.index("// v0.35 maden kovası ayrıntıları")
+blk=s[a:b];k=blk.rstrip().rfind("}")  # dış bloğun kapanışı kalsın
+s=s[:a]+"  shBucketBuild();\n}\n"+s[b:]
+a=s.index("// v0.35 maden kovası ayrıntıları");b=s.index("// silindirler (kendi rengiyle)")
+s=s[:a]+open(P+'v35.js').read()+"\n"+s[b:]
+rep("shClam.rotation.z=-0.75*SH.clam","shClam.rotation.z=0.5*SH.clam")
+rep("_sa.set(-0.3,-0.45,s*1.6);shBk.localToWorld(_sa);_sb.set(1.6,-0.35,s*1.6);shClam.localToWorld(_sb);placeCyl(SHCYL.clam[i],_sa,_sb,1.0)",
+    "_sa.set(-0.5,0.75,s*1.7);shBk.localToWorld(_sa);_sb.set(-0.3,0.4,s*1.7);shClam.localToWorld(_sb);placeCyl(SHCYL.clam[i],_sa,_sb,0.45)")
 rep(">prototip v0.35<",">prototip v0.36<")
 open(p,'w').write(s);print('p39 ok')
