@@ -5,7 +5,7 @@ index.html tek dosya; bu klasör onu üreten yamaları içerir.
 ## Derleme
 ```
 cp kaynak/v015b.html index.html
-for f in p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 p40 p41 p42 p43; do python3 kaynak/parts/$f.py; done; node kaynak/parts/i18n.js index.html kaynak/parts/i18n.json  # dil katmanı (acorn gerekir; ACORN_DIR)
+for f in p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 p40 p41 p42 p43 p44; do python3 kaynak/parts/$f.py; done; node kaynak/parts/i18n.js index.html kaynak/parts/i18n.json  # dil katmanı (acorn gerekir; ACORN_DIR)
 ```
 Yamalar `/home/claude/ekskavator/index.html` ve `/home/claude/ekskavator/parts/` yollarını kullanır; başka yerde derlerken yolları düzelt.
 Her yama `rep(a,b,cnt)` ile tam metin değiştirir ve eşleşme sayısını doğrular.

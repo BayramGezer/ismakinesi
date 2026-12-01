@@ -57,4 +57,4 @@ async function fvRestore(){if(FV.busy)return;FV.busy=true;
 if(FV.P){FV.P.status().then(r=>{if(!!(r&&r.pro)!==FV.pro)fvSetPro(!!(r&&r.pro),true)}).catch(()=>{});
   try{FV.P.addListener('change',r=>fvSetPro(!!(r&&r.pro)))}catch(e){}}
 {const st=document.createElement('style');st.textContent='.msel label.fvlk{opacity:.5}.msel label .fvic{width:14px;height:14px;margin-left:5px}.fvlk2{width:14px;height:14px;margin-left:6px;vertical-align:-2px}.fvnote{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;margin:0 0 10px;border-radius:8px;background:rgba(255,196,0,.14);border:1px solid rgba(255,196,0,.45)}.fvul{margin:4px 0 10px 18px;padding:0;list-style:disc;display:block}.fvul li{margin:3px 0}.fvh .fvic{width:22px;height:22px;vertical-align:-3px;margin-right:6px;color:#ffc400}#bFull .fvic,.fvnote .fvic{width:15px;height:15px;margin-right:5px;vertical-align:-2px}.fvbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}';document.head.append(st)}
-setTimeout(fvMenu,0);
+setTimeout(()=>{fvMenu();if(fvLocked()&&!started&&ACT.dz&&MACH!=='dz'){try{setMach('dz')}catch(e){console.error(e)}}},0);

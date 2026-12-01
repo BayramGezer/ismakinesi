@@ -16,7 +16,7 @@ async def main():
             else: await r.abort()
         await pg.route('**/*',route)
         try:
-          await pg.goto('file:///tmp/test_v039.html'+Q);await pg.wait_for_function("window.__dbg",timeout=60000)
+          await pg.goto('file:///tmp/test_v040.html'+Q);await pg.wait_for_function("window.__dbg",timeout=60000)
         except Exception as e:
           print('ERRS',errs[:8]);return
         await pg.wait_for_timeout(800)
