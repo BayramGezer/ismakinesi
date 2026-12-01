@@ -4068,5 +4068,150 @@
 "dozer + grader",
 "Raupe + Grader",
 "bulldozer + motoniveladora"
+],
+"Bıçak hafifçe gömülü, W ile yavaş ileri. Makine zorlanırsa ↓ ile bıçağı biraz kaldır.": [
+"Blade slightly buried, W to creep forward. If the machine bogs down, ↓ lifts the blade a little.",
+"Schild leicht eingegraben, mit W langsam vorwärts. Wenn die Maschine stockt, mit ↓ das Schild etwas anheben.",
+"Hoja ligeramente enterrada, W para avanzar despacio. Si la máquina se atasca, ↓ sube un poco la hoja."
+],
+"Ekrandaki ▶ Motor düğmesine dokun. Marş birkaç saniye sürer.": [
+"Tap the ▶ Engine button on screen. Cranking takes a few seconds.",
+"Tippe auf die Taste ▶ Motor. Der Start dauert ein paar Sekunden.",
+"Toca el botón ▶ Motor en pantalla. El arranque tarda unos segundos."
+],
+"F ile kolu indir, kova yere düz değsin, W ile dal, ← ile kovayı topla.": [
+"F lowers the arms; keep the bucket flat on the ground, W to drive in, ← to curl the bucket.",
+"Mit F den Hubarm senken, Schaufel flach auf den Boden, mit W hineinfahren, mit ← ankippen.",
+"F baja los brazos; cazo plano en el suelo, W para entrar, ← para recoger el cazo."
+],
+"Kazıklar yol kotunu gösterir. Tepeyi kes, çukura it. \"Oto bıçak\" düğmesi bıçağı kazıklara göre tutar.": [
+"Stakes show the road grade. Cut the high ground, push it into the low spots. The \"Auto blade\" button holds the blade to the stakes.",
+"Pflöcke zeigen die Straßenhöhe. Kuppen abtragen, in Senken schieben. Die Taste \"Auto-Schild\" hält das Schild auf Pflockhöhe.",
+"Las estacas marcan la cota. Corta lo alto y empújalo a lo bajo. El botón \"Hoja auto\" mantiene la hoja según las estacas."
+],
+"Kırmızı: kes · mavi: doldur · yeşil: tamam. \"Oto bıçak\" düğmesi bıçağı kazıklara göre tutar.": [
+"Red: cut · blue: fill · green: done. The \"Auto blade\" button holds the blade to the stakes.",
+"Rot: abtragen · Blau: auffüllen · Grün: fertig. Die Taste \"Auto-Schild\" hält das Schild auf Pflockhöhe.",
+"Rojo: cortar · azul: rellenar · verde: listo. El botón \"Hoja auto\" mantiene la hoja según las estacas."
+],
+"Kırmızı: kes, mavi: doldur, yeşil: tamam. \"Oto bıçak\" düğmesi bıçağı kazıklara göre tutar; sen sadece sür.": [
+"Red: cut, blue: fill, green: done. The \"Auto blade\" button holds the blade to the stakes; you just drive.",
+"Rot: abtragen, Blau: auffüllen, Grün: fertig. Die Taste \"Auto-Schild\" hält das Schild auf Pflockhöhe; du fährst nur.",
+"Rojo: cortar, azul: rellenar, verde: listo. El botón \"Hoja auto\" mantiene la hoja según las estacas; tú solo conduce."
+],
+"Kırmızı: kes, mavi: doldur, yeşil: tamam. G: otomatik bıçak kazıklara göre çalışır.": [
+"Red: cut, blue: fill, green: done. G: auto blade follows the stakes.",
+"Rot: abtragen, Blau: auffüllen, Grün: fertig. G: Automatikschild folgt den Pflöcken.",
+"Rojo: cortar, azul: rellenar, verde: listo. G: hoja automática según las estacas."
+],
+"Oto bıçak": [
+"Auto blade",
+"Auto-Schild",
+"Hoja auto"
+],
+"R ile kolu kaldır, çerçevenin üstüne gel, → ile kovayı boşalt.": [
+"R raises the arms; drive over the frame, → dumps the bucket.",
+"Mit R den Hubarm heben, über den Rahmen fahren, mit → auskippen.",
+"R sube los brazos; ponte sobre el marco, → vacía el cazo."
+],
+"Sağ çubuk: yukarı bom iner, aşağı bom kalkar, sola kova kazar. Sol çubuk: yukarı arm açılır, aşağı arm toplanır, sağ/sol dönüş.": [
+"Right stick: up lowers the boom, down raises it, left curls the bucket. Left stick: up extends the arm, down pulls it in, left/right swings.",
+"Rechter Stick: hoch senkt den Ausleger, runter hebt ihn, links kippt den Löffel ein. Linker Stick: hoch Stiel aus, runter Stiel ein, links/rechts drehen.",
+"Stick derecho: arriba baja la pluma, abajo la sube, izquierda recoge el cazo. Stick izquierdo: arriba extiende el brazo, abajo lo recoge, izquierda/derecha gira."
+],
+"Sağ çubukla tablayı indir, yolun ortasından yavaşça ilerle.": [
+"Lower the screed with the right stick and move slowly down the middle of the road.",
+"Bohle mit dem rechten Stick absenken und langsam in Straßenmitte fahren.",
+"Baja la regla con el stick derecho y avanza despacio por el centro."
+],
+"Sağ çubuğu aşağı çek (bom kalkar), sol çubukla dön, sağ çubuğu sağa it (kova açılır).": [
+"Pull the right stick down (boom up), swing with the left stick, push the right stick right (bucket opens).",
+"Rechten Stick runterziehen (Ausleger hoch), mit links drehen, rechten Stick nach rechts (Löffel öffnet).",
+"Tira del stick derecho hacia abajo (sube la pluma), gira con el izquierdo, empuja el derecho a la derecha (abre el cazo)."
+],
+"Sağ çubuğu aşağı çek: bıçak kalkar.": [
+"Pull the right stick down: the blade rises.",
+"Rechten Stick runterziehen: Schild hebt sich.",
+"Tira del stick derecho hacia abajo: la hoja sube."
+],
+"Sağ çubuğu aşağı çek: kol iner. Kova yere düz değsin, sol çubukla ileri dal, sağ çubuğu sola it: kova toplanır.": [
+"Pull the right stick down: the arms lower. Keep the bucket flat on the ground, drive in with the left stick, push the right stick left: the bucket curls.",
+"Rechten Stick runterziehen: Hubarm senkt sich. Schaufel flach auf den Boden, mit links hineinfahren, rechten Stick nach links: Schaufel kippt ein.",
+"Tira del stick derecho hacia abajo: bajan los brazos. Cazo plano en el suelo, entra con el izquierdo, empuja el derecho a la izquierda: el cazo recoge."
+],
+"Sağ çubuğu sağa ya da sola it: bıçak döner. Açılı bıçak toprağı yana sıra yapar.": [
+"Push the right stick left or right: the blade turns. An angled blade rolls the soil into a windrow.",
+"Rechten Stick nach links oder rechts: die Schar dreht sich. Die schräge Schar legt einen Erdwall ab.",
+"Empuja el stick derecho a izquierda o derecha: la hoja gira. Girada, forma un cordón lateral."
+],
+"Sağ çubuğu yukarı it: bıçak iner.": [
+"Push the right stick up: the blade lowers.",
+"Rechten Stick hochdrücken: Schild senkt sich.",
+"Empuja el stick derecho hacia arriba: la hoja baja."
+],
+"Sağ çubuğu yukarı it: kol kalkar. Çerçevenin üstüne gel, sağ çubuğu sağa it: kova boşalır.": [
+"Push the right stick up: the arms rise. Drive over the frame, push the right stick right: the bucket dumps.",
+"Rechten Stick hochdrücken: Hubarm hebt sich. Über den Rahmen fahren, rechten Stick nach rechts: Schaufel kippt aus.",
+"Empuja el stick derecho hacia arriba: suben los brazos. Ponte sobre el marco y empuja el derecho a la derecha: el cazo descarga."
+],
+"Sol çubukla yavaş sür, sağ çubukla bıçak yüksekliğini ayarla. Kırmızı: kes, mavi: doldur, yeşil: tamam.": [
+"Drive slowly with the left stick, set the blade height with the right stick. Red: cut, blue: fill, green: done.",
+"Langsam mit dem linken Stick fahren, Scharhöhe mit dem rechten einstellen. Rot: abtragen, Blau: auffüllen, Grün: fertig.",
+"Conduce despacio con el stick izquierdo y ajusta la altura de la hoja con el derecho. Rojo: cortar, azul: rellenar, verde: listo."
+],
+"Sol çubukla yavaşça ileri sür. Makine zorlanırsa sağ çubuğu hafif aşağı çek: bıçak kalkar.": [
+"Creep forward with the left stick. If the machine bogs down, pull the right stick down a little: the blade rises.",
+"Mit dem linken Stick langsam vorwärts. Wenn die Maschine stockt, rechten Stick leicht runterziehen: Schild hebt sich.",
+"Avanza despacio con el stick izquierdo. Si la máquina se atasca, tira un poco del derecho hacia abajo: la hoja sube."
+],
+"Sol çubuğu yukarı it: ileri. Sağa/sola: direksiyon.": [
+"Push the left stick up: forward. Left/right: steering.",
+"Linken Stick hochdrücken: vorwärts. Links/rechts: lenken.",
+"Empuja el stick izquierdo hacia arriba: avanzar. Izquierda/derecha: dirección."
+],
+"Sol çubuğu yukarı it: ileri. Sağa/sola: dönüş.": [
+"Push the left stick up: forward. Left/right: turn.",
+"Linken Stick hochdrücken: vorwärts. Links/rechts: drehen.",
+"Empuja el stick izquierdo hacia arriba: avanzar. Izquierda/derecha: girar."
+],
+"W ileri, S geri, A/D dön.": [
+"W forward, S back, A/D turn.",
+"W vor, S zurück, A/D drehen.",
+"W avanzar, S atrás, A/D girar."
+],
+"W ileri, S geri, A/D direksiyon.": [
+"W forward, S back, A/D steer.",
+"W vor, S zurück, A/D lenken.",
+"W avanzar, S atrás, A/D dirección."
+],
+"←/→ tuşları bıçağı döndürür. Açılı bıçak toprağı yana sıra (windrow) yapar.": [
+"←/→ turn the blade. An angled blade rolls the soil into a windrow.",
+"←/→ drehen die Schar. Die schräge Schar legt einen Erdwall ab.",
+"←/→ giran la hoja. Girada, forma un cordón lateral."
+],
+"↑ bom indir, ↓ bom kaldır · W arm dışarı, S arm içeri · ← kova kapat (kaz) · A/D dönüş": [
+"↑ boom down, ↓ boom up · W arm out, S arm in · ← curl bucket (dig) · A/D swing",
+"↑ Ausleger senken, ↓ heben · W Stiel aus, S Stiel ein · ← Löffel einkippen (graben) · A/D drehen",
+"↑ bajar pluma, ↓ subir pluma · W brazo fuera, S brazo dentro · ← recoger cazo (excavar) · A/D girar"
+],
+"↑ tuşu bıçağı indirir.": [
+"↑ lowers the blade.",
+"↑ senkt das Schild.",
+"↑ baja la hoja."
+],
+"↓ bomu kaldır, A/D ile dön, → kovayı aç.": [
+"↓ raises the boom, A/D swings, → opens the bucket.",
+"↓ hebt den Ausleger, A/D drehen, → öffnet den Löffel.",
+"↓ sube la pluma, A/D gira, → abre el cazo."
+],
+"↓ tuşu bıçağı kaldırır.": [
+"↓ raises the blade.",
+"↓ hebt das Schild.",
+"↓ sube la hoja."
+],
+"Tabla ↕": [
+"Screed ↕",
+"Bohle ↕",
+"Regla ↕"
 ]
 }

@@ -4,9 +4,9 @@
    Bitmiş kesimler sonraki açılışta hazır gelir (ilerleme cihazda saklanır). */
 const ROAD={on:false,A:[[-130,6],[-132,-20],[-127,-50],[-117,-80],[-98,-107],[-72,-126],[-42,-138],[-12,-142]],W:3.5,SEG:24,st:null,posts:[]};
 const ROADST=[{id:'clear',m:'dz',t:'Güzergâh temizliği',h:'Kesimdeki ağaçları dozerle devir. Bıçağı biraz kaldır, ağaca yavaşça bas.'},
-  {id:'rough',m:'dz',t:'Yarma ve dolgu',h:'Kazıklar yol kotunu gösterir. Tepeyi kes, çukura it. G: otomatik bıçak kazıklara göre çalışır.'},
+  {id:'rough',m:'dz',t:'Yarma ve dolgu',h:'Kazıklar yol kotunu gösterir. Tepeyi kes, çukura it. G: otomatik bıçak kazıklara göre çalışır.',hm:'Kazıklar yol kotunu gösterir. Tepeyi kes, çukura it. "Oto bıçak" düğmesi bıçağı kazıklara göre tutar.'},
   {id:'fine',m:'gd',t:'İnce tesviye ve bombe',h:'Ortası yüksek, kenarlara %2.5 eğimli yüzey. Bıçağı açılı tut, düşük hızda geçişler yap.'},
-  {id:'pave',m:'pv',t:'Asfalt serimi',h:'Finişer tablasını indir (F), yolun ortasından yavaşça ilerle.'},
+  {id:'pave',m:'pv',t:'Asfalt serimi',h:'Finişer tablasını indir (F), yolun ortasından yavaşça ilerle.',hm:'Sağ çubukla tablayı indir, yolun ortasından yavaşça ilerle.'},
   {id:'roll',m:'rl',t:'Sıkıştırma',h:'Silindirle serilen asfaltın üstünden tüm genişlikte geç.'}];
 function roadProg(){let p=null;try{p=JSON.parse(localStorage.getItem('ism_road')||'null')}catch(e){}return Object.assign({seg:0,stage:0},p||{})}
 function roadSave(p){try{localStorage.setItem('ism_road',JSON.stringify(p))}catch(e){}}
@@ -43,12 +43,12 @@ function roadNext(){const p=roadProg(),G=roadGeom();
   while(p.seg<G.nS){const S=ROADST[p.stage];const Z0=roadSegZone(p.seg,S.id==='clear'?ROAD.W+3:ROAD.W);
     if(!roadAvail(S.m)||(S.id==='clear'&&roadTreesIn(Z0)===0)){p.stage++;if(p.stage>=ROADST.length){p.stage=0;p.seg++}roadSave(p);continue}
     roadPosts(p.seg);if(MACH!==S.m)setMach(S.m);const o=MOBJ()[S.m];const[sx,sz]=zoneW(Z0,-Z0.ha-4,0);
-    const steps=[{k:'goto',x:sx,z:sz,r:5,mach:[S.m],txt:__L18s('Kesime git')+' '+(p.seg+1)+'/'+G.nS,hint:__L18s('Sarı ışık sütununu izle.')}];
-    const title=__L18s(S.t)+' · '+__L18s('kesim')+' '+(p.seg+1),hint=__L18s(S.h);
-    if(S.id==='clear')steps.push({k:'trees',Z:Z0,txt:title,hint});
-    else if(S.id==='rough')steps.push({k:'grade',Z:Z0,tgt:roadTgt(Z0,false,-0.12),tol:0.15,frac:0.75,fix:true,txt:title,hint});
+    const steps=[{k:'goto',x:sx,z:sz,r:5,mach:[S.m],txt:__L18s('Kesime git')+' '+(p.seg+1)+'/'+G.nS,hint:__L18s('Sarı ışık sütununu izle.'),hl:'stL'}];
+    const title=__L18s(S.t)+' · '+__L18s('kesim')+' '+(p.seg+1),hint=__L18s(S.h),hm=S.hm?__L18s(S.hm):undefined;
+    if(S.id==='clear')steps.push({k:'trees',Z:Z0,txt:title,hint,hm});
+    else if(S.id==='rough')steps.push({k:'grade',Z:Z0,tgt:roadTgt(Z0,false,-0.12),tol:0.15,frac:0.75,fix:true,txt:title,hint,hm});
     else if(S.id==='fine')steps.push({k:'grade',Z:Z0,tgt:roadTgt(Z0,true,0),tol:0.07,frac:0.78,fix:true,txt:title,hint});
-    else steps.push({k:'paved',Z:Z0,lv:S.id==='pave'?1:2,txt:title,hint});
+    else steps.push({k:'paved',Z:Z0,lv:S.id==='pave'?1:2,txt:title,hint,hm});
     const J={title,steps,xp:40+p.seg*4,cash:400+p.seg*40,par:150,mach:S.m,road:true};
     J.next=()=>roadNext();jobBegin(J);return}
   toast(__L18s('Yol tamamlandı! Tüm kesimler bitti.'))}

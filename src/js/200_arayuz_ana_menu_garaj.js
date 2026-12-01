@@ -51,7 +51,7 @@ const FE=uiEl('div','fe');FE.id='fe';document.body.append(FE);
 const FE_SIDE=uiEl('div','fe-side'),FE_MAIN=uiEl('div','fe-main');FE.append(FE_SIDE,FE_MAIN);
 {const lg=document.querySelector('#help .hglogo');if(lg){const c=lg.cloneNode(true);c.classList.add('fe-logo');FE_SIDE.append(c)}}
 const FE_NAV=uiEl('nav','fe-nav');FE_SIDE.append(FE_NAV);
-const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.44';FE_SIDE.append(FE_VER);
+const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.45';FE_SIDE.append(FE_VER);
 function feNav(){FE_NAV.innerHTML='';const it=[['play','Oyna','maps'],['garage','Garaj','garage'],['save','Kayıtlar','saves'],['gear','Ayarlar','settings'],['pad','Kontroller','controls']];
   if(typeof TUT!=='undefined')it.splice(1,0,['cap','Eğitim','tutorial']);
   for(const[ic,t,s]of it){const b=uiIB(ic,t,()=>feGo(s),'fe-nb'+(UI.scr===s?' on':''));FE_NAV.append(b)}
@@ -118,3 +118,10 @@ if(MOBILE){const KRE=/\s*\((?:[A-Z]|F\d{1,2}|Enter|Space|Shift[^)]*|[0-9\-\]\\]|
   const strip=el=>{for(const n of el.childNodes)if(n.nodeType===3&&KRE.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(KRE,'')};
   const scan=r=>{if(r.nodeType!==1)return;if(r.matches&&r.matches('button'))strip(r);r.querySelectorAll&&r.querySelectorAll('button').forEach(strip)};
   scan(document.body);new MutationObserver(L=>{for(const m of L){if(m.type==='characterData'){const p=m.target.parentElement;if(p&&p.matches('button')&&KRE.test(m.target.nodeValue))m.target.nodeValue=m.target.nodeValue.replace(KRE,'')}else{m.addedNodes.forEach(scan);if(m.target.matches&&m.target.matches('button'))strip(m.target)}}}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+// v0.45 telefon: motor ve (dozerde) otomatik bıçak düğmesi her zaman ekranda; yükleyici/finişer çubuk etiketleri doğru
+{const _tu=touchUI;touchUI=function(){_tu.apply(this,arguments);if(!TCH.on||WALK.on)return;const t=$('tbtn');if(!t)return;
+  const m=curM&&curM();if(m){const on=m.eng===2,b=document.createElement('button');b.id='tEng';b.className='teng'+(on?' on':'');b.textContent=on?'■ '+__L18s('Motor'):'▶ '+__L18s('Motor');b.onclick=e=>{e.stopPropagation();toggleEngine()};t.prepend(b)}
+  if(MACH==='dz'){const a=document.createElement('button');a.id='tAuto';a.className=DZ.auto?'on':'';a.textContent=__L18s('Oto bıçak');a.onclick=e=>{e.stopPropagation();dzAuto()};t.append(a)}
+  const Rl=$('labR');if(MACH==='wl'&&Rl)Rl.textContent=__L18s('Kol ↕ · kova ↔');if(MACH==='pv'&&Rl)Rl.textContent=__L18s('Tabla ↕');
+  if(typeof tutHL==='function')tutHL()}}
+{const _eb=engBtn;engBtn=function(){_eb.apply(this,arguments);const b=$('tEng');if(b){const on=curM().eng===2;b.classList.toggle('on',on);b.textContent=(on?'■ ':'▶ ')+__L18s('Motor')}}}

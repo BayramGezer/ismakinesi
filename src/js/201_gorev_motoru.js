@@ -77,7 +77,7 @@ function jobNext(){const J=JOB.cur;if(!J)return;visClear();J.si++;if(J.si>=J.ste
     while(!st.fix&&fr(off)>0.3&&off>-1.2)off-=0.06;if(off)st.tgt=(a,b)=>t0(a,b)+off;visZone(st.Z,st.tgt)}else if(st.Z){visZone(st.Z,null)}
   if(st.k==='vol')st.v0=st.get();
   if(st.say)toast(st.say);jobUI()}
-function jobAbort(quiet){if(!JOB.cur)return;visClear();JOB.cur=null;if(!quiet)toast(__L18s('İş bırakıldı'));jobUI()}
+function jobAbort(quiet){if(!JOB.cur)return;visClear();JOB.cur=null;document.querySelectorAll('.tut-hl').forEach(e=>e.classList.remove('tut-hl'));document.querySelectorAll('.tut-dir').forEach(e=>e.remove());if(!quiet)toast(__L18s('İş bırakıldı'));jobUI()}
 function jobFinish(){const J=JOB.cur;visClear();JOB.cur=null;const sec=(performance.now()-J.t0)/1000;
   let stars=1;if(J.par){stars=sec<=J.par?3:sec<=J.par*1.6?2:1}else stars=3;const gs=J.steps.find(s=>s.k==='grade');if(gs&&gs.err!=null&&gs.err>gs.tol*1.2)stars=Math.max(1,stars-1);
   const r0=rankOf(PROF.xp);let xp=Math.round((J.xp||0)*(0.7+0.15*stars)),cash=Math.round((J.cash||0)*(0.7+0.15*stars));
@@ -114,7 +114,7 @@ function jobAccept(o){const m=o.mach;if(MACH!==m)setMach(m);if(MACH!==m){toast(_
   else{const Z=siteFind(M0.x,M0.z,M0.yaw,p.ha,p.hb,p.depth,16,48,!!p.ahead);if(!Z){toast(__L18s('Yakında uygun yer bulunamadı; makineyi açık bir alana sür ve tekrar dene.'));return}
     const near=zoneW(Z,-(p.ha+3)*(p.ahead?1:0),0);steps.push({k:'goto',x:p.ahead?near[0]:Z.cx,z:p.ahead?near[1]:Z.cz,r:p.ahead?3.5:Math.max(p.ha,p.hb)+3,mach:[m],txt:__L18s('Şantiyeye git'),hint:__L18s('Sarı ışık sütununu izle; mini haritada da görünür.')});
     if(p.fillV)steps.push({k:'fill',Z,V:p.fillV,txt:o.title+' · '+o.sub,hint:__L18s('Malzemeyi sarı çerçevenin içine dök.')});
-    else steps.push({k:'grade',Z,tgt:p.tgt(Z),tol:p.tol,frac:p.frac,txt:o.title+(o.sub?' · '+o.sub:''),hint:m==='dz'?__L18s('Kırmızı: kes · mavi: doldur · yeşil: tamam. Kazıklar proje kotunu gösterir; G ile otomatik bıçak kazıklara göre düzler.'):m==='gd'?__L18s('Kırmızı: kes · mavi: doldur · yeşil: tamam. Bıçağı açılı tut, düşük hızda birkaç geçiş yap.'):__L18s('Kırmızı: kes · mavi: doldur · yeşil: tamam. Kazıyı kanal içinde tut, toprağı dışarı dök.')})}
+    else steps.push({k:'grade',Z,tgt:p.tgt(Z),tol:p.tol,frac:p.frac,txt:o.title+(o.sub?' · '+o.sub:''),hm:m==='dz'?__L18s('Kırmızı: kes · mavi: doldur · yeşil: tamam. "Oto bıçak" düğmesi bıçağı kazıklara göre tutar.'):undefined,hl:m==='dz'?'tAuto':undefined,hint:m==='dz'?__L18s('Kırmızı: kes · mavi: doldur · yeşil: tamam. Kazıklar proje kotunu gösterir; G ile otomatik bıçak kazıklara göre düzler.'):m==='gd'?__L18s('Kırmızı: kes · mavi: doldur · yeşil: tamam. Bıçağı açılı tut, düşük hızda birkaç geçiş yap.'):__L18s('Kırmızı: kes · mavi: doldur · yeşil: tamam. Kazıyı kanal içinde tut, toprağı dışarı dök.')})}
   jobBegin({title:o.title,steps,xp:o.xp,cash:o.cash,par:o.par,daily:o.daily,mach:m})}
 
 /* ---- arayüz: iş şeridi, ilan panosu, sonuç ---- */
@@ -123,8 +123,8 @@ function jobUI(){JBAR.innerHTML='';JBAR.classList.toggle('on',started);const J=J
   if(!J){const b=uiBtn('İş ilanları',()=>jobBoard(),'jb-open');b.prepend(uiIc('map'));const rk=uiEl('span','jb-rank',rankName(rankOf(PROF.xp)));JBAR.append(b,rk);return}
   const st=J.step||{};const top=uiEl('div','jb-top');top.append(uiEl('b','jb-t',st.txt||J.title),uiEl('span','jb-n',(J.si+1)+'/'+J.steps.length));
   const x=uiBtn('✕',()=>{if(confirm(__L18s('İş bırakılsın mı?')))jobAbort()},'jb-x');top.append(x);
-  const bar=uiEl('div','jb-bar');const fill=uiEl('i','');bar.append(fill);const info=uiEl('div','jb-info','');const hint=uiEl('div','jb-hint',st.hint||'');
-  JBAR.append(top,bar,info,hint);JBAR._f=fill;JBAR._i=info;JBAR.onclick=e=>{if(e.target===JBAR||e.target.closest('.jb-top')&&!e.target.closest('.jb-x'))JBAR.classList.toggle('mini')}}
+  const bar=uiEl('div','jb-bar');const fill=uiEl('i','');bar.append(fill);const info=uiEl('div','jb-info','');const hint=uiEl('div','jb-hint',(TCH.on&&st.hm)||st.hint||'');
+  JBAR.append(top,bar,info,hint);if(typeof tutHL==='function')setTimeout(tutHL,0);JBAR._f=fill;JBAR._i=info;JBAR.onclick=e=>{if(e.target===JBAR||e.target.closest('.jb-top')&&!e.target.closest('.jb-x'))JBAR.classList.toggle('mini')}}
 function jobBar(e){if(!JBAR._f)return;JBAR._f.style.width=Math.round(e.p*100)+'%';JBAR._i.textContent=e.info||''}
 function jobBoard(){if(!started)return;const ov=uiEl('div','uipov');const card=uiEl('div','uipcard wide jbcard');ov.append(card);
   const r=rankOf(PROF.xp),nx=RANKS[r+1],h=uiEl('div','jb-prof');h.append(uiEl('h2','',__L18s('İş ilanları')));

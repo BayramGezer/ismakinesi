@@ -24,9 +24,9 @@ async def main():
         # şantiyeye ışınla
         await G("(()=>{const st=JOB.cur.step;DZ.x=st.x;DZ.z=st.z;dzPose()})()");await pg.wait_for_timeout(1200)
         print('adım',await G("JOB.cur&&JOB.cur.si+' '+JOB.cur.step.k"))
-        await G("(()=>{const Z=JOB.cur.step.Z;window.__CAMO=[Z.cx-Math.cos(Z.yaw)*16+6,T.sample(Z.cx,Z.cz)+11,Z.cz+Math.sin(Z.yaw)*16+6,Z.cx,T.sample(Z.cx,Z.cz),Z.cz]})()")
+        await G("(()=>{const Z=JOB.cur.steps[1].Z;window.__CAMO=[Z.cx-Math.cos(Z.yaw)*16+6,T.sample(Z.cx,Z.cz)+11,Z.cz+Math.sin(Z.yaw)*16+6,Z.cx,T.sample(Z.cx,Z.cz),Z.cz]})()")
         await pg.wait_for_timeout(1500);await pg.screenshot(path='/tmp/job_1.png')
-        print('grade önce',await G("JSON.stringify(stepEval(JOB.cur.step))"))
+        await pg.wait_for_timeout(800);print('grade önce',await G("JSON.stringify(stepEval(JOB.cur.steps[1]))"))
         # zemini hedefe getir (yarısı)
         await G("(()=>{const st=JOB.cur.step,Z=st.Z;for(let q=0;q<Z.cells.length;q+=2){const k=Z.cells[q];T.h[k]=st.tgt(Z.la[q],Z.lb[q]);T.touch(k)}})()");await pg.wait_for_timeout(1200)
         print('vis',await G("JSON.stringify({n:JOB.vis&&JOB.vis.objs.length,ov:JOB.vis&&JOB.vis.ov&&[JOB.vis.ov.m.visible,JOB.vis.ov.m.parent===scene,Array.from(JOB.vis.ov.m.geometry.attributes.position.array.slice(0,6)),Array.from(JOB.vis.ov.m.geometry.attributes.color.array.slice(0,6))],st:STAKES.length})"));print('yarım',await G("JSON.stringify(stepEval(JOB.cur.step))"));await pg.screenshot(path='/tmp/job_2.png')
