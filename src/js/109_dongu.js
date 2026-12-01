@@ -31,4 +31,3 @@ function frame(now){if(gfxSkip(now)){requestAnimationFrame(frame);return}const _
   {const VT=viewTruck();if(VT)useTruck(VT);const p=curM();sunL.target.position.set(p.x,0,p.z);sunL.position.set(p.x+SUN.x*40,SUN.y*40,p.z+SUN.z*40)}
   audioUpdate(dt);hud();gfxFrame();if(!bpRender(dt))renderer.render(scene,camera);shakeOff();perfAdd(performance.now()-_f0,_pms);fizUpd();bkHeapDraw();requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-}

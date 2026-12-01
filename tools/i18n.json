@@ -3363,5 +3363,165 @@
 "The full version is unlocked on this device. All machines and career mode are available.",
 "Die Vollversion ist auf diesem Gerät freigeschaltet. Alle Maschinen und die Karriere sind verfügbar.",
 "La versión completa está desbloqueada en este dispositivo. Todas las máquinas y el modo carrera están disponibles."
+],
+"Altın madeni · kariyer": [
+"Gold mine · career",
+"Goldmine · Karriere",
+"Mina de oro · carrera"
+],
+"Ana menü": [
+"Main menu",
+"Hauptmenü",
+"Menú principal"
+],
+"Başla": [
+"Start",
+"Start",
+"Empezar"
+],
+"Devam et": [
+"Continue",
+"Weiter",
+"Continuar"
+],
+"Duraklatıldı": [
+"Paused",
+"Pausiert",
+"En pausa"
+],
+"Eski kariyer kaydı": [
+"Old career save",
+"Alter Karrierespielstand",
+"Partida de carrera antigua"
+],
+"Eğitim": [
+"Training",
+"Training",
+"Entrenamiento"
+],
+"Eğitime başla": [
+"Start training",
+"Training starten",
+"Empezar entrenamiento"
+],
+"Garajdan seç": [
+"Pick in garage",
+"In der Garage wählen",
+"Elegir en el garaje"
+],
+"Harita seç": [
+"Choose map",
+"Karte wählen",
+"Elegir mapa"
+],
+"Her harita ayrı bir şantiye: kendi zemini, işleri ve makineleri.": [
+"Each map is its own site, with its own ground, jobs and machines.",
+"Jede Karte ist eine eigene Baustelle mit eigenem Boden, eigenen Aufträgen und Maschinen.",
+"Cada mapa es una obra distinta, con su propio terreno, trabajos y máquinas."
+],
+"Her kova, her bıçak darbesi zemini değiştirir. Makineni seç, işe çık.": [
+"Every bucket and every blade pass changes the ground. Pick your machine and get to work.",
+"Jede Schaufel und jeder Schildzug verändert den Boden. Maschine wählen und loslegen.",
+"Cada cazo y cada pasada de hoja cambia el terreno. Elige tu máquina y a trabajar."
+],
+"Kaydet / Yükle": [
+"Save / Load",
+"Speichern / Laden",
+"Guardar / Cargar"
+],
+"Kayıtlar": [
+"Saves",
+"Spielstände",
+"Partidas"
+],
+"Menü": [
+"Menu",
+"Menü",
+"Menú"
+],
+"Nehirde tava ile altın ara, sat, makine ve tesis al; platoda sondaj, patlatma, kırma, liç.": [
+"Pan for gold in the river, sell it, buy machines and plants; drill, blast, crush and leach on the plateau.",
+"Gold im Fluss waschen, verkaufen, Maschinen und Anlagen kaufen; auf dem Plateau bohren, sprengen, brechen, laugen.",
+"Busca oro con batea en el río, véndelo, compra máquinas y plantas; perfora, vuela, tritura y lixivia en la meseta."
+],
+"Pil tasarrufu: 30 fps, gölgesiz. Dengeli: telefonlar için önerilen. Akıcı: 60 fps, tüm ayrıntılar.": [
+"Battery saver: 30 fps, no shadows. Balanced: recommended for phones. Smooth: 60 fps, full detail.",
+"Akku sparen: 30 fps, ohne Schatten. Ausgewogen: für Handys empfohlen. Flüssig: 60 fps, alle Details.",
+"Ahorro de batería: 30 fps, sin sombras. Equilibrado: recomendado para móviles. Fluido: 60 fps, todo el detalle."
+],
+"Serbest saha": [
+"Free site",
+"Freies Gelände",
+"Obra libre"
+],
+"Serbest sahaya çıkacak makineleri seç. Kilitli makineler Tam sürümle açılır.": [
+"Choose the machines for the free site. Locked machines come with the full version.",
+"Wähle die Maschinen für das freie Gelände. Gesperrte Maschinen gibt es mit der Vollversion.",
+"Elige las máquinas para la obra libre. Las bloqueadas se desbloquean con la versión completa."
+],
+"Seçilenlerle serbest başla": [
+"Start with selected",
+"Mit Auswahl starten",
+"Empezar con las elegidas"
+],
+"Seçtiğin makinelerle serbestçe çalış: tepe, nehir, orman, kaya platosu, yol.": [
+"Work freely with the machines you chose: hills, river, forest, rock plateau, road.",
+"Arbeite frei mit deinen Maschinen: Hügel, Fluss, Wald, Felsplateau, Straße.",
+"Trabaja libremente con tus máquinas: colinas, río, bosque, meseta rocosa, carretera."
+],
+"Toprağı gerçekten kaz, it, tesviye et.": [
+"Really dig, push and grade the ground.",
+"Wirklich graben, schieben und planieren.",
+"Excava, empuja y nivela la tierra de verdad."
+],
+"Yeni kariyer": [
+"New career",
+"Neue Karriere",
+"Nueva carrera"
+],
+"makine seçili": [
+"machines selected",
+"Maschinen gewählt",
+"máquinas elegidas"
+],
+"İş makinesi simülatörü": [
+"Heavy equipment simulator",
+"Baumaschinen-Simulator",
+"Simulador de maquinaria pesada"
+],
+"Oyna": [
+"Play",
+"Spielen",
+"Jugar"
+],
+"Garaj": [
+"Garage",
+"Garage",
+"Garaje"
+],
+"Geri": [
+"Back",
+"Zurück",
+"Atrás"
+],
+"Dil": [
+"Language",
+"Sprache",
+"Idioma"
+],
+"Grafik": [
+"Graphics",
+"Grafik",
+"Gráficos"
+],
+"Ses": [
+"Sound",
+"Ton",
+"Sonido"
+],
+"Ayarlar": [
+"Settings",
+"Einstellungen",
+"Ajustes"
 ]
 }
