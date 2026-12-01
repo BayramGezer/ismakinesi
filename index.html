@@ -188,7 +188,7 @@ body.mobile .fe{grid-template-columns:218px 1fr}body.mobile .fe-logo img{width:3
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
-<div class="top"><h1>Heavy Ground</h1><span class="tag">prototip v0.47</span></div>
+<div class="top"><h1>Heavy Ground</h1><span class="tag">prototip v0.48</span></div>
 <aside class="panel gauges">
   <div class="g"><label><span id="lB">Kova</span> <b id="tB">0.00 m³</b></label><div class="bar"><i id="gB"></i></div></div>
   <div class="g"><label>Kamyon <b id="tT">0.0 m³ · 0.0 t</b></label><div class="bar"><i id="gT" class="grn"></i></div></div>
@@ -4775,9 +4775,9 @@ function shakeOff(){const G=MGRP();for(const k in G){const g=G[k],s=SHK[k];g.rot
 function frame(now){if(gfxSkip(now)){requestAnimationFrame(frame);return}const _f0=performance.now();const dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;acc+=dt;let n=0;hits.bed=hits.ground=hits.rock=0;
   const _ps=performance.now();while(acc>=H&&n<8){step(H);acc-=H;n++}if(n>=8)acc=0;const _pms=performance.now()-_ps;
   // aktif bölgeler: makinelerin ve kamyonun çevresi; ara sıra tüm harita
-  {const RB=46,ci=x=>Math.round((x+HALF)/DX),act=[];if(ACT.ex)act.push([ex.x,ex.z]);if(ACT.dz)act.push([DZ.x,DZ.z]);for(const c of TACT)act.push([c.TRK.x,c.TRK.z]);if(ACT.sh)act.push([SH.x,SH.z]);if(ACT.gd)act.push([GD.x,GD.z]);
+  {const RB=MOBILE?34:46,ci=x=>Math.round((x+HALF)/DX),act=[],aw=k=>pwrAwake(k);if(ACT.ex&&aw('ex'))act.push([ex.x,ex.z]);if(ACT.dz&&aw('dz'))act.push([DZ.x,DZ.z]);for(const c of TACT)if(aw(c.id))act.push([c.TRK.x,c.TRK.z]);if(ACT.sh&&aw('sh'))act.push([SH.x,SH.z]);if(ACT.gd&&aw('gd'))act.push([GD.x,GD.z]);
     for(const[ax_,az]of act)T.relax(2,ci(ax_)-RB,ci(ax_)+RB,ci(az)-RB,ci(az)+RB);
-    {const B=24,b0=(frameN*B)%N;T.relax(1,1,N-2,Math.max(1,b0),Math.min(N-2,b0+B))}for(const c of TACT)c.Bed.relax(2);
+    if(!PWR.quiet&&(!MOBILE||frameN%2===0)){const B=24,b0=((MOBILE?frameN>>1:frameN)*B)%N;T.relax(1,1,N-2,Math.max(1,b0),Math.min(N-2,b0+B))}for(const c of TACT)c.Bed.relax(2);
     if(T.dirty&&T.dj1>=T.dj0){const j0=T.dj0,j1=Math.min(T.dj1,j0+140);syncRows(T,tMesh,tColor,0,j0,j1);if(j1<T.dj1){T.dj0=j1+1;T.dirty=true}else{T.dj0=1e9;T.dj1=-1}GRD=true;GK0=Math.min(GK0,Math.max(0,j0)*N);GK1=Math.max(GK1,Math.min(N,j1+1)*N)}else T.dirty=false}for(const c of TACT)if(c.Bed.dirty)syncHF(c.Bed,c.bMesh,bColor,-0.03);
   soilMesh.visible=false;
   
@@ -4841,7 +4841,7 @@ const FE=uiEl('div','fe');FE.id='fe';document.body.append(FE);
 const FE_SIDE=uiEl('div','fe-side'),FE_MAIN=uiEl('div','fe-main');FE.append(FE_SIDE,FE_MAIN);
 {const lg=document.querySelector('#help .hglogo');if(lg){const c=lg.cloneNode(true);c.classList.add('fe-logo');FE_SIDE.append(c)}}
 const FE_NAV=uiEl('nav','fe-nav');FE_SIDE.append(FE_NAV);
-const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.47';FE_SIDE.append(FE_VER);
+const FE_VER=uiEl('div','fe-ver');FE_VER.textContent='v0.48';FE_SIDE.append(FE_VER);
 function feNav(){FE_NAV.innerHTML='';const it=[['play',__L18(698),'maps'],['garage',__L18(699),'garage'],['save',__L18(686),'saves'],['gear',__L18(704),'settings'],['pad',__L18(42),'controls']];
   if(typeof TUT!=='undefined')it.splice(1,0,['cap',__L18(679),'tutorial']);
   for(const[ic,t,s]of it){const b=uiIB(ic,t,()=>feGo(s),'fe-nb'+(UI.scr===s?' on':''));FE_NAV.append(b)}
@@ -5269,6 +5269,50 @@ function wlObs(px,pz,r,v,trucks,others){if(others){if(ACT.ex&&Math.hypot(px-ex.x
   for(const a of[-3.5,-2.1,-0.7,0.7]){if(wlObs(nx+c*a,nz-s*a,v.W,v,TACT,true))return true}
   for(const b of[-0.75,0.75]){const a=1.95;if(wlObs(nx+c*a+s*b,nz-s*a+c*b,0.68,v,TACT,true))return true}   // ön lastikler (ön yüz ~2.6 m)
   const hb=wlBucketH(v),low=TACT.filter(t=>hb<t.cfg.bh+0.9);for(const a of[3.7,4.6]){const px=nx+c*a,pz=nz-s*a;if(wlObs(px,pz,1.45,v,low,hb<2.5))return true}return false}}
+/* ==================== v0.48: güç tasarrufu — ısınma ve pil ====================
+   Ölçüm (mobil öykünme): kare başı işin çoğu fizikte. Kullanılmayan ekskavatörün tam fiziği (~7 ms) ve park hâlindeki
+   araçlar (~4 ms) her alt adımda hesaplanıyordu; zemin gevşetme her makinenin çevresinde sürekli dönüyordu.
+   1) Uyuyan makineler: sürülmeyen, kıpırdamayan makine (ekskavatör, araçlar, kamyonlar) 1.5 s sonra uykuya geçer; fiziği atlanır
+      (seyrek yoklanır). Biri ona dokunursa/sürülürse uyanır.
+   2) Zemin gevşetme yalnız uyanık makinelerin çevresinde; harita taraması telefonda iki karede bir.
+   3) Sessiz mod: 2.5 s dokunuş/tuş yoksa ve hiçbir şey hareket etmiyorsa kare hızı 10'a iner (görüntü aynı kalır). */
+const PWR={dmAw:0,quiet:false,lastIn:performance.now(),mv:{},pos:{},vc:0,qT:0,lastF:0};
+for(const ev of['pointerdown','pointermove','keydown','wheel','touchstart','touchmove'])addEventListener(ev,()=>{PWR.lastIn=performance.now()},{passive:true});
+function pwrPos(k){const o=MOBJ()[k];return o?[o.x,o.z,o.yaw||0]:null}
+function pwrAwake(k){const now=performance.now();if(k===MACH)return true;const t=PWR.mv[k];return t!==undefined&&now-t<4000}
+// her karede: makinelerin hareketini izle (konum, ekskavatör eklemleri)
+function pwrTrack(){const now=performance.now();{const L=PWR.dmL=[];for(let i=0;i<DM.max;i++)if(DM.a[i]&&!DM.sl[i]&&!DM.inB[i])L.push(DM.x[i],DM.z[i]);PWR.dmAw=L.length/2}for(const k of MORD){if(!ACT[k])continue;const p=pwrPos(k);if(!p)continue;const q=PWR.pos[k];
+    let mv=!q||Math.abs(p[0]-q[0])>0.01||Math.abs(p[1]-q[1])>0.01||Math.abs(p[2]-q[2])>0.003;
+    if(k==='ex'&&ex.v&&(Math.abs(ex.v.swing)+Math.abs(ex.v.boom)+Math.abs(ex.v.arm)+Math.abs(ex.v.bucket)>0.002||ex.lift>0||Math.abs(ex.lv||0)>0.001))mv=true;
+    if(VEH[k]&&(VEH[k].lift>0||(k==='wl'&&VEH[k].load>0&&-VEH[k].bt>0.1)))mv=true;
+    const m=MOBJ()[k];if(m&&m.eng===1)mv=true;if(mv)PWR.mv[k]=now;PWR.pos[k]=p}}
+// makinenin yakınında (R m) hareketli topak var mı
+function dmNear(x,z,R){const L=PWR.dmL||[];for(let i=0;i<L.length;i+=2)if(Math.abs(L[i]-x)<R&&Math.abs(L[i+1]-z)<R)return true;return false}
+function exAsleep(){return MACH!=='ex'&&!pwrAwake('ex')&&!dmNear(ex.x,ex.z,12)}
+// uyuyan ekskavatör: diğer makinelerin adımı aynen çalışır, ekskavatörün kendi fiziği atlanır (çarpışma için yerinde kalır)
+{const _st=step;step=function(dt){if(!ACT.ex||!exAsleep()||(++PWR.vc%40===0))return _st.apply(this,arguments);
+  const du=(MACH==='dz'&&started&&!WALK.on&&DZ.eng===2)?readDz():Z_DZ(),su=(MACH==='sh'&&started&&!WALK.on&&SH.eng===2)?readSh():Z_SH(),gu=(MACH==='gd'&&started&&!WALK.on&&GD.eng===2)?readGd():Z_GD();
+  engTick(ex,dt);engTick(DZ,dt);engTick(GD,dt);for(const c of TRUCKS)engTick(c.TRK,dt);if(frameN%15===0)engBtn();
+  hammerTick(dt);if(ACT.dz)dzStep(du,dt);trucksStep(dt);if(ACT.sh)shStep(su,dt);if(ACT.gd)gdStep(gu,dt);v15Step(dt);v19Step(dt);soil(dt);pushSettle();dem(dt);shkStep(dt)}}
+// uyuyan araçlar
+{const _va=vehStepAll;vehStepAll=function(dt){const lbMove=ACT.lb&&VEH.lb&&Math.abs(VEH.lb.v)>0.02;
+  for(const id of VORD){if(!ACT[id])continue;const v=VEH[id];const cur=MACH===id&&started&&!WALK.on;
+    if(!cur&&!lbMove&&v.eng!==1&&Math.abs(v.v)<0.02&&!pwrAwake(id)&&!dmNear(v.x,v.z,10)&&((v._k=(v._k||0)+1)%30!==0))continue;
+    vehStep(v,(cur&&v.eng===2)?readVeh():Z_VH(),dt)}}}
+// uyuyan kamyonlar (sürülmeyen, duran, damperi hareketsiz)
+{const _ts=trucksStep;trucksStep=function(dt){for(const c of TACT){const cur=MACH===c.id&&started&&!WALK.on;
+    if(!cur&&Math.abs(c.TRK.v||0)<0.02&&!pwrAwake(c.id)&&!dmNear(c.TRK.x,c.TRK.z,12)&&!c.Bed.dirty&&((c._k=(c._k||0)+1)%30!==0))continue;
+    useTruck(c);const inp=(cur&&TRK.eng===2)?readTr():{thr:0,st:0,bed:0};trkStep(inp,dt)}}}
+// sessiz mod: kare hızını düşür
+function pwrQuiet(now){if(!started||!MOBILE&&GFX.k==='hi')return false;if(now-PWR.lastIn<2500)return false;
+  const m=curM();if(m&&(Math.abs(m.v||0)>0.03||m.eng===1))return false;if(pwrAwake('ex')&&MACH==='ex'&&ex.v&&Math.abs(ex.v.swing)+Math.abs(ex.v.boom)+Math.abs(ex.v.arm)+Math.abs(ex.v.bucket)>0.002)return false;
+  if((m&&dmNear(m.x,m.z,30))||T.dirty)return false;for(const k in keys)if(keys[k])return false;if(TCH.lx||TCH.ly||TCH.rx||TCH.ry)return false;if(JOB&&JOB.cur&&JOB.cur.step&&JOB.cur.step.k==='goto')return true;return true}
+{const _gs=gfxSkip;gfxSkip=function(now){const q=pwrQuiet(now);if(q!==PWR.quiet){PWR.quiet=q}if(q){if(now-PWR.lastF<100)return true;PWR.lastF=now;GFX.last=now;return false}PWR.lastF=now;return _gs.apply(this,arguments)}}
+{const _hud=hud;hud=function(){pwrTrack();return _hud.apply(this,arguments)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)PWR.lastIn=performance.now()});
+// sürülmeyen ve kıpırdamayan dozer / greyder / shovel da uyur
+{const mk=(nm,k,o)=>{const f=__pw[nm];return function(u,dt){const m=o();if(MACH!==k&&m.eng!==1&&!pwrAwake(k)&&!dmNear(m.x,m.z,10)&&((m._k=(m._k||0)+1)%30!==0))return;return f.apply(this,arguments)}};
+  const __pw={dzStep,gdStep,shStep};dzStep=mk('dzStep','dz',()=>DZ);gdStep=mk('gdStep','gd',()=>GD);shStep=mk('shStep','sh',()=>SH)}
 }
 </script>
 <button id="bBlastF" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom));z-index:85;background:#c62828;color:#fff;font:800 18px 'Barlow Condensed',sans-serif;padding:10px 22px;border:3px solid #ffd21a;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.45)">💥 PATLAT</button>

@@ -18,9 +18,9 @@ function shakeOff(){const G=MGRP();for(const k in G){const g=G[k],s=SHK[k];g.rot
 function frame(now){if(gfxSkip(now)){requestAnimationFrame(frame);return}const _f0=performance.now();const dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;acc+=dt;let n=0;hits.bed=hits.ground=hits.rock=0;
   const _ps=performance.now();while(acc>=H&&n<8){step(H);acc-=H;n++}if(n>=8)acc=0;const _pms=performance.now()-_ps;
   // aktif bölgeler: makinelerin ve kamyonun çevresi; ara sıra tüm harita
-  {const RB=46,ci=x=>Math.round((x+HALF)/DX),act=[];if(ACT.ex)act.push([ex.x,ex.z]);if(ACT.dz)act.push([DZ.x,DZ.z]);for(const c of TACT)act.push([c.TRK.x,c.TRK.z]);if(ACT.sh)act.push([SH.x,SH.z]);if(ACT.gd)act.push([GD.x,GD.z]);
+  {const RB=MOBILE?34:46,ci=x=>Math.round((x+HALF)/DX),act=[],aw=k=>pwrAwake(k);if(ACT.ex&&aw('ex'))act.push([ex.x,ex.z]);if(ACT.dz&&aw('dz'))act.push([DZ.x,DZ.z]);for(const c of TACT)if(aw(c.id))act.push([c.TRK.x,c.TRK.z]);if(ACT.sh&&aw('sh'))act.push([SH.x,SH.z]);if(ACT.gd&&aw('gd'))act.push([GD.x,GD.z]);
     for(const[ax_,az]of act)T.relax(2,ci(ax_)-RB,ci(ax_)+RB,ci(az)-RB,ci(az)+RB);
-    {const B=24,b0=(frameN*B)%N;T.relax(1,1,N-2,Math.max(1,b0),Math.min(N-2,b0+B))}for(const c of TACT)c.Bed.relax(2);
+    if(!PWR.quiet&&(!MOBILE||frameN%2===0)){const B=24,b0=((MOBILE?frameN>>1:frameN)*B)%N;T.relax(1,1,N-2,Math.max(1,b0),Math.min(N-2,b0+B))}for(const c of TACT)c.Bed.relax(2);
     if(T.dirty&&T.dj1>=T.dj0){const j0=T.dj0,j1=Math.min(T.dj1,j0+140);syncRows(T,tMesh,tColor,0,j0,j1);if(j1<T.dj1){T.dj0=j1+1;T.dirty=true}else{T.dj0=1e9;T.dj1=-1}GRD=true;GK0=Math.min(GK0,Math.max(0,j0)*N);GK1=Math.max(GK1,Math.min(N,j1+1)*N)}else T.dirty=false}for(const c of TACT)if(c.Bed.dirty)syncHF(c.Bed,c.bMesh,bColor,-0.03);
   soilMesh.visible=false;
   
