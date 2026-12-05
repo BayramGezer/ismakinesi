@@ -4213,5 +4213,130 @@
 "Screed ↕",
 "Bohle ↕",
 "Regla ↕"
+],
+"Traktör": [
+"Tractor",
+"Traktor",
+"Tractor"
+],
+"Traktör (pulluk)": [
+"Tractor (plough)",
+"Traktor (Pflug)",
+"Tractor (arado)"
+],
+"Pulluk": [
+"Plough",
+"Pflug",
+"Arado"
+],
+"sürülen": [
+"ploughed",
+"gepflügt",
+"arado"
+],
+"Sürülen": [
+"Ploughed",
+"Gepflügt",
+"Arado"
+],
+"Tarla sürme": [
+"Field ploughing",
+"Feld pflügen",
+"Arar el campo"
+],
+"Tarlaya git": [
+"Go to the field",
+"Fahre zum Feld",
+"Ve al campo"
+],
+"İşaretli tarlayı pullukla baştan sona sür.": [
+"Plough the marked field from end to end.",
+"Pflüge das markierte Feld von Ende zu Ende.",
+"Ara el campo marcado de punta a punta."
+],
+"110 hp 4x4 traktör + 3 gövdeli pulluk: tarla sürer": [
+"110 hp 4x4 tractor + 3-furrow plough: ploughs fields",
+"110-PS-Allradtraktor + 3-Schar-Pflug: pflügt Felder",
+"Tractor 4x4 de 110 CV + arado de 3 cuerpos: ara campos"
+],
+"F/↓ pulluğu indir, R/↑ kaldır · indirip ileri sür · geri giderken kaldır · zemin:": [
+"F/↓ lower plough, R/↑ raise · lower and drive forward · raise before reversing · ground:",
+"F/↓ Pflug absenken, R/↑ anheben · absenken und vorwärts fahren · vor dem Rückwärtsfahren anheben · Boden:",
+"F/↓ bajar arado, R/↑ subir · bájalo y avanza · súbelo antes de ir marcha atrás · suelo:"
+],
+"Pulluk ↓ indir · ↑ kaldır": [
+"Plough ↓ lower · ↑ raise",
+"Pflug ↓ senken · ↑ heben",
+"Arado ↓ bajar · ↑ subir"
+],
+"Traktör: F/↓ pulluğu indir, ileri sür; toprak sürülür ve devrilir. R/↑ ile kaldır. Geri giderken ve dönüşte pulluğu kaldır.": [
+"Tractor: F/↓ lowers the plough, drive forward to turn the soil. R/↑ raises it. Raise the plough when reversing and turning.",
+"Traktor: F/↓ senkt den Pflug, vorwärts fahren wendet den Boden. R/↑ hebt ihn. Beim Rückwärtsfahren und Wenden Pflug anheben.",
+"Tractor: F/↓ baja el arado; avanza para voltear la tierra. R/↑ lo sube. Súbelo al ir marcha atrás y al girar."
+],
+"Pulluğu indir (F/↓), tarlanın bir ucundan öbür ucuna düz sür; uçta kaldır, dön, yanına bindirerek geri gel.": [
+"Lower the plough (F/↓) and drive straight across the field; raise it at the end, turn, and come back alongside your last pass.",
+"Pflug absenken (F/↓) und gerade über das Feld fahren; am Ende anheben, wenden und neben der letzten Spur zurückfahren.",
+"Baja el arado (F/↓) y cruza el campo en línea recta; súbelo al final, gira y vuelve junto a la pasada anterior."
+],
+"Sağ çubuğu aşağı it: pulluk iner. Tarlayı uçtan uca düz sür; uçta yukarı it, dön, yanına bindirerek geri gel.": [
+"Push the right stick down to lower the plough. Drive straight across the field; push up at the end, turn, and come back alongside.",
+"Rechten Stick nach unten: Pflug senkt sich. Gerade über das Feld fahren; am Ende nach oben, wenden und daneben zurückfahren.",
+"Empuja la palanca derecha hacia abajo para bajar el arado. Cruza el campo recto; al final empuja arriba, gira y vuelve al lado."
+],
+"Traktör ve pulluk": [
+"Tractor and plough",
+"Traktor und Pflug",
+"Tractor y arado"
+],
+"Pulluğu indirme, düz sürme, uçta kaldırma.": [
+"Lowering the plough, driving straight, raising it at the headland.",
+"Pflug absenken, gerade fahren, am Vorgewende anheben.",
+"Bajar el arado, avanzar recto y subirlo en la cabecera."
+],
+"Pulluğu indir": [
+"Lower the plough",
+"Pflug absenken",
+"Baja el arado"
+],
+"F ya da ↓ basılı tut: pulluk iner. Göstergede derinlik görünür.": [
+"Hold F or ↓ to lower the plough. The gauge shows the depth.",
+"F oder ↓ halten: Der Pflug senkt sich. Die Anzeige zeigt die Tiefe.",
+"Mantén F o ↓: el arado baja. El indicador muestra la profundidad."
+],
+"Sağ çubuğu aşağı çek: pulluk iner.": [
+"Pull the right stick down to lower the plough.",
+"Rechten Stick nach unten ziehen: Pflug senkt sich.",
+"Tira la palanca derecha hacia abajo: el arado baja."
+],
+"Çerçeveyi baştan sona sür": [
+"Plough the frame from end to end",
+"Rahmen von Ende zu Ende pflügen",
+"Ara el recuadro de punta a punta"
+],
+"W ile düz ve sabit sür. Motor zorlanırsa pulluğu biraz kaldır (R).": [
+"Drive straight and steady with W. If the engine struggles, raise the plough a little (R).",
+"Mit W gerade und gleichmäßig fahren. Wenn der Motor kämpft, Pflug etwas anheben (R).",
+"Avanza recto y constante con W. Si el motor sufre, sube un poco el arado (R)."
+],
+"Sol çubukla düz ve sabit sür. Motor zorlanırsa sağ çubuğu biraz yukarı it.": [
+"Drive straight and steady with the left stick. If the engine struggles, push the right stick up a little.",
+"Mit dem linken Stick gerade und gleichmäßig fahren. Wenn der Motor kämpft, rechten Stick etwas nach oben.",
+"Avanza recto con la palanca izquierda. Si el motor sufre, empuja un poco la derecha hacia arriba."
+],
+"Uçta pulluğu kaldır": [
+"Raise the plough at the end",
+"Am Ende den Pflug anheben",
+"Sube el arado al final"
+],
+"R ya da ↑: pulluk kalkar. Dönüşte ve geri giderken pulluk hep yukarıda olmalı.": [
+"R or ↑ raises the plough. Keep it up when turning and reversing.",
+"R oder ↑ hebt den Pflug. Beim Wenden und Rückwärtsfahren immer oben lassen.",
+"R o ↑ sube el arado. Mantenlo arriba al girar y al ir marcha atrás."
+],
+"Sağ çubuğu yukarı it: pulluk kalkar. Dönüşte ve geri giderken pulluk yukarıda olmalı.": [
+"Push the right stick up to raise the plough. Keep it up when turning and reversing.",
+"Rechten Stick nach oben: Pflug hebt sich. Beim Wenden und Rückwärtsfahren oben lassen.",
+"Empuja la palanca derecha arriba: el arado sube. Mantenlo arriba al girar y retroceder."
 ]
 }

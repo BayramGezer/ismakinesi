@@ -114,4 +114,5 @@
 203_harita_yol_santiyesi.js
 204_yukleyici_kova.js
 205_guc_tasarrufu.js
+206_traktor.js
 999_kapanis.js
