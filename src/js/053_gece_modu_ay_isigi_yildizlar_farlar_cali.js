@@ -3,7 +3,7 @@ const NG={on:false,k:0,mats:null,beams:{},spots:[],win:null,glow:[],t:0};
 function ngCollect(){if(NG.mats)return;NG.mats=[];const seen=new Set();scene.traverse(o=>{const m=o.material;if(!m||Array.isArray(m)||seen.has(m)||!m.emissive)return;seen.add(m);const e=m.emissive,L=e.r+e.g+e.b;
   if(m.emissiveIntensity>0.2&&L>0.25)NG.mats.push({m,b:m.emissiveIntensity,beacon:e.r>0.5&&e.g<0.35&&e.b<0.1})})}
 const NGLIGHT={ex:[upperRef,[1.3,1.95,-0.75],[1,-0.25,0]],dz:['dz',[2.6,2.7,0],[1,-0.3,0]],tr:['tr',[4.3,1.9,0],[1,-0.12,0]],mt:['mt',[6.75,1.5,0],[1,-0.1,0]],sh:['sh',[0.4,3.3,-0.6],[1,-0.3,0]],gd:['gd',[4.9,1.12,0],[1,-0.15,0]],
-  dr:['dr',[1.6,2.95,-0.65],[1,-0.3,0]],ch:['ch',[3.6,1.2,0],[1,-0.12,0]],pv:['pv',[0.3,3.0,0],[1,-0.4,0]],rl:['rl',[0.8,3.6,0],[1,-0.35,0]],pk:['pk',[2.55,1.0,0],[1,-0.08,0]],hv:['hv',[2.9,3.25,0.4],[1,-0.3,0]],wl:['wl',[0.9,2.45,0],[1,-0.25,0]],lb:['lb',[3.6,1.0,0],[1,-0.08,0]],tk:['tk',[2.25,1.6,0],[1,-0.12,0]]};
+  dr:['dr',[1.6,2.95,-0.65],[1,-0.3,0]],ch:['ch',[3.6,1.2,0],[1,-0.12,0]],pv:['pv',[0.3,3.0,0],[1,-0.4,0]],rl:['rl',[0.8,3.6,0],[1,-0.35,0]],pk:['pk',[2.55,1.0,0],[1,-0.08,0]],hv:['hv',[2.9,3.25,0.4],[1,-0.3,0]],wl:['wl',[0.9,2.45,0],[1,-0.25,0]],lb:['lb',[3.6,1.0,0],[1,-0.08,0]],tk:['tk',[2.25,1.6,0],[1,-0.12,0]],fl:['fl',[0.45,2.05,0],[1,-0.3,0]]};
 function upperRef(){return upper}
 function ngGroup(id){const e=NGLIGHT[id];if(!e)return null;if(typeof e[0]==='function')return e[0]();if(id==='hv'||id==='wl')return VEH[id].g.userData.fr;return MGRP()[id]}
 function ngLights(){for(let i=0;i<2;i++){const s=new THREE.SpotLight(lin('#fff1cc'),0,60,0.55,0.55,1.2);s.castShadow=false;scene.add(s,s.target);NG.spots.push(s)}

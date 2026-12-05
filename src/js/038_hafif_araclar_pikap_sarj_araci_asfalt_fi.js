@@ -88,6 +88,7 @@ function vehModel(id){const g=new THREE.Group();g.rotation.order='YZX';scene.add
   else if(id==='wl'){g.userData.W=W;wlModel(g)}
   else if(id==='lb'){lbModel(g,add)}
   else if(id==='tk'){tkModel(g,W)}
+  else if(id==='fl'){flModel(g,W)}
   g.userData.W=W;return g}
 function vDef(id,o){const g=vehModel(id),v=Object.assign({id,x:0,z:0,yaw:0,v:0,w:0,steer:0,eng:0,crank:0,rpm:0,pow:0,idle:true,lastIn:-1e9,moving:false,wr:0,ts:0,u:{thr:0,st:0,ax:0,act:0},g,fpush:0},o);
   v.body=[];for(const x of[v.L0,0,v.L1])for(const s of[-1,1])v.body.push([x,0.6,s*v.W]);v.body.push([v.L1,1.4,0],[v.L0,1.4,0]);
@@ -100,8 +101,9 @@ vDef('dr',{name:'Sondaj makinesi',x:-24,z:-17,yaw:-Math.PI/2,M:21000,P:250e3,vma
 vDef('hv',{name:'Harvester',x:-72,z:-6,yaw:Math.PI,M:22900,P:200e3,vmax:6,xf:2.3,xr:-2.1,W:1.4,L0:-3.9,L1:3.9,cab:[1.9,2.75,0.27],look:[10,-0.6,0.3],camY:2.4,fuel:0.05,exh:[-1.6,3.2,-0.6],idleR:800,maxR:1900});
 vDef('wl',{name:'Ön yükleyici',x:-12,z:-19,yaw:-Math.PI/2,M:23000,P:225e3,vmax:10,xf:1.78,xr:-1.78,W:1.45,L0:-4.6,L1:5.2,cab:[-0.95,3.15,0],look:[10,-0.4,0],camY:2.6,fuel:0.06,exh:[-2.3,3.3,0.45],idleR:750,maxR:2000,la:-0.35,bt:0.15,load:0,mf:0.3,lift:0,fres:0});
 vDef('tk',{name:'Traktör',x:-42,z:-17,yaw:-Math.PI/2,M:6200,P:82e3,vmax:11,xf:1.35,xr:-1.25,W:1.1,L0:-4.5,L1:2.75,cab:[-0.85,2.35,0],look:[9,-0.3,0],camY:2.2,fuel:0.025,exh:[-0.02,2.95,0.55],idleR:800,maxR:2200,pl:0,pdep:0,plA:0,fres:0});
+vDef('fl',{name:'Forklift',x:-49,z:-17,yaw:-Math.PI/2,M:5200,P:45e3,vmax:5.5,xf:0.55,xr:-1.15,W:0.62,L0:-1.9,L1:1.05,cab:[-0.65,1.95,0],look:[6,-0.35,0],camY:1.8,fuel:0.015,exh:[-1.25,2.2,0.4],idleR:800,maxR:2600,fh:0,ft:0,car:null,rs:0,fres:0});
 vDef('lb',{name:'Lowbed',x:6,z:-40,yaw:0,M:32000,P:440e3,vmax:20,xf:2.6,xr:-1.7,W:1.25,L0:-2.9,L1:3.7,cab:[2.7,3.0,-0.6],look:[12,0.6,-0.6],camY:3.0,fuel:0.05,exh:[1.05,3.6,0.95],idleR:600,maxR:1900,cargo:[]});
-const VORD=['dr','ch','pv','rl','pk','hv','wl','lb','tk'],DEFP0={tk:[-42,-17],lb:[6,-40],wl:[-12,-19],dr:[-24,-17],ch:[-18,-17],pv:[-30,-17],rl:[-35,-17],pk:[-6,-9],hv:[-72,-6]};
+const VORD=['dr','ch','pv','rl','pk','hv','wl','lb','tk','fl'],DEFP0={tk:[-42,-17],fl:[-49,-17],lb:[6,-40],wl:[-12,-19],dr:[-24,-17],ch:[-18,-17],pv:[-30,-17],rl:[-35,-17],pk:[-6,-9],hv:[-72,-6]};
 function vPose(v){if(v.id==='lb'){const p=LBD.skip;LBD.skip=true;try{vPose0(v)}finally{LBD.skip=p}lbPose(v);return}vPose0(v)}
 function vPose0(v){const c=Math.cos(v.yaw),s=Math.sin(v.yaw),H=(a,b)=>T.sample(v.x+c*a+s*b,v.z-s*a+c*b);
   const hf=(H(v.xf,-v.W*0.85)+H(v.xf,v.W*0.85))/2,hb=(H(v.xr,-v.W*0.85)+H(v.xr,v.W*0.85))/2,hl=(H(v.xf,-v.W*0.85)+H(v.xr,-v.W*0.85))/2,hr=(H(v.xf,v.W*0.85)+H(v.xr,v.W*0.85))/2,L=v.xf-v.xr;

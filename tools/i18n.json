@@ -4338,5 +4338,170 @@
 "Push the right stick up to raise the plough. Keep it up when turning and reversing.",
 "Rechten Stick nach oben: Pflug hebt sich. Beim Wenden und Rückwärtsfahren oben lassen.",
 "Empuja la palanca derecha arriba: el arado sube. Mantenlo arriba al girar y retroceder."
+],
+"Çimento torbaları": [
+"Cement bags",
+"Zementsäcke",
+"Sacos de cemento"
+],
+"Tuğla paleti": [
+"Brick pallet",
+"Ziegelpalette",
+"Palé de ladrillos"
+],
+"Varil paleti (4×200 L)": [
+"Drum pallet (4×200 L)",
+"Fasspalette (4×200 L)",
+"Palé de bidones (4×200 L)"
+],
+"IBC tank (1000 L su)": [
+"IBC tank (1000 L water)",
+"IBC-Tank (1000 L Wasser)",
+"Tanque IBC (1000 L de agua)"
+],
+"Tahta sandık (kızaklı)": [
+"Wooden crate (on skids)",
+"Holzkiste (auf Kufen)",
+"Caja de madera (con patines)"
+],
+"Çelik boru demeti (6×4 m)": [
+"Steel pipe bundle (6×4 m)",
+"Stahlrohrbündel (6×4 m)",
+"Haz de tubos de acero (6×4 m)"
+],
+"Beton blok": [
+"Concrete block",
+"Betonblock",
+"Bloque de hormigón"
+],
+"Jeneratör (kızaklı)": [
+"Generator (on skid)",
+"Generator (auf Kufen)",
+"Generador (con patín)"
+],
+"Boş palet yığını (10)": [
+"Stack of empty pallets (10)",
+"Stapel leerer Paletten (10)",
+"Pila de palés vacíos (10)"
+],
+"Çatal yüke çarpıyor: yüksekliği ayarla": [
+"Forks hitting the load: adjust height",
+"Gabeln stoßen an die Last: Höhe anpassen",
+"Las horquillas chocan con la carga: ajusta la altura"
+],
+"Çatallar cebe hizalı değil": [
+"Forks not lined up with the pockets",
+"Gabeln nicht auf die Taschen ausgerichtet",
+"Horquillas no alineadas con los huecos"
+],
+"Çatalı daha derine sok": [
+"Insert the forks deeper",
+"Gabeln tiefer einfahren",
+"Mete más las horquillas"
+],
+"Aşırı yük": [
+"Overload",
+"Überlast",
+"Sobrecarga"
+],
+"Çatal": [
+"Forks",
+"Gabeln",
+"Horquillas"
+],
+"eğim": [
+"tilt",
+"Neigung",
+"inclinación"
+],
+"Forklift": [
+"Forklift",
+"Gabelstapler",
+"Carretilla elevadora"
+],
+"R/↑ kaldır, F/↓ indir · ←/→ (Q/E) direk eğimi · çatalı palet boşluğuna sok, kaldır, götür, indir": [
+"R/↑ raise, F/↓ lower · ←/→ (Q/E) mast tilt · slide the forks into the pallet, lift, carry, lower",
+"R/↑ heben, F/↓ senken · ←/→ (Q/E) Mastneigung · Gabeln in die Palette, heben, fahren, absetzen",
+"R/↑ subir, F/↓ bajar · ←/→ (Q/E) inclinación del mástil · mete las horquillas en el palé, levanta, lleva, baja"
+],
+"Çatal ↕ · eğim ↔": [
+"Forks ↕ · tilt ↔",
+"Gabeln ↕ · Neigung ↔",
+"Horquillas ↕ · inclinación ↔"
+],
+"Forklift: çatalları palet boşluğuna hizala, yavaşça sür, kaldır (R/↑), götür, indir (F/↓). Kuyruk döner: dar yerde dikkat. Kapasite 3.5 t (50 cm yük merkezinde).": [
+"Forklift: line the forks up with the pallet openings, drive in slowly, lift (R/↑), carry, lower (F/↓). The tail swings: careful in tight spots. Capacity 3.5 t (at 50 cm load centre).",
+"Gabelstapler: Gabeln auf die Palettenöffnungen ausrichten, langsam einfahren, heben (R/↑), fahren, absetzen (F/↓). Das Heck schwenkt aus: Vorsicht in engen Stellen. Tragkraft 3,5 t (bei 50 cm Lastschwerpunkt).",
+"Carretilla: alinea las horquillas con los huecos del palé, entra despacio, levanta (R/↑), lleva, baja (F/↓). La cola gira: cuidado en sitios estrechos. Capacidad 3,5 t (a 50 cm del centro de carga)."
+],
+"Dizel forklift, 3.5 t: palet, varil, boru, blok taşır ve istifler": [
+"Diesel forklift, 3.5 t: carries and stacks pallets, drums, pipes, blocks",
+"Diesel-Gabelstapler, 3,5 t: transportiert und stapelt Paletten, Fässer, Rohre, Blöcke",
+"Carretilla diésel, 3,5 t: lleva y apila palés, bidones, tubos, bloques"
+],
+"Depo düzenleme": [
+"Yard tidy-up",
+"Lager aufräumen",
+"Ordenar el almacén"
+],
+"Yükleri işaretli alana taşı ve düzgünce bırak.": [
+"Move loads into the marked area and set them down neatly.",
+"Bringe die Lasten in den markierten Bereich und setze sie ordentlich ab.",
+"Lleva las cargas a la zona marcada y déjalas bien colocadas."
+],
+"yük": [
+"loads",
+"Lasten",
+"cargas"
+],
+"Çatalı palet boşluğuna sok, R ile kaldır, sarı çerçeveye götür, F ile indir.": [
+"Slide the forks into the pallet, lift with R, carry to the yellow frame, lower with F.",
+"Gabeln in die Palette, mit R heben, zum gelben Rahmen fahren, mit F absetzen.",
+"Mete las horquillas en el palé, levanta con R, llévalo al recuadro amarillo, baja con F."
+],
+"Sol çubukla yaklaş, çatal palet boşluğuna girsin. Sağ çubuğu yukarı it: kaldır. Çerçeveye götür, aşağı çek: bırak.": [
+"Approach with the left stick so the forks enter the pallet. Push the right stick up to lift. Carry it to the frame, pull down to set it down.",
+"Mit dem linken Stick heranfahren, bis die Gabeln in der Palette sind. Rechten Stick nach oben: heben. Zum Rahmen fahren, nach unten: absetzen.",
+"Acércate con la palanca izquierda hasta meter las horquillas. Palanca derecha arriba: levantar. Llévalo al recuadro, abajo: soltar."
+],
+"Forklift temelleri": [
+"Forklift basics",
+"Gabelstapler-Grundlagen",
+"Carretilla: lo básico"
+],
+"Paleti alma, taşıma ve bırakma.": [
+"Picking up, carrying and setting down a pallet.",
+"Palette aufnehmen, transportieren und absetzen.",
+"Coger, llevar y dejar un palé."
+],
+"Bir paleti kaldır": [
+"Lift a pallet",
+"Hebe eine Palette an",
+"Levanta un palé"
+],
+"Çatalı yere indir (F), paletin boşluğuna doğru düz sür, tam girince R ile kaldır.": [
+"Lower the forks (F), drive straight into the pallet openings, lift with R once fully in.",
+"Gabeln absenken (F), gerade in die Palette fahren, ganz drin mit R heben.",
+"Baja las horquillas (F), entra recto en el palé y, cuando estén dentro, levanta con R."
+],
+"Sağ çubuğu aşağı çek: çatal iner. Sol çubukla palete düz gir, sağ çubuğu yukarı it: kaldır.": [
+"Pull the right stick down to lower the forks. Drive straight into the pallet with the left stick, push the right stick up to lift.",
+"Rechten Stick nach unten: Gabeln senken. Mit dem linken Stick gerade in die Palette, rechten Stick nach oben: heben.",
+"Palanca derecha abajo: bajan las horquillas. Entra recto con la izquierda y empuja la derecha arriba para levantar."
+],
+"Yükü çerçeveye bırak": [
+"Set the load down in the frame",
+"Last im Rahmen absetzen",
+"Deja la carga en el recuadro"
+],
+"Yükü alçakta taşı, çerçeveye gir, F ile indir, sonra geri çık.": [
+"Carry the load low, drive into the frame, lower with F, then back out.",
+"Last tief tragen, in den Rahmen fahren, mit F absetzen, dann zurücksetzen.",
+"Lleva la carga baja, entra en el recuadro, baja con F y sal marcha atrás."
+],
+"Yükü alçakta taşı. Çerçeveye gelince sağ çubuğu aşağı çek: yük bırakılır. Sonra geri çık.": [
+"Carry the load low. At the frame, pull the right stick down to set it down. Then back out.",
+"Last tief tragen. Am Rahmen rechten Stick nach unten: Last wird abgesetzt. Dann zurücksetzen.",
+"Lleva la carga baja. En el recuadro, palanca derecha abajo: se deja la carga. Luego sal marcha atrás."
 ]
 }

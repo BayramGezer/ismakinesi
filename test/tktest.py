@@ -19,6 +19,7 @@ async def main():
         print('mach',await G("MACH+' '+ACT.tk+' '+VEH.tk.x.toFixed(1)+','+VEH.tk.z.toFixed(1)+' yaw '+VEH.tk.yaw.toFixed(2)"))
         cam="(v=>{const c=Math.cos(v.yaw),s=Math.sin(v.yaw);window.__CAMO=[v.x+s*%s+c*%s,T.sample(v.x,v.z)+%s,v.z+c*%s-s*%s,v.x+c*(-1.5),T.sample(v.x,v.z)+0.8,v.z-s*(-1.5)]})(VEH.tk)"
         await G(cam%(7,2,3,7,2));await pg.wait_for_timeout(900);await pg.screenshot(path='/tmp/tk_0.png')
+        await G("(v=>{const c=Math.cos(v.yaw),s=Math.sin(v.yaw);window.__CAMO=[v.x-c*5.5+s*3.2,T.sample(v.x,v.z)+2.0,v.z+s*5.5+c*3.2,v.x-c*3.2,T.sample(v.x,v.z)+0.5,v.z+s*3.2]})(VEH.tk)");await pg.wait_for_timeout(1200);await pg.screenshot(path='/tmp/tk_plow.png')
         await G("(()=>{const v=VEH.tk;let best=null;for(let a=0;a<6.28;a+=0.39){let ok=0;for(let d=3;d<30;d+=1.5){const x=v.x+Math.cos(a)*d,z=v.z-Math.sin(a)*d;const k=T.near(x,z);if(k>=0&&!AS[k]&&!ROADK[k]&&!vehHit(v,x,z,a))ok++;else break}if(!best||ok>best[1])best=[a,ok]}v.yaw=best[0];vPose(v);v.eng=2;v.rpm=1500;return best})()");await G("keys.KeyF=true");await R(2.2);await G("keys.KeyF=false")
         print('pl',await G("(v=>[v.pl.toFixed(2),'dep',(-tkClr(v)).toFixed(2)].join(' '))(VEH.tk)"))
         await G("keys.KeyW=true")

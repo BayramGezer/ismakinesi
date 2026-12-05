@@ -54,22 +54,42 @@ function tkModel(g,W){
   // arka: 3 nokta askısı kulesi, kaldırma kolları mili, kuyruk mili
   box(0.18,0.55,0.5,BK,g,-1.68,1.15,0);cyl(0.06,1.0,STEEL,g,-1.6,1.48,0,'z',8);cyl(0.05,0.2,STEEL,g,-1.78,0.85,0,'x',8);
   // pulluk grubu: köken = uç (demir) düzlemi, askı pimleri x=0'da
-  const pg=new THREE.Group();pg.position.set(KH,0.5,0);g.add(pg);
-  box(0.1,0.75,0.1,PLC,pg,0,0.85,0);cyl(0.04,0.9,STEEL,pg,0,0.55,0,'z',8);
-  // ana kiriş (çapraz)
-  {const a=[-0.15,-0.55],b=[-2.35,0.6],L=Math.hypot(b[0]-a[0],b[1]-a[1]);const bm=box(L,0.14,0.14,PLC,pg,(a[0]+b[0])/2,0.78,(a[1]+b[1])/2);bm.rotation.y=Math.atan2(-(b[1]-a[1]),b[0]-a[0])}
-  for(const[px,pz]of KB){
-    box(0.12,0.72,0.08,PLC,pg,px+0.05,0.42,pz);// gövde ayağı
-    // kulak (dönen yüzey): giderek açılan ve yatan 4 levha
-    for(let i=0;i<4;i++){const t=i/3,l=box(0.24,0.32-0.03*i,0.025,MB,pg,px-0.05-i*0.17,0.17+0.05*i,pz+0.04+t*0.2);l.rotation.y=-0.35-t*0.75;l.rotation.x=-(0.15+t*0.55)}
-    {const sh=box(0.42,0.025,0.2,MB,pg,px+0.12,0.01,pz+0.04);sh.rotation.y=-0.35}// demir (uç)
-    box(0.5,0.12,0.02,STEEL,pg,px-0.15,0.07,pz-0.17);// yan taban (landside)
-    {const d=cyl(0.21,0.02,STEEL,pg,px+0.55,0.26,pz-0.17,'z',18);cyl(0.03,0.6,STEEL,pg,px+0.55,0.55,pz-0.17,null,6)}}// diskli kesici
-  // derinlik tekerleği
-  {cyl(0.24,0.14,RUBBER,pg,-2.25,0.3,-0.6,'z',14);cyl(0.13,0.16,CR,pg,-2.25,0.3,-0.6,'z',10);box(0.06,0.5,0.06,PLC,pg,-2.15,0.6,-0.55)}
+  const pg=new THREE.Group();pg.position.set(KH,0.5,0);g.add(pg);tkPlough(pg,KB,PLC,CR);
   // askı kolları (her karede iki uç arasında yeniden yerleşir)
   const link=(r,mat)=>{const m=cyl(r,1,mat,g,0,0,0,null,8);m.userData.link=true;return m};
   g.userData.tk={pg,low:[link(0.05,BK),link(0.05,BK)],top:link(0.045,M('#d8b23a')),lift:[link(0.035,STEEL),link(0.035,STEEL)]}}
+// pulluk modeli: A çatılı askı kulesi, kutu kiriş, kavisli ayaklar, burulmuş kulaklar, üçgen demirler, yan tabanlar, diskli kesiciler, derinlik tekerleği
+function tkPlough(pg,KB,PLC,CR){const MB=M('#b9c1c9'),SH=M('#6f767e'),BK=M('#2a2c31');MB.side=THREE.DoubleSide;
+  // askı kulesi: alt pimler (y 0.55, z ±0.45), üst kol pimi (y 1.15)
+  for(const s of[-1,1]){const b=box(0.08,0.72,0.06,PLC,pg,-0.07,0.85,s*0.24);b.rotation.x=s*0.62;box(0.12,0.12,0.08,PLC,pg,0,0.55,s*0.45);cyl(0.035,0.14,STEEL,pg,0,0.55,s*0.5,'z',8)}
+  box(0.14,0.12,0.12,PLC,pg,-0.12,1.15,0);cyl(0.035,0.16,STEEL,pg,-0.03,1.15,0,'z',8);cyl(0.045,0.95,PLC,pg,0,0.55,0,'z',10);
+  for(const s of[-1,1]){const st=box(0.07,0.07,0.75,PLC,pg,-0.35,0.78,s*0.22-0.25);st.rotation.y=s*0.55}
+  // ana kiriş: kare kutu profil, çapraz
+  const A=[-0.12,-0.48],B=[-2.4,0.58],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ang=Math.atan2(-(B[1]-A[1]),B[0]-A[0]);
+  {const bm=box(L,0.16,0.16,PLC,pg,(A[0]+B[0])/2,0.82,(A[1]+B[1])/2);bm.rotation.y=ang;const cap=box(0.02,0.16,0.16,BK,pg,B[0]-0.01,0.82,B[1]);cap.rotation.y=ang}
+  const beamZ=x=>A[1]+(x-A[0])*(B[1]-A[1])/(B[0]-A[0]);
+  // kulak yüzeyi: alt kenar demirin arkasında, yükseldikçe ve geriye gittikçe sağa (çiziye) burulur
+  const mold=(px,pz)=>{const nu=8,nv=5,P=[],I=[];for(let i=0;i<=nu;i++){const u=i/nu;for(let j=0;j<=nv;j++){const v=j/nv,zb=pz-0.19+0.38*Math.min(1,u*1.6);
+      P.push(px+0.1-u*0.95+v*0.1*(1-u),0.015+v*(0.36+0.1*u),zb+v*(0.04+0.55*u*u)+0.05*Math.sin(v*3.14)*(1-u))}}
+    for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;I.push(a,b,a+1,b,b+1,a+1)}
+    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setIndex(I);G.computeVertexNormals();return mesh(G,MB,pg,0,0,0)};
+  for(const[px,pz]of KB){
+    mold(px,pz);
+    // demir (uç): sivri burunlu üçgen plaka, kesme kenarı çapraz
+    {const sh=new THREE.Shape();sh.moveTo(0.32,0.19);sh.lineTo(-0.12,0.19);sh.lineTo(-0.02,-0.2);sh.lineTo(0.1,-0.18);sh.lineTo(0.32,0.19);
+     const G=new THREE.ExtrudeGeometry(sh,{depth:0.025,bevelEnabled:false});const m=mesh(G,SH,pg,px+0.02,0.0,pz);m.rotation.x=-Math.PI/2}
+    box(0.7,0.13,0.02,STEEL,pg,px-0.25,0.075,pz-0.2);// yan taban (landside)
+    // ayak (kavisli): kirişten demir arkasına
+    {const bz=beamZ(px+0.05),pts=[[0.04,0.74],[0.16,0.74],[0.2,0.5],[0.12,0.16],[0.02,0.05],[-0.1,0.05],[0.0,0.2],[0.06,0.5],[0.0,0.74]];
+     const sh=new THREE.Shape();pts.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));const G=new THREE.ExtrudeGeometry(sh,{depth:0.05,bevelEnabled:false});G.translate(0,0,-0.025);
+     const m=mesh(G,PLC,pg,px-0.05,0,(bz+pz-0.15)/2);box(0.2,0.08,Math.abs(bz-(pz-0.15))+0.06,PLC,pg,px+0.05,0.76,(bz+pz-0.15)/2)}
+    // diskli kesici: kirişten çatallı kolla
+    {const cz=pz-0.2,cx=px+0.5;cyl(0.22,0.015,SH,pg,cx,0.25,cz,'z',20);cyl(0.05,0.07,BK,pg,cx,0.25,cz,'z',8);
+     const bz=beamZ(cx+0.1);box(0.05,0.6,0.05,PLC,pg,cx+0.06,0.55,cz);box(0.08,0.08,Math.abs(bz-cz)+0.05,PLC,pg,cx+0.06,0.82,(bz+cz)/2)}}
+  // derinlik tekerleği: kiriş arkasından kollu, tam derinlikte zemine basar
+  {const wx=-2.2,wz=-0.62,wy=0.52;cyl(0.24,0.14,RUBBER,pg,wx,wy,wz,'z',16);cyl(0.14,0.16,CR,pg,wx,wy,wz,'z',10);
+   const bz=beamZ(-2.0);box(0.06,0.34,0.06,PLC,pg,wx+0.12,wy+0.2,wz+0.1);box(0.3,0.06,0.06,PLC,pg,wx+0.15,0.82,wz+0.1);box(0.06,0.06,Math.abs(bz-wz)+0.05,PLC,pg,-2.0,0.82,(bz+wz+0.1)/2);
+   {const sc=cyl(0.02,0.3,STEEL,pg,wx+0.05,0.72,wz+0.1,null,6);sc.rotation.z=0.3}}}
 const _tkV=new THREE.Vector3(),_tkU=new THREE.Vector3(0,1,0);
 function tkLink(m,a,b){_tkV.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const L=_tkV.length()||1e-3;m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);m.scale.set(1,L,1);m.quaternion.setFromUnitVectors(_tkU,_tkV.multiplyScalar(1/L))}
 // pulluğun yer seviyesine göre konumu: pl<lift kalkık (uç zeminden 0.5 m'ye kadar yukarıda), üstü derinlik
@@ -101,7 +121,7 @@ VTOOL.tk=(v,u,dt)=>{if(v.eng===2)v.pl=Math.max(0,Math.min(1,(v.pl||0)-u.ax*dt*0.
         if(T.c[k]>0.5){T.m[k]=mf;T.c[k]=0;LI[k]=T.h[k]-dd;LD[k]=1;T.h[k]+=dd*(swOf(mf)-1)}
         // çizi deseni: hücrenin pulluğa göre yanal konumu → sırt/oluk (her gövde ~40 cm'lik bir dilim devirir)
         {const ci=k%N,cj=(k/N)|0,cx=-HALF+ci*DX-v.x,cz=-HALF+cj*DX-v.z,lat=cx*Math.sin(v.yaw)+cz*Math.cos(v.yaw),ph=Math.cos(lat/TKD.bw*6.283);
-         T.h[k]+=(0.05*ph+(Math.random()-0.5)*0.05)*dd/TKD.dmax;PLOWK[k]=1+Math.round((ph*0.5+0.5)*200)}
+         T.h[k]+=(0.07*ph+(Math.random()-0.5)*0.04)*dd/TKD.dmax;PLOWK[k]=1+Math.round((ph*0.5+0.5)*200)}
         T.cp[k]=0;
         // devirme: sol uçtaki şeritten toprak alınır (açık çizi), sağ dışa yığılır (sırt)
         if(bi===0&&q<2){const dv=Math.min(dd*0.55,Math.max(0,T.h[k]-T.b[k]-0.02));if(dv>0){T.h[k]-=dv;const[rx,rz]=tkW(v,TKD.HX+px+0.12-0.6,TKD.B[2][1]+0.42);T.deposit(rx,rz,dv*DX*DX,mf);for(const[ox,oz]of[[0,0],[DX,0],[0,DX],[DX,DX]]){const kk=T.near(rx-DX/2+ox,rz-DX/2+oz);if(kk>=0&&!PLOWK[kk]){PLOWK[kk]=170;T.cp[kk]=0}}}}
